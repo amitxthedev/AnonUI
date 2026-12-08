@@ -1,10 +1,13 @@
 import { ArrowRight, Github } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import anonuiMask from '../assets/anonui-mask.svg'
+import HeroBackground from './HeroBackground.jsx'
 
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-[920px] py-10 text-center sm:py-14">
+    <section className="relative mx-auto max-w-[1400px] overflow-hidden px-4 py-16 text-center sm:py-20">
+      <HeroBackground />
+      <div className="relative mx-auto max-w-[920px]">
       <div className="mb-6 flex items-center justify-center gap-3">
         <img src={anonuiMask} alt="AnonUI logo" className="h-10 w-10 rounded-xl" />
         <p className="text-[18px] font-semibold tracking-[-0.02em] text-[#16181a] dark:text-[#f3f4f2]">AnonUI</p>
@@ -41,6 +44,7 @@ export default function Hero() {
       <p className="mt-5 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">
         13 components so far · light and dark mode
       </p>
+      </div>
     </section>
   )
 }

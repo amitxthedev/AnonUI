@@ -17,3 +17,21 @@ button { font: inherit; }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes marquee-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes marquee-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.marquee-up {
+  animation: marquee-up 28s linear infinite;
+}
+
+.marquee-down {
+  animation: marquee-down 28s linear infinite;
+}

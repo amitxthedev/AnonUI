@@ -11,7 +11,7 @@ export default function Landing({ dark, onToggleTheme }) {
           </div>
         </header>
 
-        <main className="px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+        <main className="px-2 pb-10 pt-4 sm:px-4 sm:pt-6">
           <Hero />
         </main>
       </div>
