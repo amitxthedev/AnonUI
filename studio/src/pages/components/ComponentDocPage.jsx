@@ -1,6 +1,6 @@
 ﻿import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Tablet, Plus, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight } from 'lucide-react'
 import { getRelatedEntries } from '../../design-system/registry/selectors.js'
 import FrameCard from '../../library/cards/FrameCard.jsx'
 import ArchitecturalGrid from '../../library/layouts/ArchitecturalGrid.jsx'
@@ -46,7 +46,6 @@ function CodeBlock({ file }) {
 function PreviewFrame({ children, width, setWidth }) {
   const widths = [
     { id: 'full', label: 'Desktop', icon: Monitor, className: 'w-full' },
-    { id: 'tablet', label: 'Tablet', icon: Tablet, className: 'max-w-[768px] w-full' },
     { id: 'mobile', label: 'Mobile', icon: Smartphone, className: 'max-w-[390px] w-full' },
   ]
   const current = widths.find((w) => w.id === width) || widths[0]
