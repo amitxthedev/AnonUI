@@ -42,7 +42,7 @@ const groups = [
 
 export default function Footer() {
   return (
-    <footer className="-mx-2 mt-2 rounded-b-[36px] border-t border-[#d9dcda] bg-[#f7f7f5] px-4 py-12 sm:-mx-4 sm:px-6 dark:border-[#2a2f33] dark:bg-[#0f1113]">
+    <footer className="-mx-2 mt-2 overflow-hidden rounded-b-[36px] border-t border-[#d9dcda] bg-[#f7f7f5] px-4 pt-12 sm:-mx-4 sm:px-6 dark:border-[#2a2f33] dark:bg-[#0f1113]">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-12">
           <div>
@@ -96,6 +96,12 @@ export default function Footer() {
           </p>
           <p className="text-[12px] text-[#7a8288] dark:text-[#8f989f]">
             Built with React, Tailwind, and Motion.
+          </p>
+        </div>
+
+        <div aria-hidden="true" className="mt-10 flex justify-center overflow-hidden pt-2">
+          <p className="select-none whitespace-nowrap text-center text-[88px] font-semibold leading-[0.82] tracking-[-0.06em] text-[#16181a]/[0.07] sm:text-[150px] lg:text-[220px] dark:text-[#f3f4f2]/[0.06]">
+            AnonUI
           </p>
         </div>
       </div>
