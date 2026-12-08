@@ -48,7 +48,7 @@ export default function WhatsInside() {
           </p>
         </div>
 
-        <div className="relative mt-12 overflow-hidden bg-white dark:bg-[#10243a]">
+        <div className="relative mt-12 overflow-hidden bg-[#eefaff] dark:bg-[#10243a]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
             <div className="absolute bottom-0 left-[33.333%] top-0 border-l border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
             <div className="absolute bottom-0 left-[66.666%] top-0 border-l border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
