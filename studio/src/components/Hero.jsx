@@ -4,11 +4,7 @@ import { Link } from 'react-router-dom'
 export default function Hero() {
   return (
     <section className="mx-auto max-w-[920px] py-10 text-center sm:py-14">
-      <p className="inline-flex items-center rounded-full border border-[#d8dbd9] bg-white px-3 py-1.5 font-mono text-[11px] tracking-[0.04em] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
-        Built one piece at a time
-      </p>
-
-      <h1 className="mx-auto mt-5 max-w-[760px] text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#141618] sm:text-[56px] dark:text-[#f3f4f2]">
+      <h1 className="mx-auto max-w-[760px] text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#141618] sm:text-[56px] dark:text-[#f3f4f2]">
         A simple UI library
         <span className="block text-[#5f676d] dark:text-[#a7afb5]">made to feel human.</span>
       </h1>
@@ -36,9 +32,6 @@ export default function Hero() {
         </a>
       </div>
 
-      <p className="mt-8 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">
-        React + Tailwind · Dark / light · Built in public
-      </p>
     </section>
   )
 }
