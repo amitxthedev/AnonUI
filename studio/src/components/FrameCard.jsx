@@ -12,15 +12,15 @@ export default function FrameCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(248,252,255,1)_0%,rgba(232,243,252,1)_20%,rgba(214,233,249,0.98)_55%,rgba(235,245,253,1)_82%,rgba(250,253,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(251,254,255,1)_0%,rgba(238,248,255,1)_22%,rgba(223,241,255,0.98)_55%,rgba(240,249,255,1)_82%,rgba(252,254,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/80 blur-3xl dark:bg-white/6"
+        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/85 blur-3xl dark:bg-white/6"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#4f7fae]/16 blur-3xl dark:bg-[#6fa7d8]/10"
+        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#8ec5f0]/12 blur-3xl dark:bg-[#6fa7d8]/10"
       />
       <div className="relative pl-28 pt-32 sm:pl-48 sm:pt-48">
         <div className="border-l border-t border-[#141618] bg-white px-7 py-8 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
