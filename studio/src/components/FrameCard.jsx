@@ -12,18 +12,18 @@ export default function FrameCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.98)_0%,rgba(244,244,242,0.95)_28%,rgba(214,218,220,0.55)_58%,rgba(120,126,132,0.18)_100%)] dark:bg-[radial-gradient(circle_at_18%_20%,rgba(70,76,82,0.45)_0%,rgba(34,38,42,0.72)_35%,rgba(20,23,26,0.96)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(248,252,255,1)_0%,rgba(232,243,252,1)_20%,rgba(214,233,249,0.98)_55%,rgba(235,245,253,1)_82%,rgba(250,253,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-10 top-10 h-56 w-56 rounded-full bg-white/80 blur-3xl dark:bg-white/6"
+        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/80 blur-3xl dark:bg-white/6"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-16 h-40 w-40 rounded-full bg-[#8a9096]/20 blur-3xl dark:bg-black/30"
+        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#4f7fae]/16 blur-3xl dark:bg-[#6fa7d8]/10"
       />
       <div className="relative pl-28 pt-32 sm:pl-48 sm:pt-48">
-        <div className="border-l border-t border-[#141618] px-7 py-8 sm:px-10 sm:py-10 dark:border-[#d9dcda]">
+        <div className="border-l border-t border-[#141618] bg-white px-7 py-8 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
           {eyebrow ? (
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
               {eyebrow}
