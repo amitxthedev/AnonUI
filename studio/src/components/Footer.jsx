@@ -54,9 +54,6 @@ export default function Footer() {
             <p className="mt-4 max-w-[300px] text-[14px] leading-7 text-[#5f676d] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#a7afb5] dark:decoration-[#3a4045]">
               A calm React component library, built one piece at a time.
             </p>
-            <p className="mt-5 font-mono text-[11px] tracking-[0.03em] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
-              Designed with care.
-            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
@@ -117,3 +114,4 @@ export default function Footer() {
     </footer>
   )
 }
+
