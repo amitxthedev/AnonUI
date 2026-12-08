@@ -33,6 +33,8 @@ import ComponentTestLabPage from '../../pages/ComponentTestLab.jsx'
 import buttonSource from '../../library/buttons/Button.jsx?raw'
 import frameCardSource from '../../library/cards/FrameCard.jsx?raw'
 import architecturalGridSource from '../../library/layouts/ArchitecturalGrid.jsx?raw'
+import badgeSource from '../../library/badges/Badge.jsx?raw'
+import inputSource from '../../library/inputs/Input.jsx?raw'
 
 /**
  * Single source of truth for AnonUI component/design-system entries.
@@ -129,7 +131,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'badge', dependencies: [] },
     dependencies: [],
     preview: { featured: true, featuredOrder: 4, previewKey: 'badges' },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Badge.jsx', path: 'studio/src/library/badges/Badge.jsx', content: badgeSource },
+    ],
   },
   {
     name: 'Cards',
@@ -165,7 +169,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'input', dependencies: [] },
     dependencies: [],
     preview: { featured: true, featuredOrder: 2, previewKey: 'inputs' },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Input.jsx', path: 'studio/src/library/inputs/Input.jsx', content: inputSource },
+    ],
   },
   {
     name: 'Controls',

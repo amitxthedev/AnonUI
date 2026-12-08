@@ -1,10 +1,13 @@
 ﻿import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight } from 'lucide-react'
+import { Highlight, themes } from 'prism-react-renderer'
 import { getRelatedEntries } from '../../design-system/registry/selectors.js'
 import FrameCard from '../../library/cards/FrameCard.jsx'
 import ArchitecturalGrid from '../../library/layouts/ArchitecturalGrid.jsx'
 import { Button, IconButton } from '../../library/buttons/Button.jsx'
+import Badge from '../../library/badges/Badge.jsx'
+import { Field, Input, Textarea, Select } from '../../library/inputs/Input.jsx'
 
 function useCopy() {
   const [copied, setCopied] = useState(false)
@@ -22,6 +25,7 @@ function useCopy() {
 
 function CodeBlock({ file }) {
   const { copied, copy } = useCopy()
+  const code = (file.content || '').replace(/\n$/, '')
   return (
     <div className="overflow-hidden rounded-2xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
       <div className="flex items-center justify-between gap-3 border-b border-[#e6e7e5] px-4 py-3 dark:border-[#2a2f33]">
@@ -31,14 +35,27 @@ function CodeBlock({ file }) {
         </div>
         <button
           type="button"
-          onClick={() => copy(file.content)}
+          onClick={() => copy(code)}
           className="inline-flex items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 py-2 text-[12px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}
           {copied ? 'Copied' : 'Copy code'}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 text-[12px] leading-6 text-[#2d3236] dark:text-[#d7dcdf]"><code>{file.content}</code></pre>
+      <Highlight theme={themes.vsDark} code={code} language="jsx">
+        {({ style, tokens, getLineProps, getTokenProps }) => (
+          <pre className="overflow-x-auto p-4 text-[12px] leading-6" style={{ ...style, margin: 0, background: '#14171a' }}>
+            {tokens.map((line, i) => (
+              <div key={i} {...getLineProps({ line })}>
+                <span className="inline-block w-8 select-none pr-3 text-right text-[#5f676d]">{i + 1}</span>
+                {line.map((token, key) => (
+                  <span key={key} {...getTokenProps({ token })} />
+                ))}
+              </div>
+            ))}
+          </pre>
+        )}
+      </Highlight>
     </div>
   )
 }
@@ -175,10 +192,45 @@ function ButtonsPreview() {
   )
 }
 
+function BadgesPreview() {
+  const [variant, setVariant] = useState('success')
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3">
+        <label className="text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Variant</label>
+        <select value={variant} onChange={(e) => setVariant(e.target.value)} className="h-9 rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]">
+          {['default','success','warning','danger','info','outline','solid','muted'].map((v)=><option key={v} value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div className="flex flex-wrap gap-3 rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+        <Badge variant={variant}>Label</Badge>
+        <Badge variant="outline" dot="success">Published</Badge>
+        <Badge variant="solid">Solid</Badge>
+      </div>
+    </div>
+  )
+}
+
+function InputsPreview() {
+  const [value, setValue] = useState('')
+  return (
+    <div className="max-w-[420px] space-y-4 rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+      <Field label="Email" htmlFor="preview-email" hint="We'll never share your email.">
+        <Input id="preview-email" type="email" placeholder="name@company.com" value={value} onChange={(e)=>setValue(e.target.value)} />
+      </Field>
+      <Field label="Message" htmlFor="preview-msg">
+        <Textarea id="preview-msg" rows={4} placeholder="Write a short message..." />
+      </Field>
+    </div>
+  )
+}
+
 const previewMap = {
   'frame-card': FrameCardPreview,
   'architectural-grid': ArchitecturalGridPreview,
   'buttons': ButtonsPreview,
+  'badges': BadgesPreview,
+  'inputs': InputsPreview,
 }
 
 export default function ComponentDocPage({ entry }) {
@@ -212,8 +264,8 @@ export default function ComponentDocPage({ entry }) {
             )}
           </PreviewFrame>
 
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
-            <div className="min-w-0 space-y-4">
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
+            <div className="mx-auto min-w-0 w-full max-w-[980px] space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
                 {files.length > 1 ? (
@@ -231,7 +283,7 @@ export default function ComponentDocPage({ entry }) {
               )}
             </div>
 
-            <aside className="space-y-4 xl:sticky xl:top-6">
+            <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Dependencies</p>
                 {entry.dependencies?.length ? (
