@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp } from 'lucide-react'
+import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp, LayoutGrid } from 'lucide-react'
 import SideNav from './components/SideNav.jsx'
 import TopNav from './components/TopNav.jsx'
 import TypographySection from './pages/Typography.jsx'
@@ -14,6 +14,7 @@ import BreadcrumbsSection from './pages/Breadcrumbs.jsx'
 import ControlsSection from './pages/Controls.jsx'
 import DropdownSection from './pages/Dropdown.jsx'
 import AccordionSection from './pages/Accordion.jsx'
+import GridsSection from './pages/Grids.jsx'
 
 const groups = [
   {
@@ -22,6 +23,7 @@ const groups = [
     items: [
       { id: 'typography', label: 'Typography', icon: Type },
       { id: 'icons', label: 'Icons', icon: Shapes },
+      { id: 'grids', label: 'Grids', icon: LayoutGrid },
     ],
   },
   {
@@ -63,6 +65,7 @@ const pages = {
   controls: ControlsSection,
   dropdown: DropdownSection,
   accordion: AccordionSection,
+  grids: GridsSection,
 }
 
 export default function App() {
