@@ -2,6 +2,7 @@ import TopNav from '../components/TopNav.jsx'
 import Hero from '../components/Hero.jsx'
 import ComponentsPreview from '../components/ComponentsPreview.jsx'
 import WhyAnonUI from '../components/WhyAnonUI.jsx'
+import WhatsInside from '../components/WhatsInside.jsx'
 
 export default function Landing({ dark, onToggleTheme }) {
   return (
@@ -17,6 +18,7 @@ export default function Landing({ dark, onToggleTheme }) {
           <Hero />
           <ComponentsPreview />
           <WhyAnonUI />
+          <WhatsInside />
         </main>
       </div>
     </div>
