@@ -12,15 +12,15 @@ export default function FrameCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(250,255,255,1)_0%,rgba(236,250,251,1)_22%,rgba(220,244,246,0.98)_55%,rgba(238,251,252,1)_82%,rgba(251,255,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(246,253,255,1)_0%,rgba(228,246,255,1)_22%,rgba(204,238,255,0.98)_55%,rgba(232,248,255,1)_82%,rgba(248,253,255,1)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/85 blur-3xl dark:bg-white/6"
+        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/80 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#9edee5]/14 blur-3xl dark:bg-[#6fa7d8]/10"
+        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#37c6ff]/18 blur-3xl"
       />
 
       <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px]">
