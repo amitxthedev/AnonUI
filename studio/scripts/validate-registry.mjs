@@ -49,6 +49,33 @@ for (const imp of rawImports) {
   if (!fs.existsSync(abs)) errors.push(`Missing raw import target: ${imp}`)
 }
 
+// catch accidental source sharing (e.g. Accordion pointing to Dropdown.jsx)
+const sourceOwners = new Map()
+for (const e of entries) {
+  const sourceMatches = [...e.block.matchAll(/path:\s*'([^']+)'/g)].map(x=>x[1]).filter(p=>p.startsWith('studio/'))
+  for (const sp of sourceMatches) {
+    const base = path.basename(sp)
+    const owners = sourceOwners.get(base) || []
+    owners.push(e.slug)
+    sourceOwners.set(base, owners)
+    // dependency sanity check
+    const abs = path.join(repoRoot, sp)
+    if (fs.existsSync(abs)) {
+      const src = fs.readFileSync(abs,'utf8')
+      if (src.includes("from 'motion/react'") && !e.block.includes("'motion'")) {
+        errors.push(`${e.slug}: source uses motion/react but dependency not declared`)
+      }
+      if (src.includes("from 'lucide-react'") && !e.block.includes("'lucide-react'")) {
+        // lucide icons are common peer-like import; warn only if not mentioned anywhere (allow)
+      }
+    }
+  }
+}
+for (const [base, owners] of sourceOwners.entries()) {
+  const unique = [...new Set(owners)]
+  if (unique.length > 1) errors.push(`Source file ${base} is referenced by multiple entries: ${unique.join(', ')}`)
+}
+
 console.log(`Registry entries: ${entries.length}`)
 console.log(`Approved public: ${entries.filter(e=>e.status==='approved'&&e.visibility==='public').length}`)
 console.log(`Errors: ${errors.length}`)
