@@ -9,7 +9,7 @@ export default function TopBar({ title, dark, onToggleTheme }) {
       </div>
       <button
         onClick={onToggleTheme}
-        className="inline-flex items-center gap-2 rounded-lg border border-[#cfd4d2] bg-white px-3 py-2 text-[13px] font-medium text-[#1a1d1f] transition-colors hover:bg-[#f5f5f3] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2] dark:hover:bg-[#1c2023]"
+        className="inline-flex items-center gap-2 rounded-lg border border-[#cfd4d2] bg-white px-3 py-2 text-[13px] font-medium text-[#1a1d1f] hover:bg-[#f5f5f3] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2] dark:hover:bg-[#1c2023]"
       >
         {dark ? <Sun size={15} /> : <Moon size={15} />}
         {dark ? 'Light mode' : 'Dark mode'}

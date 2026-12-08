@@ -15,37 +15,20 @@ import ControlsSection from './pages/Controls.jsx'
 import DropdownSection from './pages/Dropdown.jsx'
 import AccordionSection from './pages/Accordion.jsx'
 
-const groups = [
-  {
-    label: 'Foundations',
-    items: [
-      { id: 'typography', label: 'Typography', icon: Type },
-      { id: 'icons', label: 'Icons', icon: Shapes },
-    ],
-  },
-  {
-    label: 'Components',
-    items: [
-      { id: 'buttons', label: 'Buttons', icon: Square },
-      { id: 'badges', label: 'Badges', icon: BadgeCheck },
-      { id: 'cards', label: 'Cards', icon: CreditCard },
-      { id: 'inputs', label: 'Inputs', icon: TextCursorInput },
-      { id: 'controls', label: 'Controls', icon: ToggleLeft },
-      { id: 'dropdown', label: 'Dropdown', icon: ChevronDownSquare },
-      { id: 'accordion', label: 'Accordion', icon: ChevronsDownUp },
-    ],
-  },
-  {
-    label: 'Navigation',
-    items: [
-      { id: 'navigation', label: 'Navigation', icon: PanelLeft },
-      { id: 'tabs', label: 'Tabs', icon: PanelTop },
-      { id: 'breadcrumbs', label: 'Breadcrumbs', icon: ChevronRight },
-    ],
-  },
+const items = [
+  { id: 'typography', label: 'Typography', icon: Type },
+  { id: 'buttons', label: 'Buttons', icon: Square },
+  { id: 'badges', label: 'Badges', icon: BadgeCheck },
+  { id: 'cards', label: 'Cards', icon: CreditCard },
+  { id: 'icons', label: 'Icons', icon: Shapes },
+  { id: 'inputs', label: 'Inputs', icon: TextCursorInput },
+  { id: 'navigation', label: 'Navigation', icon: PanelLeft },
+  { id: 'tabs', label: 'Tabs', icon: PanelTop },
+  { id: 'breadcrumbs', label: 'Breadcrumbs', icon: ChevronRight },
+  { id: 'controls', label: 'Controls', icon: ToggleLeft },
+  { id: 'dropdown', label: 'Dropdown', icon: ChevronDownSquare },
+  { id: 'accordion', label: 'Accordion', icon: ChevronsDownUp },
 ]
-
-const items = groups.flatMap((g) => g.items)
 
 const pages = {
   typography: TypographySection,
@@ -81,7 +64,7 @@ export default function App() {
     <div className={dark ? 'dark' : ''}>
       <div className="h-screen overflow-hidden bg-[#f4f4f2] text-[#16181a] dark:bg-[#0f1113] dark:text-[#f3f4f2]">
         <div className="flex h-screen">
-          <Sidebar groups={groups} active={active} onSelect={setActive} />
+          <Sidebar items={items} active={active} onSelect={setActive} />
 
           <main className="min-w-0 flex-1 overflow-y-auto">
             <TopBar title={title} dark={dark} onToggleTheme={toggleTheme} />
