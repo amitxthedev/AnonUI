@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowRight, Calendar, Clock, Folder, MoreHorizontal, TrendingUp } from 'lucide-react'
+import FrameCard from '../components/FrameCard.jsx'
 
 function CardShell({ className = '', children }) {
   return (
@@ -23,6 +24,20 @@ export default function CardsSection() {
         <p className="mt-3 max-w-[680px] text-[15px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
           A few card layouts for common jobs — notes, features, links, and numbers.
         </p>
+      </div>
+
+      <div>
+        <div className="mb-3 flex items-center gap-3">
+          <p className="text-[13px] font-medium text-[#5f676d] dark:text-[#a7afb5]">Frame card (exploration)</p>
+          <span className="rounded-md border border-[#ddd5bf] bg-[#f8f4e8] px-2 py-1 font-mono text-[10px] text-[#6a5a2f] dark:border-[#4f452b] dark:bg-[#211d14] dark:text-[#e6d8a8]">Specimen</span>
+        </div>
+        <div className="max-w-[760px]">
+          <FrameCard
+            heading="A quieter card"
+            description="A simple frame for text and small details. It leaves room to breathe and keeps the structure visible."
+            actionLabel="Read more"
+          />
+        </div>
       </div>
 
       <div className="grid gap-8 xl:grid-cols-2">
