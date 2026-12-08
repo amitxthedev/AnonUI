@@ -34,8 +34,12 @@ export default function GridsSection() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
             <div className="absolute bottom-0 left-[31%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
             <div className="absolute bottom-0 left-[69%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[8%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[22%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
             <div className="absolute left-0 right-0 top-[36%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[52%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
             <div className="absolute left-0 right-0 top-[68%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[84%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[31%_38%_31%]">
