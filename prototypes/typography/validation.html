@@ -1,0 +1,336 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnonUI Typography Validation — Direction 1 Precision Grotesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --ink: #141618;
+      --muted: #5f676d;
+      --bg: #f3f3f1;
+      --paper: #ffffff;
+      --line: #d9dcda;
+      --line-soft: #e7e8e6;
+      --black: #0f1113;
+      --black-soft: #171a1d;
+      --white: #f7f7f5;
+      --focus: #7aa7ba;
+
+      --display-size: 56px; --display-lh: 0.98; --display-ls: -0.035em; --display-w: 600;
+      --h1-size: 40px; --h1-lh: 1.05; --h1-ls: -0.03em; --h1-w: 600;
+      --h2-size: 30px; --h2-lh: 1.15; --h2-ls: -0.02em; --h2-w: 600;
+      --h3-size: 22px; --h3-lh: 1.25; --h3-ls: -0.01em; --h3-w: 500;
+      --h4-size: 18px; --h4-lh: 1.35; --h4-ls: -0.005em; --h4-w: 600;
+      --h5-size: 15px; --h5-lh: 1.45; --h5-ls: 0em; --h5-w: 600;
+      --h6-size: 13px; --h6-lh: 1.45; --h6-ls: 0.04em; --h6-w: 600;
+      --body-size: 16px; --body-lh: 1.75; --body-ls: 0em; --body-w: 400;
+      --support-size: 14px; --support-lh: 1.7; --support-ls: 0em; --support-w: 400;
+      --label-size: 12px; --label-lh: 1.4; --label-ls: 0.06em; --label-w: 500;
+      --nav-size: 14px; --nav-lh: 1.4; --nav-ls: 0em; --nav-w: 500;
+      --button-size: 14px; --button-lh: 1; --button-ls: 0em; --button-w: 500;
+      --metric-size: 40px; --metric-lh: 1; --metric-ls: -0.03em; --metric-w: 600;
+      --mono-size: 13px; --mono-lh: 1.7; --mono-ls: 0em; --mono-w: 400;
+    }
+    @media (max-width: 768px) {
+      :root {
+        --display-size: 44px; --display-lh: 1.0;
+        --h1-size: 34px; --h1-lh: 1.08;
+        --h2-size: 26px; --h2-lh: 1.18;
+        --h3-size: 20px; --h3-lh: 1.28;
+        --h4-size: 17px;
+        --metric-size: 34px;
+      }
+    }
+    @media (max-width: 420px) {
+      :root {
+        --display-size: 38px;
+        --h1-size: 30px;
+        --h2-size: 24px;
+        --h3-size: 19px;
+        --body-size: 15px;
+        --support-size: 13px;
+        --metric-size: 32px;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: var(--body-size); line-height: var(--body-lh); }
+    body.dark { --bg:#0f1113; --paper:#14171a; --ink:#f3f4f2; --muted:#a7afb5; --line:#2a2f33; --line-soft:#23282c; }
+    body.dark .specimen { border-color:#2a2f33; background:var(--paper); }
+    body.dark .nav, body.dark .scale-head, body.dark .scale-wrap { background:#14171a; }
+    body.dark .nav-links a { color:#e7e9e7; }
+    body.dark .nav-links a.muted { color:#a7afb5; }
+    body.dark .page-note { background:#15181b; color:#b6bdc2; border-color:#2a2f33; }
+    body.dark .block-label { color:#98a1a8; }
+    body.dark .body { color:#d7dcdf; }
+    body.dark .support, body.dark .help, body.dark .version { color:#a7afb5; }
+    body.dark .label { color:#c6ccd1; }
+    body.dark .input { background:#101214; color:#f3f4f2; border-color:#3a4045; }
+    body.dark .input::placeholder { color:#7f878d; }
+    body.dark .btn-secondary, body.dark .icon-btn { background:#14171a; color:#f3f4f2; border-color:#3a4045; }
+    body.dark .btn-secondary:hover, body.dark .icon-btn:hover { background:#1a1e22; }
+    body.dark .btn-primary { background:#f3f4f2; color:#111315; border-color:#f3f4f2; }
+    body.dark th { background:#171b1e; color:#b7bfc5; }
+    body.dark td { color:#d7dcdf; }
+    body.dark td.mono { color:#b8c1c7; }
+    body.dark .metric-delta { color:#9bc2a8; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 48px; }
+    .eyebrow { margin: 0 0 8px; font-size: var(--label-size); line-height: var(--label-lh); letter-spacing: var(--label-ls); font-weight: var(--label-w); text-transform: uppercase; color: var(--muted); }
+    .page-title { margin: 0 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+    .page-lede { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; max-width: 860px; }
+    .page-note { margin-top: 18px; margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--line); background: #fbfbfa; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .page-note strong { color: var(--ink); }
+
+    .specimen { margin-top: 24px; border: 1px solid #cfd3d1; background: var(--paper); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: #fcfcfb; }
+    .brand { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { font-size: var(--nav-size); line-height: var(--nav-lh); font-weight: var(--nav-w); color: #2a2e32; text-decoration: none; }
+    .nav-links a.muted { color: var(--muted); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .version { font-family: var(--font-mono); font-size: 12px; color: #5d646b; }
+
+    .specimen-header { padding: 28px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .specimen-header .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.8; text-align: right; white-space: nowrap; }
+    .specimen-body { padding: 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; }
+    .main-col, .side-col { min-width: 0; }
+    .block { padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
+    .block:first-child { padding-top: 0; }
+    .block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .block-label { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; color: #6b7278; letter-spacing: 0.02em; }
+
+    .display { margin: 0; font-size: var(--display-size); line-height: var(--display-lh); letter-spacing: var(--display-ls); font-weight: var(--display-w); max-width: 980px; }
+    h1,h2,h3,h4,h5,h6,p { margin: 0; }
+    .h1 { font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); font-weight: var(--h1-w); }
+    .h2 { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); font-weight: var(--h2-w); }
+    .h3 { font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); font-weight: var(--h3-w); }
+    .h4 { font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); font-weight: var(--h4-w); }
+    .h5 { font-size: var(--h5-size); line-height: var(--h5-lh); letter-spacing: var(--h5-ls); font-weight: var(--h5-w); }
+    .h6 { font-size: var(--h6-size); line-height: var(--h6-lh); letter-spacing: var(--h6-ls); font-weight: var(--h6-w); text-transform: uppercase; }
+    .body { font-size: var(--body-size); line-height: var(--body-lh); letter-spacing: var(--body-ls); font-weight: var(--body-w); color: #2a2f33; max-width: 680px; }
+    .support { font-size: var(--support-size); line-height: var(--support-lh); color: var(--muted); max-width: 640px; }
+    .label { display: inline-block; font-size: var(--label-size); line-height: var(--label-lh); letter-spacing: var(--label-ls); font-weight: var(--label-w); text-transform: uppercase; color: #50575d; }
+    .mono { font-family: var(--font-mono); font-size: var(--mono-size); line-height: var(--mono-lh); }
+
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn { appearance: none; border: 1px solid transparent; background: transparent; font-family: var(--font-sans); font-size: var(--button-size); line-height: var(--button-lh); font-weight: var(--button-w); padding: 11px 16px; cursor: default; border-radius: 4px; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+    .btn-primary { background: #141618; color: #fff; border-color: #141618; }
+    .btn-primary:hover { background: #000; }
+    .btn-secondary { background: #fff; color: #141618; border-color: #b8bcba; }
+    .btn-secondary:hover { background: #f5f5f3; border-color: #8f9598; }
+    .btn:focus-visible, .input:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #b8bcba; background: #fff; border-radius: 4px; color: #141618; padding: 0; }
+    .icon-btn:hover { background: #f5f5f3; border-color: #8f9598; }
+    .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .field { max-width: 440px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; line-height: 1.4; font-weight: 500; color: #2f3438; }
+    .input { width: 100%; padding: 12px 13px; font-family: var(--font-sans); font-size: 14px; line-height: 1.4; color: var(--ink); background: #fff; border: 1px solid #b8bcba; border-radius: 4px; }
+    .input::placeholder { color: #8b9196; }
+    .input:hover { border-color: #8f9598; }
+    .help { margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+    /* Dark card (exploration treatment per feedback) */
+    .card { background: #0f1113; color: #f5f5f3; padding: 22px; max-width: 440px; border: 1px solid #1f2326; }
+    .card .label { color: #a8b0b6; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; color: #ffffff; }
+    .card p { color: #c9ced2; font-size: 14px; line-height: 1.75; margin-bottom: 18px; max-width: 34ch; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid #2a2f33; }
+    .card .meta { font-family: var(--font-mono); font-size: 12px; color: #aeb6bc; }
+    .card-link { font-size: 13px; font-weight: 500; color: #ffffff; text-decoration: none; border-bottom: 1px solid #6f787e; padding-bottom: 2px; }
+
+    .metric { padding: 8px 0; }
+    .metric-value { margin: 8px 0 6px; font-size: var(--metric-size); line-height: var(--metric-lh); letter-spacing: var(--metric-ls); font-weight: var(--metric-w); color: var(--ink); }
+    .metric-delta { font-size: 13px; line-height: 1.5; color: #435c50; font-family: var(--font-mono); }
+
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; font-size: 11px; line-height: 1; font-weight: 500; letter-spacing: 0.02em; border-radius: 3px; border: 1px solid transparent; font-family: var(--font-sans); }
+    .badge-neutral { background: #f0f1f0; color: #3e454a; border-color: #d5d8d6; }
+    .badge-accent { background: #151718; color: #f5f5f3; border-color: #151718; }
+    .badge-outline { background: #fff; color: #3e454a; border-color: #bfc4c8; }
+    .badge .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+
+    .scale-wrap { margin-top: 24px; border: 1px solid var(--line); background: #fff; }
+    .scale-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .scale-head h2 { font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 6px; font-weight: 600; }
+    .scale-head p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #5a6168; font-weight: 500; background: #fafaf9; }
+    td { color: #2d3236; }
+    td.mono { font-family: var(--font-mono); font-size: 12px; color: #4f565c; }
+    .footer-note { margin-top: 18px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+    @media (max-width: 980px) {
+      .specimen-body { grid-template-columns: 1fr; }
+      .specimen-header { flex-direction: column; }
+      .specimen-header .meta { text-align: left; white-space: normal; }
+    }
+    @media (max-width: 700px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .wrap { padding: 20px 14px 36px; }
+      .specimen-body, .specimen-header, .nav { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">AnonUI / Typography Validation / Direction 1</p>
+    <h1 class="page-title">Precision Grotesk — compact validation specimen</h1>
+    <p class="page-lede">Exploration specimen for typography validation only. Direction 1 (IBM Plex Sans + IBM Plex Mono) is selected as an exploration direction, not final approval. Badges and icon are temporary exploration elements.</p>
+    <div class="page-note"><strong>Scope note:</strong> This page validates typography in a small UI context. Component visuals are exploratory (including the dark card treatment) and are not final AnonUI design decisions.</div>
+
+    <section class="specimen" aria-label="Typography validation specimen">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#">AnonUI</a>
+        <div class="nav-links">
+          <a href="#">Foundations</a>
+          <a href="#">Components</a>
+          <a href="#">Research</a>
+          <a href="#" class="muted">Docs</a>
+        </div>
+        <div class="nav-right">
+          <span class="version">v0.1.0</span>
+          <button class="btn btn-secondary" id="themeToggle" style="padding:9px 12px;">Dark mode</button>
+          <button class="icon-btn" aria-label="Open search (temporary icon)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.25"></circle><path d="M16 16l4.2 4.2"></path></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="specimen-header">
+        <div>
+          <p class="eyebrow">Foundation / Typography</p>
+          <p class="display">Design systems, made deliberate.</p>
+        </div>
+        <div class="meta">
+          <div>direction: precision-grotesk</div>
+          <div>status: exploration</div>
+          <div>updated: 2026-12-08</div>
+        </div>
+      </div>
+
+      <div class="specimen-body">
+        <div class="main-col">
+          <div class="block">
+            <span class="block-label">H1–H6 hierarchy</span>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <h1 class="h1">H1 — Build an interface language</h1>
+              <h2 class="h2">H2 — Components with clear intent</h2>
+              <h3 class="h3">H3 — Typography sets the tone</h3>
+              <h4 class="h4">H4 — Readable at every scale</h4>
+              <h5 class="h5">H5 — Supporting structure for dense UI</h5>
+              <h6 class="h6">H6 — System label / section marker</h6>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="block-label">Body / supporting text</span>
+            <p class="body">AnonUI studies how strong products communicate through type, spacing, and structure. The goal is not to mimic a familiar interface, but to build a clear system that helps teams make better decisions with less visual noise.</p>
+            <p class="support" style="margin-top:10px;">Supporting text provides context without competing with primary content. It should remain legible at smaller sizes and keep a calm rhythm in dense layouts.</p>
+          </div>
+
+          <div class="block">
+            <span class="block-label">Buttons / labels / monospace usage</span>
+            <p class="label" style="margin-bottom:10px;">Actions</p>
+            <div class="button-row">
+              <button class="btn btn-primary">Primary action</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="icon-btn" aria-label="Bookmark (temporary icon)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h12v14l-6-4-6 4z"></path></svg>
+              </button>
+            </div>
+            <p class="mono" style="margin-top:12px; color:#4f565c;">mono: token.id = "type.body.md" · tracking = 0 · weight = 400</p>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="block">
+            <span class="block-label">Text input</span>
+            <div class="field">
+              <label for="project-name">Project name</label>
+              <input class="input" id="project-name" type="text" placeholder="AnonUI design system" />
+              <p class="help">Use a clear name. This field is a typography/layout test only.</p>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="block-label">Card (heading + description) — dark exploration</span>
+            <article class="card">
+              <span class="label">Component</span>
+              <h3>Typography foundations</h3>
+              <p>Define readable scales, consistent roles, and predictable hierarchy before building complex components.</p>
+              <div class="card-footer">
+                <div class="meta">owner: design-system · status: draft</div>
+                <a class="card-link" href="#">Read spec</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="block">
+            <span class="block-label">Metric display / numbers</span>
+            <div class="metric">
+              <span class="label">Components reviewed</span>
+              <div class="metric-value">24</div>
+              <div class="metric-delta">+3 this week · 96% coverage</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="block-label">Badges (temporary exploration elements)</span>
+            <div class="badge-row" aria-label="Temporary badge exploration">
+              <span class="badge badge-neutral"><span class="dot" aria-hidden="true"></span>Draft</span>
+              <span class="badge badge-accent">In review</span>
+              <span class="badge badge-outline">v0.1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scale-wrap" aria-label="Proposed type scale">
+      <div class="scale-head">
+        <h2>Proposed type scale (not final)</h2>
+        <p>Direction 1 / Precision Grotesk. Desktop values shown with responsive adjustments at 768px and 420px. Values are proposals for validation.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Role</th><th>Desktop</th><th>Tablet (<=768)</th><th>Mobile (<=420)</th><th>Weight</th><th>Tracking</th><th>Usage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Display</td><td class="mono">56 / 0.98</td><td class="mono">44 / 1.0</td><td class="mono">38 / 1.0</td><td class="mono">600</td><td class="mono">-0.035em</td><td>Hero/major statement (rare)</td></tr>
+            <tr><td>H1</td><td class="mono">40 / 1.05</td><td class="mono">34 / 1.08</td><td class="mono">30 / 1.08</td><td class="mono">600</td><td class="mono">-0.03em</td><td>Page title</td></tr>
+            <tr><td>H2</td><td class="mono">30 / 1.15</td><td class="mono">26 / 1.18</td><td class="mono">24 / 1.18</td><td class="mono">600</td><td class="mono">-0.02em</td><td>Section heading</td></tr>
+            <tr><td>H3</td><td class="mono">22 / 1.25</td><td class="mono">20 / 1.28</td><td class="mono">19 / 1.28</td><td class="mono">500</td><td class="mono">-0.01em</td><td>Subsection/card title</td></tr>
+            <tr><td>H4</td><td class="mono">18 / 1.35</td><td class="mono">17 / 1.35</td><td class="mono">17 / 1.35</td><td class="mono">600</td><td class="mono">-0.005em</td><td>Small heading</td></tr>
+            <tr><td>H5</td><td class="mono">15 / 1.45</td><td class="mono">15 / 1.45</td><td class="mono">15 / 1.45</td><td class="mono">600</td><td class="mono">0</td><td>Dense UI heading</td></tr>
+            <tr><td>H6</td><td class="mono">13 / 1.45</td><td class="mono">13 / 1.45</td><td class="mono">13 / 1.45</td><td class="mono">600</td><td class="mono">+0.04em</td><td>Uppercase section marker</td></tr>
+            <tr><td>Body</td><td class="mono">16 / 1.75</td><td class="mono">16 / 1.75</td><td class="mono">15 / 1.75</td><td class="mono">400</td><td class="mono">0</td><td>Default content</td></tr>
+            <tr><td>Support</td><td class="mono">14 / 1.7</td><td class="mono">14 / 1.7</td><td class="mono">13 / 1.7</td><td class="mono">400</td><td class="mono">0</td><td>Secondary text/help</td></tr>
+            <tr><td>Label/Nav/UI</td><td class="mono">12–14 / 1.4</td><td class="mono">same</td><td class="mono">same</td><td class="mono">500</td><td class="mono">0 to +0.06em</td><td>Controls, labels, nav</td></tr>
+            <tr><td>Mono/meta</td><td class="mono">13 / 1.7</td><td class="mono">12–13</td><td class="mono">12–13</td><td class="mono">400–500</td><td class="mono">0</td><td>Metadata, IDs, versions, technical values</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">Temporary elements: badges and icon button visuals are exploration-only and not approved AnonUI component/icon designs. Dark card treatment is an exploration adjustment based on feedback, not a finalized token/design decision.</p>
+  </div>
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      btn.textContent = document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode';
+    });
+  </script>
+</body>
+</html>

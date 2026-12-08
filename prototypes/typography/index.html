@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnonUI Typography Specimen — Direction A Exploration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --paper: #ffffff;
+      --ink: #171717;
+      --muted: #5f6368;
+      --line: #d9d9d4;
+      --accent: #1f4a5c;
+      --accent-soft: #e8eff2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; line-height: 1.4; }
+    .page { max-width: 1480px; margin: 0 auto; padding: 32px 20px 56px; }
+    .topbar { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px; }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+    h1.page-title { font-size: 28px; line-height: 1.15; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
+    .lede { margin: 0; color: var(--muted); max-width: 760px; font-size: 15px; line-height: 1.7; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .panel { background: var(--paper); border: 1px solid var(--line); padding: 24px; min-width: 0; }
+    .panel-header { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; }
+    .direction-name { margin: 0; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .direction-title { margin: 6px 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+    .direction-note { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
+    .meta-row span { padding-right: 16px; border-right: 1px solid var(--line); }
+    .meta-row span:last-child { border-right: 0; padding-right: 0; }
+    .specimen { display: flex; flex-direction: column; gap: 22px; }
+    .block { padding-bottom: 18px; border-bottom: 1px solid #ececea; }
+    .block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6a6f75; margin-bottom: 10px; font-family: "IBM Plex Mono", monospace; }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav a { color: var(--ink); text-decoration: none; }
+    .nav a.muted { color: var(--muted); }
+    .display { margin: 0; }
+    .h1,.h2,.h3,.h4 { margin: 0; }
+    .body { margin: 0; color: #2a2a2a; }
+    .small { margin: 0; color: var(--muted); }
+    .ui-label { display: inline-block; color: #3e3e3e; }
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn { border: 1px solid transparent; padding: 10px 16px; font: inherit; cursor: default; }
+    .btn.primary { background: #1a1a1a; color: #fff; }
+    .btn.secondary { background: #fff; color: #1a1a1a; border-color: #bfc3c7; }
+    .btn.ghost { background: transparent; color: #1a1a1a; border-color: transparent; padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 4px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 16px; }
+    .meta-item .k { display: block; font-size: 11px; color: #6a6f75; margin-bottom: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .meta-item .v { font-size: 14px; color: #1d1d1d; }
+    .swatch-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+    /* Direction 1: Precision Grotesk */
+    .d1 { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; }
+    .d1 .display { font-size: 56px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 600; max-width: 760px; }
+    .d1 .h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; }
+    .d1 .h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+    .d1 .h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
+    .d1 .h4 { font-size: 16px; line-height: 1.4; letter-spacing: -0.005em; font-weight: 600; }
+    .d1 .body { font-size: 16px; line-height: 1.75; letter-spacing: 0; font-weight: 400; max-width: 640px; }
+    .d1 .small { font-size: 13px; line-height: 1.7; letter-spacing: 0; }
+    .d1 .ui-label { font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; font-weight: 500; text-transform: uppercase; }
+    .d1 .nav { font-size: 14px; font-weight: 500; letter-spacing: -0.005em; }
+    .d1 .btn { font-size: 14px; line-height: 1; font-weight: 500; letter-spacing: -0.005em; border-radius: 4px; }
+    .d1 .meta-item .v, .d1 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: -0.01em; }
+
+    /* Direction 2: Editorial Serif/Sans */
+    .d2 { font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; }
+    .d2 .display { font-family: "Instrument Serif", Georgia, serif; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em; font-weight: 400; max-width: 760px; }
+    .d2 .h1 { font-family: "Instrument Serif", Georgia, serif; font-size: 44px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 400; }
+    .d2 .h2 { font-family: "Instrument Serif", Georgia, serif; font-size: 32px; line-height: 1.12; letter-spacing: -0.015em; font-weight: 400; }
+    .d2 .h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+    .d2 .h4 { font-size: 15px; line-height: 1.45; letter-spacing: 0; font-weight: 600; }
+    .d2 .body { font-size: 16px; line-height: 1.8; letter-spacing: 0; font-weight: 400; max-width: 640px; }
+    .d2 .small { font-size: 13px; line-height: 1.75; letter-spacing: 0.005em; }
+    .d2 .ui-label { font-size: 12px; line-height: 1.4; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase; }
+    .d2 .nav { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+    .d2 .btn { font-size: 14px; line-height: 1; font-weight: 500; letter-spacing: 0; border-radius: 2px; }
+    .d2 .meta-item .v, .d2 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: 0; }
+
+    /* Direction 3: Readerly Technical */
+    .d3 { font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif; }
+    .d3 .display { font-family: "Source Serif 4", Georgia, serif; font-size: 58px; line-height: 1.0; letter-spacing: -0.025em; font-weight: 600; max-width: 760px; }
+    .d3 .h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 42px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; }
+    .d3 .h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; }
+    .d3 .h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+    .d3 .h4 { font-size: 16px; line-height: 1.45; letter-spacing: 0; font-weight: 600; }
+    .d3 .body { font-size: 17px; line-height: 1.75; letter-spacing: 0; font-weight: 400; max-width: 640px; }
+    .d3 .small { font-size: 14px; line-height: 1.7; letter-spacing: 0; }
+    .d3 .ui-label { font-size: 12px; line-height: 1.4; letter-spacing: 0.05em; font-weight: 600; text-transform: uppercase; }
+    .d3 .nav { font-size: 15px; font-weight: 500; letter-spacing: 0; }
+    .d3 .btn { font-size: 14px; line-height: 1; font-weight: 600; letter-spacing: 0; border-radius: 6px; }
+    .d3 .meta-item .v, .d3 .mono { font-family: "Source Code Pro", ui-monospace, monospace; font-size: 13px; letter-spacing: -0.01em; }
+
+    .comparison-note { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line); background: #fbfbfa; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    @media (max-width: 1180px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .d1 .display,.d2 .display,.d3 .display { font-size: 44px; } .d1 .h1,.d2 .h1,.d3 .h1 { font-size: 34px; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div>
+        <p class="eyebrow">AnonUI / Typography Engineering / Direction A Exploration</p>
+        <h1 class="page-title">Typography specimen — three directions, same content</h1>
+        <p class="lede">This is a comparison specimen for typography exploration only. No typography tokens are final. All three directions are evaluated against the "Technical Editorial" exploration lens: clarity, restraint, information hierarchy, and distinctive character.</p>
+      </div>
+      <div class="controls" aria-label="View controls">
+        <button class="chip active" data-filter="all" onclick="filterPanels('all', this)">All</button>
+        <button class="chip" data-filter="d1" onclick="filterPanels('d1', this)">Direction 1</button>
+        <button class="chip" data-filter="d2" onclick="filterPanels('d2', this)">Direction 2</button>
+        <button class="chip" data-filter="d3" onclick="filterPanels('d3', this)">Direction 3</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- Direction 1 -->
+      <section class="panel d1" data-dir="d1">
+        <header class="panel-header">
+          <p class="direction-name">Direction 1</p>
+          <h2 class="direction-title">Precision Grotesk</h2>
+          <p class="direction-note">A technical, engineered sans-led system. Clean and controlled, with mono used for metadata to reinforce a toolmaking character.</p>
+          <div class="meta-row">
+            <span>IBM Plex Sans</span>
+            <span>IBM Plex Mono</span>
+            <span>Sans + Mono</span>
+          </div>
+        </header>
+        <div class="specimen">
+          <div class="block"><span class="label">Navigation</span><nav class="nav"><a href="#">Products</a><a href="#">Documentation</a><a href="#">Components</a><a href="#" class="muted">Research</a></nav></div>
+          <div class="block"><span class="label">Display</span><p class="display">Design systems, made deliberate.</p></div>
+          <div class="block"><span class="label">H1</span><h1 class="h1">Build an interface language</h1></div>
+          <div class="block"><span class="label">H2</span><h2 class="h2">Components with clear intent</h2></div>
+          <div class="block"><span class="label">H3</span><h3 class="h3">Typography sets the tone</h3></div>
+          <div class="block"><span class="label">H4</span><h4 class="h4">Readable at every scale</h4></div>
+          <div class="block"><span class="label">Paragraph</span><p class="body">AnonUI studies how strong products communicate through type, spacing, and structure. The goal is not to mimic a familiar interface, but to build a clear system that helps teams make better decisions with less visual noise.</p></div>
+          <div class="block"><span class="label">Small text</span><p class="small">Supporting text should stay legible and calm. It carries context without competing with the main message.</p></div>
+          <div class="block"><span class="label">Label / UI text</span><span class="ui-label">Section label / Interface status</span></div>
+          <div class="block"><span class="label">Buttons</span><div class="button-row"><button class="btn primary">Primary action</button><button class="btn secondary">Secondary</button><button class="btn ghost">View documentation</button></div></div>
+          <div class="block"><span class="label">Numbers / Metadata</span><div class="meta-grid"><div class="meta-item"><span class="k">Section</span><span class="v">01 / Foundations</span></div><div class="meta-item"><span class="k">Components</span><span class="v">12 components</span></div><div class="meta-item"><span class="k">Updated</span><span class="v">2026-12-08</span></div><div class="meta-item"><span class="k">Version</span><span class="v">v0.1.0</span></div></div></div>
+        </div>
+      </section>
+
+      <!-- Direction 2 -->
+      <section class="panel d2" data-dir="d2">
+        <header class="panel-header">
+          <p class="direction-name">Direction 2</p>
+          <h2 class="direction-title">Editorial Contrast</h2>
+          <p class="direction-note">A serif display voice paired with a clean sans for UI and body. More expressive and editorial, while keeping controls practical.</p>
+          <div class="meta-row">
+            <span>Instrument Serif</span>
+            <span>Instrument Sans</span>
+            <span>IBM Plex Mono</span>
+          </div>
+        </header>
+        <div class="specimen">
+          <div class="block"><span class="label">Navigation</span><nav class="nav"><a href="#">Products</a><a href="#">Documentation</a><a href="#">Components</a><a href="#" class="muted">Research</a></nav></div>
+          <div class="block"><span class="label">Display</span><p class="display">Design systems, made deliberate.</p></div>
+          <div class="block"><span class="label">H1</span><h1 class="h1">Build an interface language</h1></div>
+          <div class="block"><span class="label">H2</span><h2 class="h2">Components with clear intent</h2></div>
+          <div class="block"><span class="label">H3</span><h3 class="h3">Typography sets the tone</h3></div>
+          <div class="block"><span class="label">H4</span><h4 class="h4">Readable at every scale</h4></div>
+          <div class="block"><span class="label">Paragraph</span><p class="body">AnonUI studies how strong products communicate through type, spacing, and structure. The goal is not to mimic a familiar interface, but to build a clear system that helps teams make better decisions with less visual noise.</p></div>
+          <div class="block"><span class="label">Small text</span><p class="small">Supporting text should stay legible and calm. It carries context without competing with the main message.</p></div>
+          <div class="block"><span class="label">Label / UI text</span><span class="ui-label">Section label / Interface status</span></div>
+          <div class="block"><span class="label">Buttons</span><div class="button-row"><button class="btn primary">Primary action</button><button class="btn secondary">Secondary</button><button class="btn ghost">View documentation</button></div></div>
+          <div class="block"><span class="label">Numbers / Metadata</span><div class="meta-grid"><div class="meta-item"><span class="k">Section</span><span class="v">01 / Foundations</span></div><div class="meta-item"><span class="k">Components</span><span class="v">12 components</span></div><div class="meta-item"><span class="k">Updated</span><span class="v">2026-12-08</span></div><div class="meta-item"><span class="k">Version</span><span class="v">v0.1.0</span></div></div></div>
+        </div>
+      </section>
+
+      <!-- Direction 3 -->
+      <section class="panel d3" data-dir="d3">
+        <header class="panel-header">
+          <p class="direction-name">Direction 3</p>
+          <h2 class="direction-title">Readerly Technical</h2>
+          <p class="direction-note">A serif-led heading voice with a dependable sans body. More traditional editorial readability, grounded by mono metadata.</p>
+          <div class="meta-row">
+            <span>Source Serif 4</span>
+            <span>Source Sans 3</span>
+            <span>Source Code Pro</span>
+          </div>
+        </header>
+        <div class="specimen">
+          <div class="block"><span class="label">Navigation</span><nav class="nav"><a href="#">Products</a><a href="#">Documentation</a><a href="#">Components</a><a href="#" class="muted">Research</a></nav></div>
+          <div class="block"><span class="label">Display</span><p class="display">Design systems, made deliberate.</p></div>
+          <div class="block"><span class="label">H1</span><h1 class="h1">Build an interface language</h1></div>
+          <div class="block"><span class="label">H2</span><h2 class="h2">Components with clear intent</h2></div>
+          <div class="block"><span class="label">H3</span><h3 class="h3">Typography sets the tone</h3></div>
+          <div class="block"><span class="label">H4</span><h4 class="h4">Readable at every scale</h4></div>
+          <div class="block"><span class="label">Paragraph</span><p class="body">AnonUI studies how strong products communicate through type, spacing, and structure. The goal is not to mimic a familiar interface, but to build a clear system that helps teams make better decisions with less visual noise.</p></div>
+          <div class="block"><span class="label">Small text</span><p class="small">Supporting text should stay legible and calm. It carries context without competing with the main message.</p></div>
+          <div class="block"><span class="label">Label / UI text</span><span class="ui-label">Section label / Interface status</span></div>
+          <div class="block"><span class="label">Buttons</span><div class="button-row"><button class="btn primary">Primary action</button><button class="btn secondary">Secondary</button><button class="btn ghost">View documentation</button></div></div>
+          <div class="block"><span class="label">Numbers / Metadata</span><div class="meta-grid"><div class="meta-item"><span class="k">Section</span><span class="v">01 / Foundations</span></div><div class="meta-item"><span class="k">Components</span><span class="v">12 components</span></div><div class="meta-item"><span class="k">Updated</span><span class="v">2026-12-08</span></div><div class="meta-item"><span class="k">Version</span><span class="v">v0.1.0</span></div></div></div>
+        </div>
+      </section>
+    </div>
+
+    <p class="comparison-note"><strong>Comparison note:</strong> All directions use the same sample content and similar UI structure. Differences come from type family, scale, weight, spacing, and tone. This specimen is for selection and critique only.</p>
+  </div>
+
+  <script>
+    function filterPanels(dir, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => {
+        p.style.display = (dir === 'all' || p.dataset.dir === dir) ? '' : 'none';
+      });
+      document.getElementById('grid').style.gridTemplateColumns = dir === 'all' ? '' : 'minmax(0, 900px)';
+    }
+  </script>
+</body>
+</html>
