@@ -12,15 +12,15 @@ export default function FrameCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(246,253,255,1)_0%,rgba(228,246,255,1)_22%,rgba(204,238,255,0.98)_55%,rgba(232,248,255,1)_82%,rgba(248,253,255,1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[#37c6ff]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/80 blur-3xl"
+        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#37c6ff]/18 blur-3xl"
+        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#0eaeea]/30 blur-3xl"
       />
 
       <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px]">
