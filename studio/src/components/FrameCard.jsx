@@ -8,7 +8,7 @@ export default function FrameCard({
 }) {
   return (
     <article
-      className={`relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
+      className={`group relative overflow-hidden rounded-[30px] bg-white dark:bg-[#14171a] ${className}`}
     >
       <div
         aria-hidden="true"
@@ -22,34 +22,37 @@ export default function FrameCard({
         aria-hidden="true"
         className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#9edee5]/14 blur-3xl dark:bg-[#6fa7d8]/10"
       />
-      <div className="group/inner relative pl-16 pt-20 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-10 hover:pt-12 sm:pl-28 sm:pt-28 sm:hover:pl-20 sm:hover:pt-20 lg:pl-48 lg:pt-48 lg:hover:pl-36 lg:hover:pt-36">
-        <div className="border-l border-t border-[#141618] bg-white px-6 py-7 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
-          {eyebrow ? (
-            <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
-              {eyebrow}
-            </p>
-          ) : null}
 
-          <div className="mt-10 max-w-[340px] sm:mt-14">
-            <h3 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#141618] sm:text-[34px] dark:text-[#f3f4f2]">
-              {heading}
-            </h3>
-            <p className="mt-4 text-[15px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-              {description}
-            </p>
-          </div>
+      <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px]">
+        <div className="absolute inset-0 pl-16 pt-20 sm:pl-28 sm:pt-28 lg:pl-48 lg:pt-48">
+          <div className="h-full w-full origin-bottom-right border-l border-t border-[#141618] bg-white px-6 py-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu hover:scale-[1.04] sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
+            {eyebrow ? (
+              <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
+                {eyebrow}
+              </p>
+            ) : null}
 
-          {actionLabel ? (
-            <div className="mt-10">
-              <button
-                type="button"
-                onClick={onAction}
-                className="font-mono text-[12px] tracking-[0.04em] text-[#141618] underline decoration-[#9aa2a8] underline-offset-4 transition-colors hover:decoration-[#141618] dark:text-[#f3f4f2] dark:decoration-[#6f787e] dark:hover:decoration-[#f3f4f2]"
-              >
-                {actionLabel}
-              </button>
+            <div className="mt-10 max-w-[340px] sm:mt-14">
+              <h3 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#141618] sm:text-[34px] dark:text-[#f3f4f2]">
+                {heading}
+              </h3>
+              <p className="mt-4 text-[15px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+                {description}
+              </p>
             </div>
-          ) : null}
+
+            {actionLabel ? (
+              <div className="mt-10">
+                <button
+                  type="button"
+                  onClick={onAction}
+                  className="font-mono text-[12px] tracking-[0.04em] text-[#141618] underline decoration-[#9aa2a8] underline-offset-4 transition-colors hover:decoration-[#141618] dark:text-[#f3f4f2] dark:decoration-[#6f787e] dark:hover:decoration-[#f3f4f2]"
+                >
+                  {actionLabel}
+                </button>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>
