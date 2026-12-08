@@ -29,17 +29,11 @@ export default function GridsSection() {
           <span className="rounded-md border border-[#ddd5bf] bg-[#f8f4e8] px-2 py-1 font-mono text-[10px] text-[#6a5a2f] dark:border-[#4f452b] dark:bg-[#211d14] dark:text-[#e6d8a8]">Specimen</span>
         </div>
 
-        <div className="relative overflow-hidden border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#10243a]">
+        <div className="relative overflow-hidden bg-white dark:bg-[#10243a]">
           {/* continuous structural lines */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-            <div className="absolute bottom-0 left-[31%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
-            <div className="absolute bottom-0 left-[69%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[8%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[22%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[36%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[52%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[68%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
-            <div className="absolute left-0 right-0 top-[84%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+            <div className="absolute bottom-0 left-[31%] top-0 w-px bg-[#141618]/35 dark:bg-[#d9dcda]/35" />
+            <div className="absolute bottom-0 left-[69%] top-0 w-px bg-[#141618]/35 dark:bg-[#d9dcda]/35" />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[31%_38%_31%]">
@@ -48,11 +42,15 @@ export default function GridsSection() {
               <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="64%" height="58%" />
               </div>
-              <div className="h-10 xl:h-12" />
+              <div className="flex h-10 items-center xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="64%" height="58%" />
               </div>
-              <div className="h-10 xl:h-12" />
+              <div className="flex h-10 items-center xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="64%" height="58%" />
               </div>
@@ -63,11 +61,15 @@ export default function GridsSection() {
               <div className="relative h-[190px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="58%" height="60%" />
               </div>
-              <div className="h-10 xl:h-12" />
+              <div className="flex h-10 items-center xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative h-[300px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="58%" height="56%" />
               </div>
-              <div className="h-10 xl:h-12" />
+              <div className="flex h-10 items-center xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative h-[170px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="58%" height="64%" />
               </div>
@@ -78,11 +80,15 @@ export default function GridsSection() {
               <div className="relative h-[280px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
                 <NestedFrame width="62%" height="56%" />
               </div>
-              <div className="h-10 xl:h-12 md:hidden xl:block" />
+              <div className="flex h-10 items-center md:hidden xl:flex xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative mt-6 h-[170px] overflow-hidden rounded-xl border border-[#141618] bg-white md:mt-0 dark:border-[#d9dcda] dark:bg-[#14171a]">
                 <NestedFrame width="62%" height="62%" />
               </div>
-              <div className="hidden h-10 xl:block xl:h-12" />
+              <div className="hidden h-10 items-center xl:flex xl:h-12">
+                <div className="w-full border-t border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
+              </div>
               <div className="relative mt-6 h-[240px] overflow-hidden rounded-xl border border-[#141618] bg-white md:col-span-2 md:mt-0 xl:col-span-1 dark:border-[#d9dcda] dark:bg-[#14171a]">
                 <NestedFrame width="62%" height="56%" />
               </div>
