@@ -1,5 +1,6 @@
 import TopNav from '../components/TopNav.jsx'
 import Hero from '../components/Hero.jsx'
+import ComponentsPreview from '../components/ComponentsPreview.jsx'
 
 export default function Landing({ dark, onToggleTheme }) {
   return (
@@ -13,6 +14,7 @@ export default function Landing({ dark, onToggleTheme }) {
 
         <main className="px-2 pb-10 pt-4 sm:px-4 sm:pt-6">
           <Hero />
+          <ComponentsPreview />
         </main>
       </div>
     </div>
