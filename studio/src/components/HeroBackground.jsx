@@ -4,7 +4,11 @@ const items = [
   { type: 'card' },
   { type: 'badge' },
   { type: 'toggle' },
-  { type: 'card2' },
+  { type: 'tabs' },
+  { type: 'dropdown' },
+  { type: 'accordion' },
+  { type: 'profile' },
+  { type: 'search' },
 ]
 
 function MiniItem({ type }) {
@@ -69,6 +73,53 @@ function MiniItem({ type }) {
     )
   }
 
+  if (type === 'tabs') {
+    return (
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-4 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="flex gap-4 border-b border-[#e6e7e5] pb-2 text-[13px] dark:border-[#2a2f33]">
+          <span className="border-b-2 border-[#16181a] pb-2 font-medium text-[#16181a] dark:border-[#f3f4f2] dark:text-[#f3f4f2]">Profile</span>
+          <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Settings</span>
+          <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Billing</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'dropdown') {
+    return (
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-4 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="w-[160px] rounded-xl border border-[#d9dcda] bg-white p-1.5 shadow-sm dark:border-[#2f3539] dark:bg-[#14171a]">
+          <div className="rounded-lg bg-[#f5f5f3] px-3 py-2 text-[13px] text-[#16181a] dark:bg-[#1c2023] dark:text-[#f3f4f2]">Profile</div>
+          <div className="px-3 py-2 text-[13px] text-[#5f676d] dark:text-[#a7afb5]">Settings</div>
+          <div className="px-3 py-2 text-[13px] text-[#c84545] dark:text-[#f08a8a]">Delete</div>
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'accordion') {
+    return (
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-4 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="flex items-center justify-between border-b border-[#e6e7e5] pb-3 text-[14px] font-medium text-[#16181a] dark:border-[#2a2f33] dark:text-[#f3f4f2]">
+          <span>What is AnonUI?</span>
+          <span className="text-[#6b7278] dark:text-[#9aa3aa]">⌄</span>
+        </div>
+        <p className="pt-3 text-[13px] leading-6 text-[#6b7278] dark:text-[#9aa3aa]">A small set of components built one by one.</p>
+      </div>
+    )
+  }
+
+  if (type === 'search') {
+    return (
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-4 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <p className="mb-2 text-[12px] font-medium text-[#3f464b] dark:text-[#d7dcdf]">Search</p>
+        <div className="flex h-10 items-center rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] px-3 text-[13px] text-[#8a9197] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#7f888e]">
+          Search components...
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="rounded-2xl border border-[#d9dcda] bg-white p-4 dark:border-[#2a2f33] dark:bg-[#14171a]">
       <div className="flex items-center gap-3">
@@ -85,10 +136,12 @@ function MiniItem({ type }) {
 function Column({ direction = 'up' }) {
   const doubled = [...items, ...items]
   return (
-    <div className="h-[520px] overflow-hidden">
-      <div className={direction === 'up' ? 'marquee-up flex flex-col gap-4' : 'marquee-down flex flex-col gap-4'}>
+    <div className="h-[560px] overflow-hidden">
+      <div className={direction === 'up' ? 'marquee-up flex flex-col items-center gap-4' : 'marquee-down flex flex-col items-center gap-4'}>
         {doubled.map((item, i) => (
-          <MiniItem key={`${item.type}-${i}`} type={item.type} />
+          <div key={`${item.type}-${i}`} className="w-full max-w-[280px]">
+            <MiniItem type={item.type} />
+          </div>
         ))}
       </div>
     </div>
@@ -98,15 +151,19 @@ function Column({ direction = 'up' }) {
 export default function HeroBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="mx-auto grid h-full max-w-[1400px] grid-cols-2 gap-4 px-6 opacity-55 sm:opacity-70 lg:grid-cols-3 dark:opacity-35">
-        <div className="hidden lg:block">
-          <Column direction="down" />
-        </div>
+      <div className="mx-auto grid h-full w-[2200px] max-w-none grid-cols-9 gap-5 px-6 opacity-55 sm:opacity-70 dark:opacity-35">
+        <Column direction="down" />
+        <Column direction="up" />
+        <Column direction="down" />
+        <Column direction="up" />
+        <Column direction="down" />
+        <Column direction="up" />
+        <Column direction="down" />
         <Column direction="up" />
         <Column direction="down" />
       </div>
 
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,247,245,0.92)_0%,rgba(247,247,245,0.78)_28%,rgba(247,247,245,0.35)_58%,rgba(247,247,245,0.9)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(15,17,19,0.92)_0%,rgba(15,17,19,0.78)_28%,rgba(15,17,19,0.35)_58%,rgba(15,17,19,0.92)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,247,245,0.94)_0%,rgba(247,247,245,0.82)_28%,rgba(247,247,245,0.38)_58%,rgba(247,247,245,0.92)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(15,17,19,0.94)_0%,rgba(15,17,19,0.82)_28%,rgba(15,17,19,0.38)_58%,rgba(15,17,19,0.94)_100%)]" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#f7f7f5] to-transparent dark:from-[#0f1113]" />
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f7f7f5] to-transparent dark:from-[#0f1113]" />
     </div>
