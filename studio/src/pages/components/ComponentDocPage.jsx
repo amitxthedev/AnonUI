@@ -256,31 +256,33 @@ export default function ComponentDocPage({ entry }) {
             <p className="mt-3 max-w-[760px] text-[16px] leading-8 text-[#5f676d] dark:text-[#a7afb5]">{entry.description}</p>
           </div>
 
-          <PreviewFrame width={width} setWidth={setWidth}>
-            {Preview ? <Preview /> : (
-              <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
-                Live preview for this component is not published yet. The source/docs metadata is registered.
-              </div>
-            )}
-          </PreviewFrame>
-
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
-            <div className="mx-auto min-w-0 w-full max-w-[980px] space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
-                {files.length > 1 ? (
-                  <div className="flex gap-1">
-                    {files.map((file, i) => (
-                      <button key={file.name} type="button" onClick={() => setActiveFile(i)} className={`rounded-md px-2 py-1 text-[12px] ${i === activeFile ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] dark:text-[#9aa3aa]'}`}>{file.name}</button>
-                    ))}
+            <div className="min-w-0 space-y-6">
+              <PreviewFrame width={width} setWidth={setWidth}>
+                {Preview ? <Preview /> : (
+                  <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
+                    Live preview for this component is not published yet. The source/docs metadata is registered.
                   </div>
-                ) : null}
-              </div>
-              {active ? <CodeBlock file={active} /> : (
-                <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] leading-7 text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
-                  Source code isn’t available for this one yet. Once the component is extracted into the library, the real file will show up here.
+                )}
+              </PreviewFrame>
+
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
+                  {files.length > 1 ? (
+                    <div className="flex gap-1">
+                      {files.map((file, i) => (
+                        <button key={file.name} type="button" onClick={() => setActiveFile(i)} className={`rounded-md px-2 py-1 text-[12px] ${i === activeFile ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] dark:text-[#9aa3aa]'}`}>{file.name}</button>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
-              )}
+                {active ? <CodeBlock file={active} /> : (
+                  <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] leading-7 text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
+                    Source code isn’t available for this one yet. Once the component is extracted into the library, the real file will show up here.
+                  </div>
+                )}
+              </div>
             </div>
 
             <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
