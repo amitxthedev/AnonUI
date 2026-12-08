@@ -78,7 +78,7 @@ export default function TopNav({
 
   return (
     <nav className={className}>
-      <div className="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-5">
+      <div className="flex min-h-14 items-center justify-between gap-3 px-3 sm:min-h-16 sm:px-5">
         <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <LinkComponent href={brand.href || '#'} to={brand.to} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
             {typeof brandIcon === 'string' ? (
@@ -93,7 +93,7 @@ export default function TopNav({
             <span>{brand.name || 'AnonUI'}</span>
           </LinkComponent>
 
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {links.map((link) => {
               const Icon = link.icon
               const cls = `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[14px] transition-colors ${
@@ -111,7 +111,7 @@ export default function TopNav({
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex lg:gap-3">
+        <div className="hidden items-center gap-2 md:flex md:gap-3">
           {search ? (
             <div className="relative hidden md:block">
               <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8288] dark:text-[#8f989f]" />
@@ -137,7 +137,7 @@ export default function TopNav({
 
           {actions.map((action) => {
             const Icon = action.icon
-            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'sm:inline-flex md:hidden' : 'lg:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
+            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex md:hidden' : 'md:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
             if (action.onClick) {
               return (
                 <button key={action.label} type="button" onClick={action.onClick} className={cls}>
@@ -158,18 +158,18 @@ export default function TopNav({
 
           {primaryAction ? (
             primaryAction.onClick ? (
-              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] md:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </button>
             ) : (
-              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] md:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </LinkComponent>
             )
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -191,7 +191,7 @@ export default function TopNav({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#e6e7e5] lg:hidden dark:border-[#2a2f33]"
+            className="overflow-hidden border-t border-[#e6e7e5] md:hidden dark:border-[#2a2f33]"
           >
             <div className="px-4 py-4 sm:px-5">
               {search ? (
