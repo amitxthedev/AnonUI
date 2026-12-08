@@ -21,7 +21,7 @@ export default function FrameCard({
 
       <div className={`relative ${minHeightClass}`}>
         <div className={`absolute inset-0 ${offsetClass}`}>
-          <div className="h-full w-full origin-bottom-right border-l border-t border-[#141618] bg-white px-6 py-7 shadow-[0_10px_30px_rgba(16,24,40,0.10)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu hover:scale-[1.04] sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a] dark:shadow-[0_10px_30px_rgba(0,0,0,0.28)]">
+          <div className="h-full w-full origin-bottom-right bg-white px-6 py-7 shadow-[0_10px_30px_rgba(16,24,40,0.10)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu hover:scale-[1.04] sm:px-10 sm:py-10 dark:bg-[#14171a] dark:shadow-[0_10px_30px_rgba(0,0,0,0.28)]">
             {eyebrow ? (
               <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
                 {eyebrow}
