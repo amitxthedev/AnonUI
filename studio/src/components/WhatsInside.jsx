@@ -36,7 +36,7 @@ const columns = [
 
 export default function WhatsInside() {
   return (
-    <section className="px-4 py-16 sm:px-6 sm:py-20">
+    <section className="-mx-2 rounded-[36px] bg-[#eefaff] px-4 py-16 sm:-mx-4 sm:px-6 sm:py-20 dark:bg-[#10243a]">
       <div className="mx-auto max-w-[1400px]">
         <div className="mx-auto max-w-[560px] text-center">
           <p className="font-mono text-[11px] tracking-[0.04em] text-[#6b7278] dark:text-[#9aa3aa]">WHAT’S INSIDE</p>
@@ -48,7 +48,7 @@ export default function WhatsInside() {
           </p>
         </div>
 
-        <div className="relative mt-12 overflow-hidden bg-[#eefaff] dark:bg-[#10243a]">
+        <div className="relative mt-12 overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
             <div className="absolute bottom-0 left-[33.333%] top-0 border-l border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />
             <div className="absolute bottom-0 left-[66.666%] top-0 border-l border-dashed border-[#141618]/30 dark:border-[#d9dcda]/30" />

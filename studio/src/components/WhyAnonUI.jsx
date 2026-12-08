@@ -17,7 +17,7 @@ const points = [
 
 export default function WhyAnonUI() {
   return (
-    <section className="px-4 py-16 sm:px-6 sm:py-20">
+    <section className="rounded-b-[36px] px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[1400px]">
         <div className="mx-auto max-w-[620px] text-center">
           <p className="inline-flex items-center rounded-full border border-[#d9dcda] bg-[#fcfcfb] px-4 py-1.5 font-mono text-[12px] font-medium tracking-[0.06em] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#c7ced2]">

@@ -29,7 +29,7 @@ function PreviewCard({ title, to, children }) {
 
 export default function ComponentsPreview() {
   return (
-    <section className="w-full px-4 py-16 sm:px-6 sm:py-20">
+    <section className="w-full rounded-b-[36px] px-4 py-16 sm:px-6 sm:py-20">
       <div className="relative">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <PreviewCard title="Cards" to="/design-system/cards">
