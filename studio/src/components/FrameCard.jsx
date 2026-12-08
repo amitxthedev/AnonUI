@@ -10,7 +10,7 @@ export default function FrameCard({
     <article
       className={`relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
     >
-      <div className="pl-12 pt-14 sm:pl-20 sm:pt-20">
+      <div className="pl-28 pt-32 sm:pl-48 sm:pt-48">
         <div className="border-l border-t border-[#141618] px-7 py-8 sm:px-10 sm:py-10 dark:border-[#d9dcda]">
           {eyebrow ? (
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
