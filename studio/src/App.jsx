@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp, LayoutGrid } from 'lucide-react'
 import SideNav from './components/SideNav.jsx'
 import TopNav from './components/TopNav.jsx'
@@ -68,12 +69,13 @@ const pages = {
   grids: GridsSection,
 }
 
-export default function App() {
+function DesignSystemLayout() {
   const [dark, setDark] = useState(() => localStorage.getItem('anonui-theme') === 'dark')
-  const [active, setActive] = useState('typography')
+  const navigate = useNavigate()
+  const { section } = useParams()
 
+  const active = pages[section] ? section : 'typography'
   const ActivePage = pages[active]
-  const title = items.find((i) => i.id === active)?.label || 'Design system'
 
   function toggleTheme() {
     setDark((v) => {
@@ -91,11 +93,11 @@ export default function App() {
         </div>
 
         <div className="flex min-h-0 flex-1">
-          <div className="shrink-0 py-4 pl-4">
+          <div className="shrink-0 p-4">
             <SideNav
               groups={groups}
               active={active}
-              onSelect={setActive}
+              onSelect={(id) => navigate(`/design-system/${id}`)}
               title="AnonUI"
               subtitle="Design system"
               defaultOpenIds={{ foundations: true, components: true, 'navigation-group': true }}
@@ -105,17 +107,22 @@ export default function App() {
 
           <main className="scrollbar-hide min-w-0 flex-1 overflow-y-auto">
             <div className="p-8">
-              {ActivePage ? (
-                <ActivePage />
-              ) : (
-                <div className="rounded-2xl border border-[#d9dcda] bg-white p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
-                  <p className="text-[14px] text-[#5f676d] dark:text-[#a7afb5]">This section is not ready yet.</p>
-                </div>
-              )}
+              {ActivePage ? <ActivePage /> : <Navigate to="/design-system/typography" replace />}
             </div>
           </main>
         </div>
       </div>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/design-system/typography" replace />} />
+      <Route path="/design-system" element={<Navigate to="/design-system/typography" replace />} />
+      <Route path="/design-system/:section" element={<DesignSystemLayout />} />
+      <Route path="*" element={<Navigate to="/design-system/typography" replace />} />
+    </Routes>
   )
 }
