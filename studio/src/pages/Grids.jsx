@@ -45,46 +45,46 @@ export default function GridsSection() {
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[31%_38%_31%]">
             {/* Left column */}
             <div className="flex flex-col px-6 pb-8 pt-8 xl:px-8">
-              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="64%" height="44%" />
+              <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="58%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[220px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] dark:border-[#d9dcda]">
-                <NestedFrame width="64%" height="44%" />
+              <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="58%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="64%" height="44%" />
+              <div className="relative h-[220px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="58%" />
               </div>
             </div>
 
             {/* Center column */}
             <div className="flex flex-col px-6 pb-8 pt-20 md:border-l-0 xl:px-8 xl:pt-24">
-              <div className="relative h-[190px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="58%" height="48%" />
+              <div className="relative h-[190px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="60%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[300px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] dark:border-[#d9dcda]">
-                <NestedFrame width="58%" height="40%" />
+              <div className="relative h-[300px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="56%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[170px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="58%" height="52%" />
+              <div className="relative h-[170px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="64%" />
               </div>
             </div>
 
             {/* Right column */}
             <div className="flex flex-col px-6 pb-8 pt-14 md:col-span-2 md:grid md:grid-cols-2 md:gap-6 md:pt-8 xl:col-span-1 xl:flex xl:flex-col xl:gap-0 xl:px-8 xl:pt-14">
-              <div className="relative h-[280px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="62%" height="42%" />
+              <div className="relative h-[280px] overflow-hidden rounded-xl bg-white dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="56%" />
               </div>
               <div className="h-10 xl:h-12 md:hidden xl:block" />
-              <div className="relative mt-6 h-[170px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] md:mt-0 dark:border-[#d9dcda]">
-                <NestedFrame width="62%" height="50%" />
+              <div className="relative mt-6 h-[170px] overflow-hidden rounded-xl border border-[#141618] bg-white md:mt-0 dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="62%" />
               </div>
               <div className="hidden h-10 xl:block xl:h-12" />
-              <div className="relative mt-6 h-[240px] border border-[#141618] bg-white md:col-span-2 md:mt-0 xl:col-span-1 dark:border-[#d9dcda] dark:bg-[#14171a]">
-                <NestedFrame width="62%" height="42%" />
+              <div className="relative mt-6 h-[240px] overflow-hidden rounded-xl border border-[#141618] bg-white md:col-span-2 md:mt-0 xl:col-span-1 dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="56%" />
               </div>
             </div>
           </div>

@@ -1,10 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-function NestedFrame({ width = '62%', height = '46%', className = '' }) {
+function NestedFrame({ width = '62%', height = '58%', className = '' }) {
   return (
     <div
-      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl border-l border-r border-t border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
-      style={{ width, height }}
+      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out hover:[height:calc(var(--frame-h)+10%)] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)] ${className}`}
+      style={{ width, '--frame-h': height, height: 'var(--frame-h)' }}
     />
   )
 }
@@ -23,7 +23,7 @@ function GridCard({ card, index }) {
             transition: { duration: 0.35, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] },
           }
         : {})}
-      className={`relative border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${card.className || ''}`}
+      className={`relative overflow-hidden rounded-xl bg-white dark:bg-[#14171a] ${card.className || ''}`}
       style={{ minHeight: card.height }}
     >
       <NestedFrame width={card.frameWidth || '62%'} height={card.frameHeight || '46%'} />
