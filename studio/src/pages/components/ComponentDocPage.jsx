@@ -212,9 +212,9 @@ export default function ComponentDocPage({ entry }) {
             )}
           </PreviewFrame>
 
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
+            <div className="min-w-0 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
                 {files.length > 1 ? (
                   <div className="flex gap-1">
@@ -225,34 +225,38 @@ export default function ComponentDocPage({ entry }) {
                 ) : null}
               </div>
               {active ? <CodeBlock file={active} /> : (
-                <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
-                  Source file not published for this component yet.
+                <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] leading-7 text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
+                  Source code isn’t available for this one yet. Once the component is extracted into the library, the real file will show up here.
                 </div>
               )}
             </div>
 
-            <div className="space-y-4">
+            <aside className="space-y-4 xl:sticky xl:top-6">
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Dependencies</p>
                 {entry.dependencies?.length ? (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {entry.dependencies.map((dep) => (
-                      <span key={dep} className="rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1 font-mono text-[11px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#a7afb5]">{dep}</span>
-                    ))}
-                  </div>
+                  <>
+                    <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">You’ll need these packages in your project:</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {entry.dependencies.map((dep) => (
+                        <span key={dep} className="rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1 font-mono text-[11px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#a7afb5]">{dep}</span>
+                      ))}
+                    </div>
+                  </>
                 ) : (
-                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No extra runtime dependencies.</p>
+                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No extra packages needed. Just React and your Tailwind setup.</p>
                 )}
               </div>
 
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Installation</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">How to use</p>
                 {entry.install?.installable ? (
                   <pre className="mt-3 overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{entry.install.command}</code></pre>
                 ) : (
-                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-                    Manual install: copy the source file into your React + Tailwind project and install the dependencies listed above.
-                  </p>
+                  <div className="mt-3 space-y-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+                    <p>Copy the source file into your project, then import the component where you need it.</p>
+                    <p className="text-[13px] text-[#7a8288] dark:text-[#8f989f]">Works with a normal React + Tailwind setup.</p>
+                  </div>
                 )}
               </div>
 
@@ -261,17 +265,17 @@ export default function ComponentDocPage({ entry }) {
                 {related.length ? (
                   <div className="mt-3 space-y-2">
                     {related.map((item) => (
-                      <Link key={item.slug} to={item.to} className="flex items-center justify-between gap-3 rounded-lg border border-[#e3e5e3] px-3 py-2.5 text-[14px] text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#31373c] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]">
+                      <Link key={item.slug} to={item.to} className="flex items-center justify-between gap-3 rounded-lg border border-[#e3e5e3] px-3 py-2.5 text-[14px] text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] dark:border-[#31373c] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2]">
                         <span>{item.name}</span>
                         <ArrowRight size={14} className="text-[#7a8288] dark:text-[#8f989f]" />
                       </Link>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No related components yet.</p>
+                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">More related components will show up here as the library grows.</p>
                 )}
               </div>
-            </div>
+            </aside>
           </div>
     </div>
   )
