@@ -151,7 +151,7 @@ function Column({ direction = 'up' }) {
 export default function HeroBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="mx-auto grid h-full w-[2200px] max-w-none grid-cols-9 gap-5 px-6 opacity-55 sm:opacity-70 dark:opacity-35">
+      <div className="mx-auto grid h-full w-[3000px] max-w-none grid-cols-12 gap-4 px-6 opacity-55 sm:opacity-70 dark:opacity-35">
         <Column direction="down" />
         <Column direction="up" />
         <Column direction="down" />
@@ -161,6 +161,9 @@ export default function HeroBackground() {
         <Column direction="down" />
         <Column direction="up" />
         <Column direction="down" />
+        <Column direction="up" />
+        <Column direction="down" />
+        <Column direction="up" />
       </div>
 
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,247,245,0.94)_0%,rgba(247,247,245,0.82)_28%,rgba(247,247,245,0.38)_58%,rgba(247,247,245,0.92)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(15,17,19,0.94)_0%,rgba(15,17,19,0.82)_28%,rgba(15,17,19,0.38)_58%,rgba(15,17,19,0.94)_100%)]" />
