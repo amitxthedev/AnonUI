@@ -1,3 +1,5 @@
+import ArchitecturalGrid, { NestedFrame } from '../components/ArchitecturalGrid.jsx'
+
 function SectionLabel({ children }) {
   return <p className="mb-4 text-[13px] font-medium text-[#5f676d] dark:text-[#a7afb5]">{children}</p>
 }
@@ -19,6 +21,70 @@ export default function GridsSection() {
         <p className="mt-3 max-w-[680px] text-[15px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
           Layouts that feel balanced without looking too perfect.
         </p>
+      </div>
+
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="mb-4 flex items-center gap-3">
+          <p className="text-[13px] font-medium text-[#5f676d] dark:text-[#a7afb5]">Architectural grid (exploration)</p>
+          <span className="rounded-md border border-[#ddd5bf] bg-[#f8f4e8] px-2 py-1 font-mono text-[10px] text-[#6a5a2f] dark:border-[#4f452b] dark:bg-[#211d14] dark:text-[#e6d8a8]">Specimen</span>
+        </div>
+
+        <div className="relative overflow-hidden border border-[#141618] bg-[#fcfcfb] dark:border-[#d9dcda] dark:bg-[#111315]">
+          {/* continuous structural lines */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+            <div className="absolute bottom-0 left-[31%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
+            <div className="absolute bottom-0 left-[69%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[36%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+            <div className="absolute left-0 right-0 top-[68%] border-t border-dashed border-[#141618] dark:border-[#d9dcda]" />
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[31%_38%_31%]">
+            {/* Left column */}
+            <div className="flex flex-col px-6 pb-8 pt-8 xl:px-8">
+              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="44%" />
+              </div>
+              <div className="h-10 xl:h-12" />
+              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="44%" />
+              </div>
+              <div className="h-10 xl:h-12" />
+              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="64%" height="44%" />
+              </div>
+            </div>
+
+            {/* Center column */}
+            <div className="flex flex-col px-6 pb-8 pt-20 md:border-l-0 xl:px-8 xl:pt-24">
+              <div className="relative h-[190px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="48%" />
+              </div>
+              <div className="h-10 xl:h-12" />
+              <div className="relative h-[300px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="40%" />
+              </div>
+              <div className="h-10 xl:h-12" />
+              <div className="relative h-[170px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="58%" height="52%" />
+              </div>
+            </div>
+
+            {/* Right column */}
+            <div className="flex flex-col px-6 pb-8 pt-14 md:col-span-2 md:grid md:grid-cols-2 md:gap-6 md:pt-8 xl:col-span-1 xl:flex xl:flex-col xl:gap-0 xl:px-8 xl:pt-14">
+              <div className="relative h-[280px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="42%" />
+              </div>
+              <div className="h-10 xl:h-12 md:hidden xl:block" />
+              <div className="relative mt-6 h-[170px] border border-[#141618] bg-white md:mt-0 dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="50%" />
+              </div>
+              <div className="hidden h-10 xl:block xl:h-12" />
+              <div className="relative mt-6 h-[240px] border border-[#141618] bg-white md:col-span-2 md:mt-0 xl:col-span-1 dark:border-[#d9dcda] dark:bg-[#14171a]">
+                <NestedFrame width="62%" height="42%" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
