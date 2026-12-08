@@ -7,18 +7,18 @@ export default function Hero() {
   return (
     <section className="relative mx-auto max-w-[1400px] overflow-hidden px-4 py-16 text-center sm:py-20">
       <HeroBackground />
-      <div className="relative mx-auto max-w-[920px]">
+      <div className="relative mx-auto max-w-[1100px]">
       <div className="mb-6 flex items-center justify-center gap-3">
         <img src={anonuiMask} alt="AnonUI logo" className="h-10 w-10 rounded-xl" />
         <p className="text-[18px] font-semibold tracking-[-0.02em] text-[#16181a] dark:text-[#f3f4f2]">AnonUI</p>
       </div>
 
-      <h1 className="mx-auto max-w-[760px] text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#141618] sm:text-[56px] dark:text-[#f3f4f2]">
+      <h1 className="mx-auto max-w-[980px] text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#141618] sm:text-[56px] dark:text-[#f3f4f2]">
         A simple UI library
         <span className="block text-[#5f676d] dark:text-[#a7afb5]">made to feel human.</span>
       </h1>
 
-      <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-8 text-[#5f676d] sm:text-[17px] dark:text-[#a7afb5]">
+      <p className="mx-auto mt-5 max-w-[760px] text-[16px] leading-8 text-[#5f676d] sm:text-[17px] dark:text-[#a7afb5]">
         AnonUI is a small collection of components and patterns for web interfaces. It includes things like buttons, inputs, cards, navigation, and grids — built one by one with clear spacing, readable type, and calm colors.
       </p>
 
