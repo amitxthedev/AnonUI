@@ -83,11 +83,9 @@ export default function App() {
   return (
     <div className={dark ? 'dark' : ''}>
       <div className="flex h-screen flex-col overflow-hidden bg-[#f4f4f2] text-[#16181a] dark:bg-[#0f1113] dark:text-[#f3f4f2]">
-        <TopNav
-          dark={dark}
-          onToggleTheme={toggleTheme}
-          className="shrink-0 border-b border-[#d9dcda] bg-white/95 backdrop-blur dark:border-[#2a2f33] dark:bg-[#14171a]/95"
-        />
+        <div className="shrink-0 px-4 pt-4">
+          <TopNav dark={dark} onToggleTheme={toggleTheme} />
+        </div>
 
         <div className="flex min-h-0 flex-1">
           <div className="shrink-0 py-4 pl-4">
