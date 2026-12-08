@@ -13,7 +13,9 @@ function PreviewCard({ title, to, children }) {
           <ArrowRight size={15} />
         </span>
       </div>
-      {children}
+      <div className="rounded-xl border border-[#e7e8e6] bg-[#f7f7f5] p-4 dark:border-[#2a2f33] dark:bg-[#101214]">
+        {children}
+      </div>
     </Link>
   )
 }
@@ -24,21 +26,29 @@ export default function ComponentsPreview() {
       <div className="relative">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <PreviewCard title="Cards" to="/design-system/cards">
-            <div className="rounded-xl border border-[#e4e6e4] bg-[#f7f7f5] p-4 dark:border-[#2a2f33] dark:bg-[#101214]">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[14px] font-medium text-[#16181a] dark:text-[#f3f4f2]">Project notes</p>
+            <div className="rounded-xl border border-[#e3e5e3] bg-white p-4 dark:border-[#343a3f] dark:bg-[#14171a]">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[14px] font-medium text-[#16181a] dark:text-[#f3f4f2]">Project notes</p>
+                  <p className="mt-1 text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Updated 2 hours ago</p>
+                </div>
                 <span className="rounded-md border border-[#cfdad3] bg-[#eef5f1] px-2 py-1 text-[11px] font-medium text-[#355a45] dark:border-[#355044] dark:bg-[#16211b] dark:text-[#b9d8c7]">Active</span>
               </div>
-              <p className="mt-2 text-[13px] leading-6 text-[#6b7278] dark:text-[#9aa3aa]">A simple place for content and actions.</p>
+              <p className="mt-3 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
+                Keep the copy short and leave room for the action.
+              </p>
             </div>
           </PreviewCard>
 
           <PreviewCard title="Inputs" to="/design-system/inputs">
-            <p className="mb-2 text-[13px] font-medium text-[#1f2428] dark:text-[#eef0ee]">Search</p>
-            <div className="flex h-10 items-center gap-2 rounded-lg border border-[#d5d9d7] bg-[#f7f7f5] px-3 dark:border-[#3a4045] dark:bg-[#101214]">
-              <Search size={15} className="text-[#7a8288] dark:text-[#8f989f]" />
-              <span className="text-[14px] text-[#9aa2a8] dark:text-[#6f787e]">Search components...</span>
-            </div>
+            <label className="block">
+              <span className="mb-2 block text-[12px] font-medium text-[#3f464b] dark:text-[#d7dcdf]">Email address</span>
+              <div className="flex h-10 items-center gap-2 rounded-lg border border-[#d5d9d7] bg-white px-3 dark:border-[#3a4045] dark:bg-[#14171a]">
+                <Search size={15} className="text-[#7a8288] dark:text-[#8f989f]" />
+                <span className="text-[14px] text-[#9aa2a8] dark:text-[#6f787e]">name@domain.com</span>
+              </div>
+            </label>
+            <p className="mt-3 text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Helper text sits right below the field.</p>
           </PreviewCard>
 
           <PreviewCard title="Buttons" to="/design-system/buttons">
@@ -49,23 +59,30 @@ export default function ComponentsPreview() {
                 <ChevronDown size={15} />
               </button>
             </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className="inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium text-[#5f676d] hover:bg-[#eceeed] dark:text-[#a7afb5] dark:hover:bg-[#1c2023]">Ghost</button>
+              <button className="inline-flex h-9 items-center rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] font-medium text-[#3f464b] dark:border-[#3a4045] dark:bg-transparent dark:text-[#d7dcdf]">Secondary</button>
+            </div>
           </PreviewCard>
 
           <PreviewCard title="Badges" to="/design-system/badges">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-md border border-[#d7dad8] bg-[#f3f4f2] px-2.5 py-1 text-[12px] text-[#3f464b] dark:border-[#3a4045] dark:bg-[#1c2023] dark:text-[#d7dcdf]">Draft</span>
+              <span className="rounded-md border border-[#d7dad8] bg-white px-2.5 py-1 text-[12px] text-[#3f464b] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#d7dcdf]">Draft</span>
               <span className="rounded-md border border-[#cfdad3] bg-[#eef5f1] px-2.5 py-1 text-[12px] text-[#355a45] dark:border-[#355044] dark:bg-[#16211b] dark:text-[#b9d8c7]">Active</span>
               <span className="rounded-md border border-[#ddd5bf] bg-[#f8f4e8] px-2.5 py-1 text-[12px] text-[#6a5a2f] dark:border-[#4f452b] dark:bg-[#211d14] dark:text-[#e6d8a8]">In review</span>
+              <span className="rounded-md border border-[#e1cfcf] bg-[#fbf2f2] px-2.5 py-1 text-[12px] text-[#7a4646] dark:border-[#5a3a3a] dark:bg-[#211717] dark:text-[#e7caca]">Blocked</span>
             </div>
           </PreviewCard>
 
           <PreviewCard title="Tabs" to="/design-system/tabs">
-            <div className="rounded-xl border border-[#eceeed] bg-[#f7f7f5] p-4 dark:border-[#2a2f33] dark:bg-[#101214]">
-              <div className="flex gap-4 border-b border-[#e1e3e1] text-[13px] dark:border-[#2f3539]">
-                <span className="border-b-2 border-[#16181a] pb-2 font-medium text-[#16181a] dark:border-[#f3f4f2] dark:text-[#f3f4f2]">Overview</span>
-                <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Activity</span>
-                <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Settings</span>
-              </div>
+            <div className="flex gap-5 border-b border-[#e1e3e1] text-[13px] dark:border-[#2f3539]">
+              <span className="border-b-2 border-[#16181a] pb-2 font-medium text-[#16181a] dark:border-[#f3f4f2] dark:text-[#f3f4f2]">Overview</span>
+              <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Activity</span>
+              <span className="pb-2 text-[#6b7278] dark:text-[#9aa3aa]">Settings</span>
+            </div>
+            <div className="mt-4 space-y-2">
+              <div className="h-2 w-full rounded-full bg-[#e7e8e6] dark:bg-[#2a2f33]" />
+              <div className="h-2 w-2/3 rounded-full bg-[#eceeed] dark:bg-[#23282c]" />
             </div>
           </PreviewCard>
 
@@ -74,7 +91,10 @@ export default function ComponentsPreview() {
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <Bell size={16} className="text-[#5f676d] dark:text-[#9aa3aa]" />
-                  <span className="text-[14px] text-[#3f464b] dark:text-[#d7dcdf]">Email updates</span>
+                  <div>
+                    <p className="text-[14px] text-[#3f464b] dark:text-[#d7dcdf]">Email updates</p>
+                    <p className="text-[12px] text-[#7a8288] dark:text-[#8f989f]">Get product changes</p>
+                  </div>
                 </div>
                 <div className="h-6 w-11 rounded-full bg-[#16181a] p-0.5 dark:bg-[#f3f4f2]">
                   <div className="ml-auto h-5 w-5 rounded-full bg-white dark:bg-[#111315]" />
@@ -83,7 +103,10 @@ export default function ComponentsPreview() {
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <Bell size={16} className="text-[#5f676d] dark:text-[#9aa3aa]" />
-                  <span className="text-[14px] text-[#3f464b] dark:text-[#d7dcdf]">Product news</span>
+                  <div>
+                    <p className="text-[14px] text-[#3f464b] dark:text-[#d7dcdf]">Product news</p>
+                    <p className="text-[12px] text-[#7a8288] dark:text-[#8f989f]">Occasional updates</p>
+                  </div>
                 </div>
                 <div className="h-6 w-11 rounded-full border border-[#c7cdcb] bg-[#dfe3e1] p-0.5 dark:border-[#4a5258] dark:bg-[#2a2f33]">
                   <div className="h-5 w-5 rounded-full bg-white shadow-sm dark:bg-[#f3f4f2]" />
