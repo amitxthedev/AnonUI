@@ -35,9 +35,9 @@ export default function SideNav({
         ) : (
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#16181a] text-[12px] font-semibold text-white dark:bg-[#f3f4f2] dark:text-[#111315]">A</div>
         )}
-        <div>
-          <p className="text-[14px] font-semibold text-[#16181a] dark:text-[#f3f4f2]">{title}</p>
-          <p className="text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">{subtitle}</p>
+        <div className="min-w-0">
+          <p className="truncate text-[14px] font-semibold text-[#16181a] dark:text-[#f3f4f2]">{title}</p>
+          <p className="truncate text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">{subtitle}</p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export default function SideNav({
                 aria-expanded={isOpen}
               >
                 <GroupIcon size={16} strokeWidth={1.7} className="shrink-0 text-[#5f676d] dark:text-[#9aa3aa]" />
-                <span className="flex-1">{group.label}</span>
+                <span className="min-w-0 flex-1 truncate">{group.label}</span>
                 <span className="mr-1 font-mono text-[10px] text-[#8a9197] dark:text-[#8f989f]">{group.items?.length || 0}</span>
                 <motion.span animate={{ rotate: isOpen ? 0 : -90 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }} className="inline-flex text-[#7a8288] dark:text-[#8f989f]">
                   <ChevronDown size={15} />
@@ -81,7 +81,7 @@ export default function SideNav({
                             }`}
                           >
                             <Icon size={14} strokeWidth={1.7} className="shrink-0" />
-                            <span className="flex-1">{item.label}</span>
+                            <span className="min-w-0 flex-1 truncate">{item.label}</span>
                             {item.status && item.status !== 'approved' ? (
                               <span className="font-mono text-[9px] uppercase tracking-[0.04em] text-[#8a9197] dark:text-[#8f989f]">{item.status}</span>
                             ) : null}

@@ -380,7 +380,7 @@ function NavigationPreview() {
   ]
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-xl border border-[#e3e5e3] dark:border-[#31373c]">
+      <div className="rounded-xl border border-[#e3e5e3] dark:border-[#31373c]">
         <TopNav
           brand={{ name: 'AnonUI', href: '#' }}
           links={[
@@ -392,7 +392,7 @@ function NavigationPreview() {
           primaryAction={{ label: 'Get started', href: '#' }}
         />
       </div>
-      <div className="max-w-[320px]">
+      <div className="max-w-full sm:max-w-[320px]">
         <SideNav groups={groups} active={active} onSelect={setActive} title="AnonUI" subtitle="Components" />
       </div>
     </div>
