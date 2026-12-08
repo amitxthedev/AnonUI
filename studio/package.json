@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate:registry": "node scripts/validate-registry.mjs",
     "check": "node scripts/validate-registry.mjs && vite build && node scripts/smoke-routes.mjs",
-    "smoke:routes": "node scripts/smoke-routes.mjs"
+    "smoke:routes": "node scripts/smoke-routes.mjs",
+    "smoke:browser": "python scripts/browser-smoke.py http://localhost:4178"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

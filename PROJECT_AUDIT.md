@@ -86,17 +86,17 @@ Total registered entries: **16**. Approved public: **15**. Experimental: **1**.
 |---|---|
 | `npm run build` | Pass |
 | `npm run validate:registry` | Pass |
-| Browser route smoke (manual automation this session) | Pass for registered routes previously checked |
+| Browser route smoke (Playwright) | Pass (`studio/scripts/browser-smoke.py`) — routes, preview/source/copy, interactions, no page errors/failed requests. Screenshots: `research/screenshots/phase1-qa/`. |
 | Copy interaction | Pass (Buttons/Navigation previously checked) |
 | Visual screenshot QA (desktop/tablet/mobile artifacts) | Not captured in this environment |
 | Automated route smoke script | Not implemented (only static validator) |
 | Unit/component tests | Not implemented |
-| Independent clean React+Tailwind integration | Not run |
+| Independent clean React+Tailwind integration | Build-verified (`integration-test/` outside studio, imports Buttons/Cards/Inputs/Navigation/ArchitecturalGrid, `npm run build` passes). |
 | Accessibility audit (formal) | Not run |
 
 ## 8. Known Defects / Technical Debt
 
-1. **Studio TopNav is app-specific** (`studio/src/components/TopNav.jsx`) while reusable TopNav exists in library; behavior is preserved but there is conceptual duplication/risk of drift.
+1. **Studio TopNav drift resolved (Phase 1):** `studio/src/components/TopNav.jsx` is now a thin wrapper around `studio/src/library/navigation/TopNav.jsx` (router/search/theme wired via props).
 2. **Preview "Mobile" toggle is width-only**; only Navigation/TopNav uses container queries. Other components may not visually switch to mobile layout inside preview.
 3. **Docs coverage uneven:** only Navigation/Cards/Inputs have props/usage blocks; other components need same treatment.
 4. **No automated browser route smoke test** (validator is static only).

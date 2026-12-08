@@ -169,3 +169,32 @@ Direction 1 — Precision Grotesk selected as exploration direction (not final t
 - Treated Typography/Icons/Grids as foundation documentation entries (no fake source/components); documented purpose/usage/publishable artifacts.
 - Validation: `npm run build` passed. Browser automation navigated all 16 registered `/components/:slug` routes on local dev server; verified preview/source/copy presence and copy interaction (Copied state). Screenshot capture tool could not capture in this environment (visible-tab requirement).
 - See `COMPONENT_AUDIT.md` for full table and root causes.
+
+
+### 2026-12-09 (Phase 1 Browser/Visual QA + integration)
+
+**Scope (approved Phase 1):** browser visual audit, TopNav drift fix, real browser smoke, independent integration, evidence updates.
+
+| Area | Status | Evidence |
+|---|---|---|
+| Existing components | Implemented / Browser tested | 15 approved public routes load at 1440/768/375 (Playwright). No horizontal overflow detected. |
+| Navigation | Implemented / Browser tested | Top/Side/Combined previews work; mobile preview collapses TopNav. Studio TopNav refactored to wrapper around library TopNav (`studio/src/components/TopNav.jsx`). |
+| Cards | Implemented / Browser tested | Cards page uses extracted library cards; routes/previews/source/copy pass. |
+| Typography | Foundation docs / Browser tested | No fake source; reference renders. |
+| Colors | Not started | Tokens not finalized (Phase 2, approval-gated). |
+| Icons | Foundation docs / Browser tested | No fake source; reference renders. |
+| Layout | Implemented / Browser tested | ArchitecturalGrid passes route/preview/source/copy/overflow checks. |
+| Forms | Partial | Inputs/Controls extracted; broader form set not started. |
+| Feedback | Not started |  |
+| Overlays | Not started |  |
+| Data display | Partial | Badges/cards/stat patterns exist. |
+| Charts | Not started |  |
+| Documentation | Implemented | Registry-driven docs + usage/props/notes for approved reusable components. |
+| Source viewer | Implemented / Browser tested | Real `?raw` source shown. |
+| Copy functionality | Implemented / Browser tested | Copy switches to Copied (Playwright). |
+| Distribution | Not started | No npm package/CLI. |
+| Accessibility | Partial | Native labels/roles/aria in key components; no formal audit. |
+| Browser testing | Implemented | `studio/scripts/browser-smoke.py` (Playwright) + `smoke-routes.mjs` + screenshots in `research/screenshots/phase1-qa/`. |
+| Independent integration | Build-verified | `integration-test/` (clean Vite React+Tailwind app outside studio) imports/copies Buttons, Cards, Inputs, TopNav, SideNav, ArchitecturalGrid and `npm run build` passes. |
+
+**Remaining blockers:** no formal a11y audit; no unit tests; no npm distribution; mobile preview is width-only except container-query TopNav; visual screenshots captured but not human-reviewed in this model; foundation tokens (type/color/spacing) require owner approval.
