@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 function NestedFrame({ width = '62%', height = '46%', className = '' }) {
   return (
     <div
-      className={`absolute bottom-0 left-1/2 -translate-x-1/2 border-l border-r border-t border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
+      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl border-l border-r border-t border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
       style={{ width, height }}
     />
   )

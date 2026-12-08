@@ -49,7 +49,7 @@ export default function GridsSection() {
                 <NestedFrame width="64%" height="44%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[220px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+              <div className="relative h-[220px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] dark:border-[#d9dcda]">
                 <NestedFrame width="64%" height="44%" />
               </div>
               <div className="h-10 xl:h-12" />
@@ -64,7 +64,7 @@ export default function GridsSection() {
                 <NestedFrame width="58%" height="48%" />
               </div>
               <div className="h-10 xl:h-12" />
-              <div className="relative h-[300px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a]">
+              <div className="relative h-[300px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] dark:border-[#d9dcda]">
                 <NestedFrame width="58%" height="40%" />
               </div>
               <div className="h-10 xl:h-12" />
@@ -79,7 +79,7 @@ export default function GridsSection() {
                 <NestedFrame width="62%" height="42%" />
               </div>
               <div className="h-10 xl:h-12 md:hidden xl:block" />
-              <div className="relative mt-6 h-[170px] border border-[#141618] bg-white md:mt-0 dark:border-[#d9dcda] dark:bg-[#14171a]">
+              <div className="relative mt-6 h-[170px] border border-[#141618] bg-[linear-gradient(135deg,#dff4ff_0%,#8fd8f6_45%,#37c6ff_100%)] md:mt-0 dark:border-[#d9dcda]">
                 <NestedFrame width="62%" height="50%" />
               </div>
               <div className="hidden h-10 xl:block xl:h-12" />
