@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 function NestedFrame({ width = '62%', height = '58%', className = '', icon: Icon, title, text }) {
   return (
     <div
-      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out group-hover:[height:calc(var(--frame-h)+12%)] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)] ${className}`}
+      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out hover:h-[calc(var(--frame-h)+12%)] group-hover:h-[calc(var(--frame-h)+12%)] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)] ${className}`}
       style={{ width, '--frame-h': height, height: 'var(--frame-h)' }}
     >
       {(Icon || title || text) ? (
