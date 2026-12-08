@@ -9,3 +9,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-sans); }
 button { font: inherit; }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

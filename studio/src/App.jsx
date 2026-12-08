@@ -98,11 +98,11 @@ export default function App() {
               title="AnonUI"
               subtitle="Design system"
               defaultOpenIds={{ foundations: true, components: true, 'navigation-group': true }}
-              className="flex h-full w-[280px] flex-col overflow-y-auto rounded-2xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]"
+              className="scrollbar-hide flex h-full w-[280px] flex-col overflow-y-auto rounded-2xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]"
             />
           </div>
 
-          <main className="min-w-0 flex-1 overflow-y-auto">
+          <main className="scrollbar-hide min-w-0 flex-1 overflow-y-auto">
             <div className="p-8">
               {ActivePage ? (
                 <ActivePage />
