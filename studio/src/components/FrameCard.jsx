@@ -8,11 +8,11 @@ export default function FrameCard({
 }) {
   return (
     <article
-      className={`relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
+      className={`group relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(251,254,255,1)_0%,rgba(238,248,255,1)_22%,rgba(223,241,255,0.98)_55%,rgba(240,249,255,1)_82%,rgba(252,254,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(250,255,255,1)_0%,rgba(236,250,251,1)_22%,rgba(220,244,246,0.98)_55%,rgba(238,251,252,1)_82%,rgba(251,255,255,1)_100%)] dark:bg-[linear-gradient(135deg,rgba(24,36,50,1)_0%,rgba(34,52,72,0.98)_45%,rgba(20,30,42,1)_100%)]"
       />
       <div
         aria-hidden="true"
@@ -20,10 +20,10 @@ export default function FrameCard({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#8ec5f0]/12 blur-3xl dark:bg-[#6fa7d8]/10"
+        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#9edee5]/14 blur-3xl dark:bg-[#6fa7d8]/10"
       />
-      <div className="relative pl-28 pt-32 sm:pl-48 sm:pt-48">
-        <div className="border-l border-t border-[#141618] bg-white px-7 py-8 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
+      <div className="relative pl-16 pt-20 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pl-10 group-hover:pt-12 sm:pl-28 sm:pt-28 sm:group-hover:pl-20 sm:group-hover:pt-20 lg:pl-48 lg:pt-48 lg:group-hover:pl-36 lg:group-hover:pt-36">
+        <div className="border-l border-t border-[#141618] bg-white px-6 py-7 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
           {eyebrow ? (
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
               {eyebrow}
