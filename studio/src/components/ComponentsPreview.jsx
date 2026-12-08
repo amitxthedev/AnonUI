@@ -7,8 +7,14 @@ function PreviewCard({ title, to, children }) {
       to={to}
       className="group overflow-hidden rounded-2xl border border-[#d9dcda] bg-[#fcfcfb] transition-colors duration-150 hover:border-[#b9c1be] dark:border-[#2a2f33] dark:bg-[#14171a] dark:hover:border-[#4a5258]"
     >
-      <div className="border-b border-[#e7e8e6] bg-[#fcfcfb] px-5 py-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
-        <div className="min-h-[170px]">{children}</div>
+      <div className="relative overflow-hidden border-b border-[#e7e8e6] px-5 py-6 dark:border-[#2a2f33]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 scale-110 blur-2xl">
+          <div className="h-1/4 bg-[#0b1f33]" />
+          <div className="h-1/4 bg-[#123f66]" />
+          <div className="h-1/4 bg-[#37c6ff]" />
+          <div className="h-1/4 bg-[#eefaff]" />
+        </div>
+        <div className="relative min-h-[170px]">{children}</div>
       </div>
       <div className="flex items-center justify-between gap-3 px-5 py-4">
         <p className="text-[14px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{title}</p>
