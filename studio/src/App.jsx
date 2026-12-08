@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-do
 import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp, LayoutGrid } from 'lucide-react'
 import SideNav from './components/SideNav.jsx'
 import TopNav from './components/TopNav.jsx'
+import Landing from './pages/Landing.jsx'
 import TypographySection from './pages/Typography.jsx'
 import ButtonsSection from './pages/Buttons.jsx'
 import BadgesSection from './pages/Badges.jsx'
@@ -69,27 +70,18 @@ const pages = {
   grids: GridsSection,
 }
 
-function DesignSystemLayout() {
-  const [dark, setDark] = useState(() => localStorage.getItem('anonui-theme') === 'dark')
+function DesignSystemLayout({ dark, onToggleTheme }) {
   const navigate = useNavigate()
   const { section } = useParams()
 
   const active = pages[section] ? section : 'typography'
   const ActivePage = pages[active]
 
-  function toggleTheme() {
-    setDark((v) => {
-      const next = !v
-      localStorage.setItem('anonui-theme', next ? 'dark' : 'light')
-      return next
-    })
-  }
-
   return (
     <div className={dark ? 'dark' : ''}>
       <div className="flex h-screen flex-col overflow-hidden bg-[#f4f4f2] text-[#16181a] dark:bg-[#0f1113] dark:text-[#f3f4f2]">
         <div className="shrink-0 px-4 pt-4">
-          <TopNav dark={dark} onToggleTheme={toggleTheme} />
+          <TopNav dark={dark} onToggleTheme={onToggleTheme} />
         </div>
 
         <div className="flex min-h-0 flex-1">
@@ -117,12 +109,22 @@ function DesignSystemLayout() {
 }
 
 export default function App() {
+  const [dark, setDark] = useState(() => localStorage.getItem('anonui-theme') === 'dark')
+
+  function toggleTheme() {
+    setDark((v) => {
+      const next = !v
+      localStorage.setItem('anonui-theme', next ? 'dark' : 'light')
+      return next
+    })
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/design-system/typography" replace />} />
+      <Route path="/" element={<Landing dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="/design-system" element={<Navigate to="/design-system/typography" replace />} />
-      <Route path="/design-system/:section" element={<DesignSystemLayout />} />
-      <Route path="*" element={<Navigate to="/design-system/typography" replace />} />
+      <Route path="/design-system/:section" element={<DesignSystemLayout dark={dark} onToggleTheme={toggleTheme} />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
