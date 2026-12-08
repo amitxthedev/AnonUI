@@ -159,3 +159,13 @@ Direction 1 — Precision Grotesk selected as exploration direction (not final t
 - Consider making `/components` default to first component with published source (currently defaults to first routable entry).
 - Add dedicated component index/listing UX only if approved (user requested direct sidebar+topbar flow).
 - Add tests/automation for registry validation in CI later.
+
+### 2026-12-08 (Component preview/source audit + fixes)
+
+- Audited registry-driven component docs and fixed missing preview/source wiring.
+- Extracted real reusable library components (React + Tailwind + Motion, JSX): Accordion, Controls (Checkbox/Radio/Switch), Dropdown, Tabs, Breadcrumbs, Card/NoteCard/FeatureCard/ActionCard/StatCard/MediaCard, Navigation (reusable TopNav + SideNav).
+- Wired docs to real library source (`?raw`) + live previews + copy fallback. Added preview error boundary.
+- Kept studio nav behavior intact (studio TopNav unchanged; studio SideNav now wraps library SideNav).
+- Treated Typography/Icons/Grids as foundation documentation entries (no fake source/components); documented purpose/usage/publishable artifacts.
+- Validation: `npm run build` passed. Browser automation navigated all 16 registered `/components/:slug` routes on local dev server; verified preview/source/copy presence and copy interaction (Copied state). Screenshot capture tool could not capture in this environment (visible-tab requirement).
+- See `COMPONENT_AUDIT.md` for full table and root causes.

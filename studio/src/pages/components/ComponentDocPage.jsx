@@ -14,6 +14,15 @@ import { DropdownMenu, DropdownItem, DropdownSeparator } from '../../library/dro
 import { Tabs } from '../../library/tabs/Tabs.jsx'
 import { Breadcrumbs } from '../../library/navigation/Breadcrumbs.jsx'
 import Card from '../../library/cards/Card.jsx'
+import NoteCard from '../../library/cards/NoteCard.jsx'
+import FeatureCard from '../../library/cards/FeatureCard.jsx'
+import ActionCard from '../../library/cards/ActionCard.jsx'
+import StatCard from '../../library/cards/StatCard.jsx'
+import MediaCard from '../../library/cards/MediaCard.jsx'
+import { Folder, Calendar, Clock, TrendingUp, MoreHorizontal } from 'lucide-react'
+import TopNav from '../../library/navigation/TopNav.jsx'
+import SideNav from '../../library/navigation/SideNav.jsx'
+import { BookOpen, Box, Layers, Settings as SettingsIcon, CreditCard as CreditCardIcon, Bell, FileText } from 'lucide-react'
 import { User, CreditCard, Settings, Copy as CopyIcon, Trash2, Home } from 'lucide-react'
 
 function useCopy() {
@@ -23,8 +32,22 @@ function useCopy() {
       await navigator.clipboard.writeText(text)
       setCopied(true)
       setTimeout(() => setCopied(false), 1200)
+      return
     } catch {
-      setCopied(false)
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1200)
+      } catch {
+        setCopied(false)
+      }
     }
   }
   return { copied, copy }
@@ -312,11 +335,87 @@ function BreadcrumbsPreview() {
 
 function CardPreview() {
   return (
-    <Card className="max-w-[420px] p-6">
-      <p className="text-[18px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">Project notes</p>
-      <p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Keep component decisions small and documented. When a pattern works, record the rule before moving to the next piece.</p>
-    </Card>
+    <div className="grid gap-4 xl:grid-cols-2">
+      <NoteCard
+        title="Project notes"
+        eyebrow="Updated this week"
+        tag="Draft"
+        description="Keep component decisions small and documented. When a pattern works, record the rule before moving to the next piece."
+        meta={[{ icon: Calendar, label: 'Apr 10' }, { icon: Clock, label: '5 min read' }]}
+        primaryAction={{ label: 'Open note' }}
+        secondaryAction={{ label: 'Edit' }}
+      />
+      <FeatureCard
+        icon={Folder}
+        title="Organized components"
+        description="Build each piece in isolation, review it in context, and keep the rules close to the work."
+        items={['One component at a time', 'Light and dark preview', 'Notes you can reuse']}
+      />
+      <ActionCard
+        icon={Folder}
+        title="Components"
+        meta="24 items"
+        description="Browse the building blocks used across the system."
+        tags={['UI', 'Core']}
+        href="#"
+      />
+      <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <StatCard label="Active users" value="2,840" delta="12%" deltaIcon={TrendingUp} note="Compared to last 30 days" />
+          <StatCard label="Open issues" value="17" note="3 need review today" action={{ icon: MoreHorizontal, label: 'More options' }} />
+        </div>
+      </div>
+      <div className="xl:col-span-2 max-w-[480px]">
+        <MediaCard imageLabel="cover / 1200A-630" tag="Guide" meta="8 min read" title="Designing cards that feel calm" description="A few small choices make cards easier to scan: spacing, contrast, and a clear place for action." href="#" linkLabel="Read article" />
+      </div>
+    </div>
   )
+}
+
+function NavigationPreview() {
+  const [active, setActive] = useState('buttons')
+  const groups = [
+    { id: 'start', label: 'Getting started', items: [{ id: 'intro', label: 'Introduction', icon: FileText }, { id: 'setup', label: 'Setup', icon: SettingsIcon }] },
+    { id: 'components', label: 'Components', defaultOpen: true, items: [{ id: 'buttons', label: 'Buttons', icon: Box }, { id: 'inputs', label: 'Inputs', icon: Layers }, { id: 'cards', label: 'Cards', icon: CreditCardIcon }] },
+  ]
+  return (
+    <div className="space-y-5">
+      <div className="overflow-hidden rounded-xl border border-[#e3e5e3] dark:border-[#31373c]">
+        <TopNav
+          brand={{ name: 'AnonUI', href: '#' }}
+          links={[
+            { label: 'Components', href: '#', icon: Box, active: true },
+            { label: 'Docs', href: '#', icon: BookOpen },
+            { label: 'Examples', href: '#', icon: Layers },
+          ]}
+          search={{ placeholder: 'Search...', getResults: (q) => q ? [{ id: 'buttons', label: 'Buttons', description: 'Action and link buttons.', meta: 'Components' }] : [], onSelect: () => {}, emptyText: 'No results found.' }}
+          primaryAction={{ label: 'Get started', href: '#' }}
+        />
+      </div>
+      <div className="max-w-[320px]">
+        <SideNav groups={groups} active={active} onSelect={setActive} title="AnonUI" subtitle="Components" />
+      </div>
+    </div>
+  )
+}
+
+
+const foundationNotes = {
+  typography: {
+    purpose: 'Typography defines the type roles, sizes, and hierarchy used across AnonUI.',
+    usage: 'Use these roles as reference when building components and pages. Keep headings, body text, labels, and metadata consistent.',
+    publishable: ['Type role tokens (CSS variables / Tailwind preset)', 'Text/Heading primitives', 'Documentation guidelines'],
+  },
+  icons: {
+    purpose: 'Icons provide a consistent visual language for actions, status, and navigation.',
+    usage: 'Use icons from the approved set with consistent size, stroke, and alignment. Pair icons with labels when meaning is not obvious.',
+    publishable: ['Icon wrapper component (size/color props)', 'Approved icon export set', 'Usage guidelines'],
+  },
+  grids: {
+    purpose: 'Grids define layout rhythm, spacing, and structural alignment for pages and components.',
+    usage: 'Use the grid/layout patterns as reference for spacing and composition. Prefer simple, readable layouts over decorative complexity.',
+    publishable: ['Layout/Grid primitives', 'Spacing tokens', 'Container/section layout components'],
+  },
 }
 
 const previewMap = {
@@ -331,6 +430,7 @@ const previewMap = {
   'tabs': TabsPreview,
   'breadcrumbs': BreadcrumbsPreview,
   'cards': CardPreview,
+  'navigation': NavigationPreview,
 }
 
 export default function ComponentDocPage({ entry }) {
@@ -363,6 +463,22 @@ export default function ComponentDocPage({ entry }) {
                   <PreviewErrorBoundary resetKey={entry.slug} name={entry.name}>
                     <Preview />
                   </PreviewErrorBoundary>
+                ) : foundationNotes[entry.slug] ? (
+                  <div className="space-y-4">
+                    <div className="rounded-xl border border-[#e3e5e3] bg-white p-5 dark:border-[#31373c] dark:bg-[#14171a]">
+                      <p className="text-[14px] font-medium text-[#16181a] dark:text-[#f3f4f2]">Foundation reference</p>
+                      <p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">{foundationNotes[entry.slug].purpose}</p>
+                      <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]"><span className="font-medium text-[#3f464b] dark:text-[#d7dcdf]">Usage:</span> {foundationNotes[entry.slug].usage}</p>
+                    </div>
+                    {entry.page ? (
+                      <div className="rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-4 dark:border-[#31373c] dark:bg-[#101214]">
+                        <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6b7278] dark:text-[#9aa3aa]">Current reference</p>
+                        <PreviewErrorBoundary resetKey={`${entry.slug}-foundation`} name={entry.name}>
+                          {(() => { const Page = entry.page; return <Page /> })()}
+                        </PreviewErrorBoundary>
+                      </div>
+                    ) : null}
+                  </div>
                 ) : (
                   <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
                     Live preview for this component is not published yet. The source/docs metadata is registered.
@@ -383,7 +499,16 @@ export default function ComponentDocPage({ entry }) {
                 </div>
                 {active ? <CodeBlock file={active} /> : (
                   <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] leading-7 text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
-                    Source code isn’t available for this one yet. Once the component is extracted into the library, the real file will show up here.
+                    {foundationNotes[entry.slug] ? (
+                      <div>
+                        <p className="font-medium text-[#3f464b] dark:text-[#d7dcdf]">Foundation documentation</p>
+                        <p className="mt-2">This is a foundation entry, not a single reusable component yet. No fake source is shown.</p>
+                        <p className="mt-3 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Possible publishable artifacts:</p>
+                        <ul className="mt-2 list-disc space-y-1 pl-5">
+                          {foundationNotes[entry.slug].publishable.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </div>
+                    ) : "Source code isn't available for this one yet. Once the component is extracted into the library, the real file will show up here."}
                   </div>
                 )}
               </div>

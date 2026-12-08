@@ -41,6 +41,13 @@ import dropdownSource from '../../library/dropdown/Dropdown.jsx?raw'
 import tabsSource from '../../library/tabs/Tabs.jsx?raw'
 import breadcrumbsSource from '../../library/navigation/Breadcrumbs.jsx?raw'
 import cardSource from '../../library/cards/Card.jsx?raw'
+import noteCardSource from '../../library/cards/NoteCard.jsx?raw'
+import featureCardSource from '../../library/cards/FeatureCard.jsx?raw'
+import actionCardSource from '../../library/cards/ActionCard.jsx?raw'
+import statCardSource from '../../library/cards/StatCard.jsx?raw'
+import mediaCardSource from '../../library/cards/MediaCard.jsx?raw'
+import sideNavSource from '../../library/navigation/SideNav.jsx?raw'
+import topNavSource from '../../library/navigation/TopNav.jsx?raw'
 
 /**
  * Single source of truth for AnonUI component/design-system entries.
@@ -159,6 +166,11 @@ export const componentRegistry = [
     preview: { featured: true, featuredOrder: 1, previewKey: 'cards' },
     sourceFiles: [
       { name: 'Card.jsx', path: 'studio/src/library/cards/Card.jsx', content: cardSource },
+      { name: 'NoteCard.jsx', path: 'studio/src/library/cards/NoteCard.jsx', content: noteCardSource },
+      { name: 'FeatureCard.jsx', path: 'studio/src/library/cards/FeatureCard.jsx', content: featureCardSource },
+      { name: 'ActionCard.jsx', path: 'studio/src/library/cards/ActionCard.jsx', content: actionCardSource },
+      { name: 'StatCard.jsx', path: 'studio/src/library/cards/StatCard.jsx', content: statCardSource },
+      { name: 'MediaCard.jsx', path: 'studio/src/library/cards/MediaCard.jsx', content: mediaCardSource },
     ],
   },
   {
@@ -252,13 +264,16 @@ export const componentRegistry = [
     status: 'approved',
     visibility: 'public',
     order: 1,
-    keywords: ['navigation', 'menu', 'sidebar', 'nav'],
+    keywords: ['navigation', 'menu', 'sidebar', 'nav', 'topnav', 'sidenav'],
     docs: { path: '/design-system/navigation' },
     docsPath: '/components/navigation',
-    install: { installable: false, package: null, registryId: 'navigation', dependencies: [] },
-    dependencies: [],
+    install: { installable: false, package: null, registryId: 'navigation', dependencies: ['motion'] },
+    dependencies: ['motion'],
     preview: { featured: false },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'TopNav.jsx', path: 'studio/src/library/navigation/TopNav.jsx', content: topNavSource },
+      { name: 'SideNav.jsx', path: 'studio/src/library/navigation/SideNav.jsx', content: sideNavSource },
+    ],
   },
   {
     name: 'Tabs',
