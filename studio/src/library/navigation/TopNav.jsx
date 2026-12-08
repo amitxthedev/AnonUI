@@ -77,8 +77,8 @@ export default function TopNav({
   const BrandIcon = typeof brandIcon === 'function' ? brandIcon : null
 
   return (
-    <nav className={className}>
-      <div className="flex min-h-14 items-center justify-between gap-3 px-3 sm:min-h-16 sm:px-5">
+    <nav className={`@container ${className}`}>
+      <div className="flex min-h-14 items-center justify-between gap-3 px-3 @sm:min-h-16 @sm:px-5">
         <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <LinkComponent href={brand.href || '#'} to={brand.to} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
             {typeof brandIcon === 'string' ? (
@@ -90,10 +90,10 @@ export default function TopNav({
             ) : (
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#16181a] text-[12px] font-semibold text-white dark:bg-[#f3f4f2] dark:text-[#111315]">A</span>
             )}
-            <span>{brand.name || 'AnonUI'}</span>
+            <span className="truncate">{brand.name || 'AnonUI'}</span>
           </LinkComponent>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 @lg:flex">
             {links.map((link) => {
               const Icon = link.icon
               const cls = `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[14px] transition-colors ${
@@ -111,9 +111,9 @@ export default function TopNav({
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex md:gap-3">
+        <div className="hidden min-w-0 items-center gap-2 @md:flex @lg:gap-3">
           {search ? (
-            <div className="relative hidden md:block">
+            <div className="relative hidden min-w-0 @md:block">
               <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8288] dark:text-[#8f989f]" />
               <input
                 type="text"
@@ -129,7 +129,7 @@ export default function TopNav({
                   }
                 }}
                 placeholder={search.placeholder || 'Search...'}
-                className="h-9 w-[180px] rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[13px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 hover:border-[#9ea5a8] focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] xl:w-[220px] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:hover:border-[#5a6268] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
+                className="h-9 w-full min-w-0 max-w-[220px] @md:w-[140px] @lg:w-[180px] @xl:w-[220px] rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[13px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 hover:border-[#9ea5a8] focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] xl:w-[220px] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:hover:border-[#5a6268] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
               />
               {focused ? renderSearchResults() : null}
             </div>
@@ -137,7 +137,7 @@ export default function TopNav({
 
           {actions.map((action) => {
             const Icon = action.icon
-            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex md:hidden' : 'md:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
+            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex @md:hidden' : '@md:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
             if (action.onClick) {
               return (
                 <button key={action.label} type="button" onClick={action.onClick} className={cls}>
@@ -158,18 +158,18 @@ export default function TopNav({
 
           {primaryAction ? (
             primaryAction.onClick ? (
-              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] md:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </button>
             ) : (
-              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] md:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </LinkComponent>
             )
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 @md:hidden">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -191,11 +191,11 @@ export default function TopNav({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#e6e7e5] md:hidden dark:border-[#2a2f33]"
+            className="overflow-hidden border-t border-[#e6e7e5] @md:hidden dark:border-[#2a2f33]"
           >
             <div className="px-4 py-4 sm:px-5">
               {search ? (
-                <div className="relative md:hidden">
+                <div className="relative @md:hidden">
                   <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8288] dark:text-[#8f989f]" />
                   <input
                     type="text"

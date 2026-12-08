@@ -373,27 +373,133 @@ function CardPreview() {
 }
 
 function NavigationPreview() {
+  const [demo, setDemo] = useState('combined')
   const [active, setActive] = useState('buttons')
   const groups = [
     { id: 'start', label: 'Getting started', items: [{ id: 'intro', label: 'Introduction', icon: FileText }, { id: 'setup', label: 'Setup', icon: SettingsIcon }] },
     { id: 'components', label: 'Components', defaultOpen: true, items: [{ id: 'buttons', label: 'Buttons', icon: Box }, { id: 'inputs', label: 'Inputs', icon: Layers }, { id: 'cards', label: 'Cards', icon: CreditCardIcon }] },
   ]
-  return (
-    <div className="space-y-5">
-      <div className="rounded-xl border border-[#e3e5e3] dark:border-[#31373c]">
-        <TopNav
-          brand={{ name: 'AnonUI', href: '#' }}
-          links={[
-            { label: 'Components', href: '#', icon: Box, active: true },
-            { label: 'Docs', href: '#', icon: BookOpen },
-            { label: 'Examples', href: '#', icon: Layers },
-          ]}
-          search={{ placeholder: 'Search...', getResults: (q) => q ? [{ id: 'buttons', label: 'Buttons', description: 'Action and link buttons.', meta: 'Components' }] : [], onSelect: () => {}, emptyText: 'No results found.' }}
-          primaryAction={{ label: 'Get started', href: '#' }}
-        />
+
+  const nav = (
+    <TopNav
+      brand={{ name: 'AnonUI', href: '#' }}
+      links={[
+        { label: 'Components', href: '#', icon: Box, active: true },
+        { label: 'Docs', href: '#', icon: BookOpen },
+        { label: 'Examples', href: '#', icon: Layers },
+      ]}
+      search={{ placeholder: 'Search components...', getResults: (q) => q ? [{ id: 'buttons', label: 'Buttons', description: 'Action and link buttons.', meta: 'Components' }] : [], onSelect: () => {}, emptyText: 'Nothing found. Try a different name.' }}
+      primaryAction={{ label: 'Get started', href: '#' }}
+      className="rounded-none border-0 border-b border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]"
+    />
+  )
+
+  const side = (
+    <SideNav
+      groups={groups}
+      active={active}
+      onSelect={setActive}
+      title="AnonUI"
+      subtitle="Components"
+      className="h-full w-full rounded-none border-0 bg-white p-3 dark:bg-[#14171a]"
+    />
+  )
+
+  const content = (
+    <div className="min-w-0 flex-1 p-4 sm:p-6">
+      <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Components / Buttons</p>
+      <h3 className="mt-3 text-[28px] font-semibold tracking-[-0.02em] text-[#141618] dark:text-[#f3f4f2]">Buttons</h3>
+      <p className="mt-2 max-w-[560px] text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Buttons help people take action. Keep the label clear, and use the main style only when it really matters.</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <span className="inline-flex h-9 items-center rounded-lg bg-[#16181a] px-4 text-[13px] font-medium text-white dark:bg-[#f3f4f2] dark:text-[#111315]">Primary</span>
+        <span className="inline-flex h-9 items-center rounded-lg border border-[#d5d9d7] px-4 text-[13px] font-medium text-[#3f464b] dark:border-[#3a4045] dark:text-[#d7dcdf]">Secondary</span>
+        <span className="inline-flex h-9 items-center rounded-lg px-4 text-[13px] font-medium text-[#3f464b] dark:text-[#d7dcdf]">Ghost</span>
       </div>
-      <div className="max-w-full sm:max-w-[320px]">
-        <SideNav groups={groups} active={active} onSelect={setActive} title="AnonUI" subtitle="Components" />
+      <div className="mt-6 rounded-xl border border-[#e3e5e3] bg-[#fbfbfa] p-4 dark:border-[#31373c] dark:bg-[#101214]">
+        <div className="h-2.5 w-24 rounded-full bg-[#e6e7e5] dark:bg-[#2a2f33]" />
+        <div className="mt-4 space-y-2">
+          <div className="h-2 w-full max-w-[420px] rounded-full bg-[#eceeed] dark:bg-[#1c2023]" />
+          <div className="h-2 w-full max-w-[360px] rounded-full bg-[#eceeed] dark:bg-[#1c2023]" />
+          <div className="h-2 w-full max-w-[300px] rounded-full bg-[#eceeed] dark:bg-[#1c2023]" />
+        </div>
+      </div>
+    </div>
+  )
+
+  const demos = [
+    { id: 'topnav', label: 'Top navigation' },
+    { id: 'sidenav', label: 'Side navigation' },
+    { id: 'combined', label: 'Combined layout' },
+  ]
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        {demos.map((d) => (
+          <button
+            key={d.id}
+            type="button"
+            onClick={() => setDemo(d.id)}
+            className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${demo === d.id ? 'bg-[#16181a] text-white dark:bg-[#f3f4f2] dark:text-[#111315]' : 'border border-[#d5d9d7] text-[#3f464b] hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]'}`}
+          >
+            {d.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="overflow-hidden rounded-xl border border-[#d9dcda] bg-[#f7f7f5] dark:border-[#2a2f33] dark:bg-[#101214]">
+        {demo === 'topnav' ? (
+          <div className="min-h-[280px] bg-[#f4f4f2] dark:bg-[#0f1113]">
+            <div className="border-b border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+              {nav}
+            </div>
+            <div className="p-6">
+              <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-6 text-[13px] text-[#6b7278] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#9aa3aa]">
+                Page content goes here. On smaller screens, the menu tucks away so the bar stays easy to use.
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {demo === 'sidenav' ? (
+          <div className="min-h-[420px] bg-[#f4f4f2] p-3 dark:bg-[#0f1113] sm:p-4">
+            <div className="flex min-h-[380px] overflow-hidden rounded-xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+              <div className="hidden w-[260px] shrink-0 border-r border-[#e6e7e5] dark:border-[#2a2f33] md:block">
+                {side}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="border-b border-[#e6e7e5] px-4 py-3 md:hidden dark:border-[#2a2f33]">
+                  <p className="text-[12px] font-medium text-[#5f676d] dark:text-[#a7afb5]">On small screens, the sidebar moves above the content so it’s still easy to reach.</p>
+                </div>
+                <div className="md:hidden border-b border-[#e6e7e5] p-3 dark:border-[#2a2f33]">
+                  <SideNav groups={groups} active={active} onSelect={setActive} title="AnonUI" subtitle="Components" className="w-full rounded-xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]" />
+                </div>
+                {content}
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {demo === 'combined' ? (
+          <div className="min-h-[460px] bg-[#f4f4f2] dark:bg-[#0f1113]">
+            <div className="border-b border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+              {nav}
+            </div>
+            <div className="flex min-h-[400px]">
+              <div className="hidden w-[260px] shrink-0 border-r border-[#e6e7e5] bg-white dark:border-[#2a2f33] dark:bg-[#14171a] md:block">
+                {side}
+              </div>
+              <div className="min-w-0 flex-1 bg-[#f7f7f5] dark:bg-[#101214]">
+                <div className="border-b border-[#e6e7e5] p-3 md:hidden dark:border-[#2a2f33] bg-white dark:bg-[#14171a]">
+                  <SideNav groups={groups} active={active} onSelect={setActive} title="AnonUI" subtitle="Components" className="w-full rounded-xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]" />
+                </div>
+                <div className="m-3 rounded-xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a] sm:m-4">
+                  {content}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   )
