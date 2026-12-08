@@ -48,12 +48,12 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
               <img src={anonuiMask} alt="AnonUI logo" className="h-8 w-8 rounded-lg" />
-              <span>AnonUI</span>
+              <span className="underline decoration-[#c7cfcd] underline-offset-4 dark:decoration-[#4a5258]">AnonUI</span>
             </div>
-            <p className="mt-4 max-w-[300px] text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+            <p className="mt-4 max-w-[300px] text-[14px] leading-7 text-[#5f676d] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#a7afb5] dark:decoration-[#3a4045]">
               A calm React component library, built one piece at a time.
             </p>
-            <p className="mt-5 font-mono text-[11px] tracking-[0.03em] text-[#7a8288] dark:text-[#8f989f]">
+            <p className="mt-5 font-mono text-[11px] tracking-[0.03em] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
               Designed with care.
             </p>
           </div>
@@ -61,10 +61,12 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {groups.map((group) => (
               <div key={group.title}>
-                <p className="text-[13px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{group.title}</p>
+                <p className="inline-block border-b border-[#bfc8c5] pb-2 text-[13px] font-medium text-[#16181a] dark:border-[#4a5258] dark:text-[#f3f4f2]">
+                  {group.title}
+                </p>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => {
-                    const className = 'text-[14px] text-[#5f676d] transition-colors hover:text-[#16181a] dark:text-[#a7afb5] dark:hover:text-[#f3f4f2]'
+                    const className = 'text-[14px] text-[#5f676d] underline decoration-[#cfd6d4] underline-offset-4 transition-colors hover:text-[#16181a] hover:decoration-[#16181a] dark:text-[#a7afb5] dark:decoration-[#4a5258] dark:hover:text-[#f3f4f2] dark:hover:decoration-[#f3f4f2]'
                     return (
                       <li key={link.label}>
                         {link.to ? (
@@ -91,10 +93,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[#e1e3e1] pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2f33]">
-          <p className="font-mono text-[11px] tracking-[0.02em] text-[#7a8288] dark:text-[#8f989f]">
+          <p className="font-mono text-[11px] tracking-[0.02em] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
             © 2026 AnonUI. All rights reserved.
           </p>
-          <p className="text-[12px] text-[#7a8288] dark:text-[#8f989f]">
+          <p className="text-[12px] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
             Built with React, Tailwind, and Motion.
           </p>
         </div>
