@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Moon, Sun, Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight } from 'lucide-react'
+import { Moon, Sun, Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft } from 'lucide-react'
 import anonuiMask from './assets/anonui-mask.svg'
 import TypographySection from './pages/Typography.jsx'
 import ButtonsSection from './pages/Buttons.jsx'
@@ -10,6 +10,7 @@ import InputsSection from './pages/Inputs.jsx'
 import NavigationSection from './pages/Navigation.jsx'
 import TabsSection from './pages/Tabs.jsx'
 import BreadcrumbsSection from './pages/Breadcrumbs.jsx'
+import ControlsSection from './pages/Controls.jsx'
 
 const items = [
   { id: 'typography', label: 'Typography', icon: Type },
@@ -21,6 +22,7 @@ const items = [
   { id: 'navigation', label: 'Navigation', icon: PanelLeft },
   { id: 'tabs', label: 'Tabs', icon: PanelTop },
   { id: 'breadcrumbs', label: 'Breadcrumbs', icon: ChevronRight },
+  { id: 'controls', label: 'Controls', icon: ToggleLeft },
 ]
 
 export default function App() {
@@ -107,6 +109,8 @@ export default function App() {
                 <TabsSection />
               ) : active === 'breadcrumbs' ? (
                 <BreadcrumbsSection />
+              ) : active === 'controls' ? (
+                <ControlsSection />
               ) : (
                 <div className="rounded-2xl border border-[#d9dcda] bg-white p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
                   <p className="font-mono text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">{active}</p>
