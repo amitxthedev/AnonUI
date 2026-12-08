@@ -3,15 +3,15 @@ import FrameCard from './FrameCard.jsx'
 const points = [
   {
     title: 'Easy to read',
-    text: 'Type, spacing, and contrast are kept clear so the screen feels calm and easy to scan.',
+    text: 'Clear type, comfortable spacing, and calm contrast make the interface easy to scan.',
   },
   {
     title: 'Built one by one',
-    text: 'Each piece is made separately, checked, and adjusted instead of copied from a big template.',
+    text: 'Every component is designed, checked, and adjusted on its own before it becomes part of the system.',
   },
   {
     title: 'Light and dark',
-    text: 'The same components are made to work in both modes without looking like two different designs.',
+    text: 'Each piece is made to feel right in both themes, with the same care in light and dark mode.',
   },
 ]
 
