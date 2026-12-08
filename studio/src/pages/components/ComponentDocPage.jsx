@@ -1,6 +1,6 @@
 ﻿import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight, Package, Wrench, BadgeCheck } from 'lucide-react'
 import { Highlight, themes } from 'prism-react-renderer'
 import { getRelatedEntries } from '../../design-system/registry/selectors.js'
 import FrameCard from '../../library/cards/FrameCard.jsx'
@@ -289,16 +289,25 @@ export default function ComponentDocPage({ entry }) {
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Dependencies</p>
                 {entry.dependencies?.length ? (
-                  <>
-                    <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">You’ll need these packages in your project:</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {entry.dependencies.map((dep) => (
-                        <span key={dep} className="rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1 font-mono text-[11px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#a7afb5]">{dep}</span>
-                      ))}
-                    </div>
-                  </>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {entry.dependencies.map((dep) => (
+                      <span key={dep} className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
+                        <Package size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
+                        <span className="font-mono">{dep}</span>
+                      </span>
+                    ))}
+                  </div>
                 ) : (
-                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No extra packages needed. Just React and your Tailwind setup.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#cfdad3] bg-[#eef5f1] px-2.5 py-1.5 text-[12px] text-[#355a45] dark:border-[#355044] dark:bg-[#16211b] dark:text-[#b9d8c7]">
+                      <BadgeCheck size={13} />
+                      No extra packages
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
+                      <Package size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
+                      React + Tailwind
+                    </span>
+                  </div>
                 )}
               </div>
 
@@ -307,9 +316,19 @@ export default function ComponentDocPage({ entry }) {
                 {entry.install?.installable ? (
                   <pre className="mt-3 overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{entry.install.command}</code></pre>
                 ) : (
-                  <div className="mt-3 space-y-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-                    <p>Copy the source file into your project, then import the component where you need it.</p>
-                    <p className="text-[13px] text-[#7a8288] dark:text-[#8f989f]">Works with a normal React + Tailwind setup.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
+                      <Copy size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
+                      Copy the source
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
+                      <Wrench size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
+                      Paste into your project
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
+                      <BadgeCheck size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
+                      Import and use
+                    </span>
                   </div>
                 )}
               </div>
