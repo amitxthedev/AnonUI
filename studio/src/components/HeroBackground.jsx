@@ -166,7 +166,7 @@ export default function HeroBackground() {
         <Column direction="up" />
       </div>
 
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,247,245,0.98)_0%,rgba(247,247,245,0.92)_22%,rgba(247,247,245,0.55)_42%,rgba(247,247,245,0.20)_68%,rgba(247,247,245,0.35)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(15,17,19,0.98)_0%,rgba(15,17,19,0.92)_22%,rgba(15,17,19,0.62)_42%,rgba(15,17,19,0.22)_68%,rgba(15,17,19,0.38)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,247,245,0.99)_0%,rgba(247,247,245,0.96)_24%,rgba(247,247,245,0.72)_40%,rgba(247,247,245,0.18)_68%,rgba(247,247,245,0.30)_100%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(15,17,19,0.99)_0%,rgba(15,17,19,0.96)_24%,rgba(15,17,19,0.78)_40%,rgba(15,17,19,0.20)_68%,rgba(15,17,19,0.34)_100%)]" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#f7f7f5] to-transparent dark:from-[#0f1113]" />
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f7f7f5] to-transparent dark:from-[#0f1113]" />
     </div>
