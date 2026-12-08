@@ -1,49 +1,101 @@
 ﻿import { Link } from 'react-router-dom'
 import anonuiMask from '../assets/anonui-mask.svg'
 
-const links = [
-  { label: 'Components', to: '/design-system' },
-  { label: 'Docs', href: '#' },
-  { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true },
+const groups = [
+  {
+    title: 'Foundations',
+    links: [
+      { label: 'Typography', to: '/design-system/typography' },
+      { label: 'Icons', to: '/design-system/icons' },
+      { label: 'Grids', to: '/design-system/grids' },
+    ],
+  },
+  {
+    title: 'Components',
+    links: [
+      { label: 'Buttons', to: '/design-system/buttons' },
+      { label: 'Badges', to: '/design-system/badges' },
+      { label: 'Cards', to: '/design-system/cards' },
+      { label: 'Inputs', to: '/design-system/inputs' },
+      { label: 'Controls', to: '/design-system/controls' },
+      { label: 'Dropdown', to: '/design-system/dropdown' },
+      { label: 'Accordion', to: '/design-system/accordion' },
+    ],
+  },
+  {
+    title: 'Navigation',
+    links: [
+      { label: 'Navigation', to: '/design-system/navigation' },
+      { label: 'Tabs', to: '/design-system/tabs' },
+      { label: 'Breadcrumbs', to: '/design-system/breadcrumbs' },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'All components', to: '/design-system' },
+      { label: 'Docs', href: '#' },
+      { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true },
+    ],
+  },
 ]
 
 export default function Footer() {
   return (
-    <footer className="-mx-2 mt-2 rounded-b-[36px] border-t border-[#d9dcda] bg-[#f7f7f5] px-4 py-10 sm:-mx-4 sm:px-6 dark:border-[#2a2f33] dark:bg-[#0f1113]">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
-            <img src={anonuiMask} alt="AnonUI logo" className="h-8 w-8 rounded-lg" />
-            <span>AnonUI</span>
+    <footer className="-mx-2 mt-2 rounded-b-[36px] border-t border-[#d9dcda] bg-[#f7f7f5] px-4 py-12 sm:-mx-4 sm:px-6 dark:border-[#2a2f33] dark:bg-[#0f1113]">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-12">
+          <div>
+            <div className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
+              <img src={anonuiMask} alt="AnonUI logo" className="h-8 w-8 rounded-lg" />
+              <span>AnonUI</span>
+            </div>
+            <p className="mt-4 max-w-[300px] text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+              A calm React component library, built one piece at a time.
+            </p>
+            <p className="mt-5 font-mono text-[11px] tracking-[0.03em] text-[#7a8288] dark:text-[#8f989f]">
+              Designed with care.
+            </p>
           </div>
-          <p className="mt-3 max-w-[320px] text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-            A calm React component library, built one piece at a time.
-          </p>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {groups.map((group) => (
+              <div key={group.title}>
+                <p className="text-[13px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{group.title}</p>
+                <ul className="mt-4 space-y-3">
+                  {group.links.map((link) => {
+                    const className = 'text-[14px] text-[#5f676d] transition-colors hover:text-[#16181a] dark:text-[#a7afb5] dark:hover:text-[#f3f4f2]'
+                    return (
+                      <li key={link.label}>
+                        {link.to ? (
+                          <Link to={link.to} className={className}>
+                            {link.label}
+                          </Link>
+                        ) : (
+                          <a
+                            href={link.href}
+                            className={className}
+                            target={link.external ? '_blank' : undefined}
+                            rel={link.external ? 'noreferrer' : undefined}
+                          >
+                            {link.label}
+                          </a>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-5 sm:items-end">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {links.map((link) => {
-              const className = 'text-[14px] text-[#5f676d] transition-colors hover:text-[#16181a] dark:text-[#a7afb5] dark:hover:text-[#f3f4f2]'
-              return link.to ? (
-                <Link key={link.label} to={link.to} className={className}>
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className={className}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noreferrer' : undefined}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#e1e3e1] pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2f33]">
           <p className="font-mono text-[11px] tracking-[0.02em] text-[#7a8288] dark:text-[#8f989f]">
-            © 2026 AnonUI. Built with care.
+            © 2026 AnonUI. All rights reserved.
+          </p>
+          <p className="text-[12px] text-[#7a8288] dark:text-[#8f989f]">
+            Built with React, Tailwind, and Motion.
           </p>
         </div>
       </div>
