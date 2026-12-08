@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Moon, Sun, Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft } from 'lucide-react'
+import anonuiMask from './assets/anonui-mask.svg'
 import TypographySection from './pages/Typography.jsx'
 import ButtonsSection from './pages/Buttons.jsx'
 import BadgesSection from './pages/Badges.jsx'
@@ -28,9 +29,14 @@ export default function App() {
         <div className="flex h-screen">
           <aside className="flex h-screen w-[260px] shrink-0 flex-col overflow-hidden border-r border-[#d9dcda] bg-white px-4 py-5 dark:border-[#2a2f33] dark:bg-[#14171a]">
             <div className="mb-8 px-2">
-              <p className="font-mono text-[11px] tracking-[0.04em] text-[#6b7278] dark:text-[#9aa3aa]">ANONUI</p>
-              <h1 className="mt-2 text-[20px] font-semibold tracking-[-0.02em]">System Design</h1>
-              <p className="mt-2 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">Build components one by one.</p>
+              <div className="flex items-center gap-3">
+                <img src={anonuiMask} alt="AnonUI logo" className="h-9 w-9 rounded-xl" />
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.04em] text-[#6b7278] dark:text-[#9aa3aa]">ANONUI</p>
+                  <h1 className="text-[20px] font-semibold tracking-[-0.02em]">System Design</h1>
+                </div>
+              </div>
+              <p className="mt-3 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">Build components one by one.</p>
             </div>
 
             <nav className="space-y-1">

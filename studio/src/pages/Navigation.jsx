@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BookOpen, Box, Github, Layers, Menu, Search, Star, X } from 'lucide-react'
+import anonuiMask from '../assets/anonui-mask.svg'
 
 const links = [
   { label: 'Components', href: '#', icon: Box, active: true },
@@ -30,7 +31,7 @@ export default function NavigationSection() {
             <div className="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-5">
               <div className="flex items-center gap-6">
                 <a href="#" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d5d9d7] bg-[#f7f7f5] font-mono text-[12px] text-[#16181a] dark:border-[#3a4045] dark:bg-[#1c2023] dark:text-[#f3f4f2]">A</span>
+                  <img src={anonuiMask} alt="AnonUI logo" className="h-8 w-8 rounded-lg" />
                   <span>AnonUI</span>
                 </a>
 
