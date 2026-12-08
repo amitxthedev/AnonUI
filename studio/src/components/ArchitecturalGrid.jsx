@@ -1,11 +1,23 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-function NestedFrame({ width = '62%', height = '58%', className = '' }) {
+function NestedFrame({ width = '62%', height = '58%', className = '', icon: Icon, title, text }) {
   return (
     <div
-      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out hover:[height:calc(var(--frame-h)+10%)] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)] ${className}`}
+      className={`absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out group-hover:[height:calc(var(--frame-h)+12%)] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)] ${className}`}
       style={{ width, '--frame-h': height, height: 'var(--frame-h)' }}
-    />
+    >
+      {(Icon || title || text) ? (
+        <div className="flex h-full flex-col justify-start p-4 sm:p-5">
+          {Icon ? (
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/70 text-[#123f66] dark:bg-white/10 dark:text-[#d7ecfb]">
+              <Icon size={18} strokeWidth={1.8} />
+            </div>
+          ) : null}
+          {title ? <p className="mt-4 text-[15px] font-semibold tracking-[-0.01em] text-[#123f66] dark:text-[#eef7ff]">{title}</p> : null}
+          {text ? <p className="mt-2 text-[12px] leading-6 text-[#355a74] dark:text-[#c7dceb]">{text}</p> : null}
+        </div>
+      ) : null}
+    </div>
   )
 }
 
@@ -23,7 +35,7 @@ function GridCard({ card, index }) {
             transition: { duration: 0.35, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] },
           }
         : {})}
-      className={`relative overflow-hidden rounded-xl bg-white dark:bg-[#14171a] ${card.className || ''}`}
+      className={`group relative overflow-hidden rounded-xl bg-white dark:bg-[#14171a] ${card.className || ''}`}
       style={{ minHeight: card.height }}
     >
       <NestedFrame width={card.frameWidth || '62%'} height={card.frameHeight || '46%'} />
