@@ -618,7 +618,53 @@ export default function ComponentDocPage({ entry }) {
                   </div>
                 )}
               </div>
+              {(entry.docs?.usage || entry.docs?.props?.length) ? (
+                <div className="rounded-2xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+                  <div className="border-b border-[#e6e7e5] px-5 py-4 dark:border-[#2a2f33]">
+                    <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[#141618] dark:text-[#f3f4f2]">Usage and props</h2>
+                    <p className="mt-1 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">Small reference for the real component API.</p>
+                  </div>
+                  <div className="space-y-5 p-5">
+                    {entry.docs?.usage ? (
+                      <div>
+                        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Example</p>
+                        <pre className="overflow-x-auto rounded-xl bg-[#14171a] p-4 text-[12px] leading-6 text-[#e6e8ea]"><code>{entry.docs.usage}</code></pre>
+                      </div>
+                    ) : null}
+                    {entry.docs?.props?.length ? (
+                      <div className="overflow-x-auto">
+                        <table className="w-full min-w-[520px] text-left text-[13px]">
+                          <thead>
+                            <tr className="border-b border-[#e6e7e5] text-[#5f676d] dark:border-[#2a2f33] dark:text-[#a7afb5]">
+                              <th className="py-2 pr-4 font-medium">Prop</th>
+                              <th className="py-2 pr-4 font-medium">Type</th>
+                              <th className="py-2 pr-4 font-medium">Default</th>
+                              <th className="py-2 font-medium">Notes</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {entry.docs.props.map((prop) => (
+                              <tr key={prop.name} className="border-b border-[#f0f1ef] align-top last:border-0 dark:border-[#23282c]">
+                                <td className="py-2.5 pr-4 font-mono text-[12px] text-[#16181a] dark:text-[#f3f4f2]">{prop.name}</td>
+                                <td className="py-2.5 pr-4 font-mono text-[12px] text-[#5f676d] dark:text-[#a7afb5]">{prop.type}</td>
+                                <td className="py-2.5 pr-4 font-mono text-[12px] text-[#5f676d] dark:text-[#a7afb5]">{prop.default}</td>
+                                <td className="py-2.5 text-[#5f676d] dark:text-[#a7afb5]">{prop.description}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : null}
+                    {entry.docs?.notes?.length ? (
+                      <ul className="list-disc space-y-1 pl-5 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
+                        {entry.docs.notes.map((note) => <li key={note}>{note}</li>)}
+                      </ul>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
             </div>
+
 
             <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">

@@ -1,4 +1,6 @@
-﻿export function Field({ label, htmlFor, hint, error, children }) {
+export function Field({ label, htmlFor, hint, error, children }) {
+  const hintId = htmlFor ? `${htmlFor}-hint` : undefined
+  const errorId = htmlFor ? `${htmlFor}-error` : undefined
   return (
     <div className="space-y-2">
       {label ? (
@@ -8,9 +10,9 @@
       ) : null}
       {children}
       {error ? (
-        <p className="text-[13px] leading-5 text-[#c84545] dark:text-[#f08a8a]">{error}</p>
+        <p id={errorId} className="text-[13px] leading-5 text-[#c84545] dark:text-[#f08a8a]" role="alert">{error}</p>
       ) : hint ? (
-        <p className="text-[13px] leading-5 text-[#6b7278] dark:text-[#9aa3aa]">{hint}</p>
+        <p id={hintId} className="text-[13px] leading-5 text-[#6b7278] dark:text-[#9aa3aa]">{hint}</p>
       ) : null}
     </div>
   )
@@ -23,28 +25,44 @@ const normalBorder = 'border-[#cfd4d2] hover:border-[#9ea5a8] dark:border-[#3a40
 const errorBorder = 'border-[#d58a8a] focus:border-[#c84545] focus:ring-[#f6e3e3] dark:border-[#8a4b4b] dark:focus:border-[#e06b6b] dark:focus:ring-[#3a2020]'
 const disabledCls = 'disabled:cursor-not-allowed disabled:bg-[#f3f3f2] disabled:text-[#8a9197] disabled:hover:border-[#cfd4d2] dark:disabled:bg-[#191c1f] dark:disabled:text-[#7b848a] dark:disabled:hover:border-[#3a4045]'
 
-export function Input({ className = '', error = false, ...props }) {
+function describedBy(id, error, hint) {
+  if (!id) return undefined
+  if (error) return `${id}-error`
+  if (hint) return `${id}-hint`
+  return undefined
+}
+
+export function Input({ className = '', error = false, hint, id, ...props }) {
   return (
     <input
+      id={id}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(id, error, hint)}
       className={`${baseInput} ${error ? errorBorder : normalBorder} ${disabledCls} ${className}`}
       {...props}
     />
   )
 }
 
-export function Textarea({ className = '', error = false, ...props }) {
+export function Textarea({ className = '', error = false, hint, id, ...props }) {
   return (
     <textarea
+      id={id}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(id, error, hint)}
       className={`${baseInput} ${error ? errorBorder : normalBorder} ${disabledCls} min-h-[120px] resize-y ${className}`}
       {...props}
     />
   )
 }
 
-export function Select({ className = '', error = false, children, ...props }) {
+export function Select({ className = '', error = false, hint, id, children, ...props }) {
   return (
     <div className="relative">
       <select
+        id={id}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, error, hint)}
         className={`${baseInput} ${error ? errorBorder : normalBorder} ${disabledCls} appearance-none pr-10 ${className}`}
         {...props}
       >

@@ -26,6 +26,14 @@ export default function TopNav({
   const [mobileFocused, setMobileFocused] = useState(false)
   const LinkComponent = renderLink || DefaultLink
 
+  function handleEscape(e) {
+    if (e.key === 'Escape') {
+      setOpen(false)
+      setFocused(false)
+      setMobileFocused(false)
+    }
+  }
+
   const results = useMemo(() => {
     if (!search?.getResults) return []
     const q = focused ? query : mobileFocused ? mobileQuery : ''
@@ -77,7 +85,7 @@ export default function TopNav({
   const BrandIcon = typeof brandIcon === 'function' ? brandIcon : null
 
   return (
-    <nav className={`@container ${className}`}>
+    <nav className={`@container ${className}`} onKeyDown={handleEscape}>
       <div className="flex min-h-14 items-center justify-between gap-3 px-3 @sm:min-h-16 @sm:px-5">
         <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <LinkComponent href={brand.href || '#'} to={brand.to} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
