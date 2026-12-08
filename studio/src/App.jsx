@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp } from 'lucide-react'
 import SideNav from './components/SideNav.jsx'
-import TopBar from './components/TopBar.jsx'
 import TopNav from './components/TopNav.jsx'
 import TypographySection from './pages/Typography.jsx'
 import ButtonsSection from './pages/Buttons.jsx'
@@ -97,9 +96,8 @@ export default function App() {
 
           <main className="min-w-0 flex-1 overflow-y-auto">
             <div className="border-b border-[#d9dcda] bg-white/90 px-8 py-4 backdrop-blur dark:border-[#2a2f33] dark:bg-[#14171a]/95">
-              <TopNav />
+              <TopNav dark={dark} onToggleTheme={toggleTheme} />
             </div>
-            <TopBar title={title} dark={dark} onToggleTheme={toggleTheme} />
             <div className="p-8">
               {ActivePage ? (
                 <ActivePage />

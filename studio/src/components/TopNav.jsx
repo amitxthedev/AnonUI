@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { BookOpen, Box, Github, Layers, Menu, Search, Star, X } from 'lucide-react'
+import { BookOpen, Box, Github, Layers, Menu, Moon, Search, Star, Sun, X } from 'lucide-react'
 import anonuiMask from '../assets/anonui-mask.svg'
 
 const links = [
@@ -9,7 +9,7 @@ const links = [
   { label: 'Examples', href: '#', icon: Layers },
 ]
 
-export default function TopNav() {
+export default function TopNav({ dark = false, onToggleTheme }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -66,9 +66,17 @@ export default function TopNav() {
 
           <div className="hidden h-6 w-px bg-[#e1e3e1] lg:block dark:bg-[#2f3539]" />
 
-          <a href="#" className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-[#3f464b] transition-colors hover:bg-[#f3f3f1] hover:text-[#16181a] lg:block dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2]">
-            Sign in
-          </a>
+          {onToggleTheme ? (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] lg:inline-flex dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2]"
+            >
+              {dark ? <Sun size={15} /> : <Moon size={15} />}
+              {dark ? 'Light mode' : 'Dark mode'}
+            </button>
+          ) : null}
+
           <a href="#" className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
             Get started
           </a>
@@ -148,9 +156,16 @@ export default function TopNav() {
                 </a>
 
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <a href="#" className="inline-flex items-center justify-center rounded-lg border border-[#d5d9d7] px-4 py-2.5 text-[14px] font-medium text-[#3f464b] transition-colors hover:bg-[#f3f3f1] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]">
-                    Sign in
-                  </a>
+                  {onToggleTheme ? (
+                    <button
+                      type="button"
+                      onClick={onToggleTheme}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#d5d9d7] px-4 py-2.5 text-[14px] font-medium text-[#3f464b] transition-colors hover:bg-[#f3f3f1] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
+                    >
+                      {dark ? <Sun size={15} /> : <Moon size={15} />}
+                      {dark ? 'Light mode' : 'Dark mode'}
+                    </button>
+                  ) : null}
                   <a href="#" className="inline-flex items-center justify-center rounded-lg bg-[#16181a] px-4 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                     Get started
                   </a>
