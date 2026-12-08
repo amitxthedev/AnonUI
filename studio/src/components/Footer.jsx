@@ -1,4 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
+import { Github } from 'lucide-react'
 import anonuiMask from '../assets/anonui-mask.svg'
 
 const groups = [
@@ -35,7 +36,7 @@ const groups = [
     links: [
       { label: 'All components', to: '/design-system' },
       { label: 'Docs', href: '#' },
-      { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true },
+      { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true, icon: Github },
     ],
   },
 ]
@@ -66,12 +67,18 @@ export default function Footer() {
                 </p>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => {
-                    const className = 'text-[14px] text-[#5f676d] underline decoration-[#cfd6d4] underline-offset-4 transition-colors hover:text-[#16181a] hover:decoration-[#16181a] dark:text-[#a7afb5] dark:decoration-[#4a5258] dark:hover:text-[#f3f4f2] dark:hover:decoration-[#f3f4f2]'
+                    const className = 'inline-flex items-center gap-2 text-[14px] text-[#5f676d] underline decoration-[#cfd6d4] underline-offset-4 transition-colors hover:text-[#16181a] hover:decoration-[#16181a] dark:text-[#a7afb5] dark:decoration-[#4a5258] dark:hover:text-[#f3f4f2] dark:hover:decoration-[#f3f4f2]'
+                    const content = (
+                      <>
+                        {link.icon ? <link.icon size={14} /> : null}
+                        <span>{link.label}</span>
+                      </>
+                    )
                     return (
                       <li key={link.label}>
                         {link.to ? (
                           <Link to={link.to} className={className}>
-                            {link.label}
+                            {content}
                           </Link>
                         ) : (
                           <a
@@ -80,7 +87,7 @@ export default function Footer() {
                             target={link.external ? '_blank' : undefined}
                             rel={link.external ? 'noreferrer' : undefined}
                           >
-                            {link.label}
+                            {content}
                           </a>
                         )}
                       </li>
