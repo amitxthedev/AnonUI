@@ -1,81 +1,26 @@
-import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
-import { Type, Square, BadgeCheck, CreditCard, Shapes, TextCursorInput, PanelLeft, PanelTop, ChevronRight, ToggleLeft, ChevronDownSquare, ChevronsDownUp, LayoutGrid } from 'lucide-react'
 import SideNav from './components/SideNav.jsx'
 import TopNav from './components/TopNav.jsx'
 import Landing from './pages/Landing.jsx'
-import TypographySection from './pages/Typography.jsx'
-import ButtonsSection from './pages/Buttons.jsx'
-import BadgesSection from './pages/Badges.jsx'
-import IconsSection from './pages/Icons.jsx'
-import CardsSection from './pages/Cards.jsx'
-import InputsSection from './pages/Inputs.jsx'
-import NavigationSection from './pages/Navigation.jsx'
-import TabsSection from './pages/Tabs.jsx'
-import BreadcrumbsSection from './pages/Breadcrumbs.jsx'
-import ControlsSection from './pages/Controls.jsx'
-import DropdownSection from './pages/Dropdown.jsx'
-import AccordionSection from './pages/Accordion.jsx'
-import GridsSection from './pages/Grids.jsx'
-
-const groups = [
-  {
-    id: 'foundations',
-    label: 'Foundations',
-    items: [
-      { id: 'typography', label: 'Typography', icon: Type },
-      { id: 'icons', label: 'Icons', icon: Shapes },
-      { id: 'grids', label: 'Grids', icon: LayoutGrid },
-    ],
-  },
-  {
-    id: 'components',
-    label: 'Components',
-    items: [
-      { id: 'buttons', label: 'Buttons', icon: Square },
-      { id: 'badges', label: 'Badges', icon: BadgeCheck },
-      { id: 'cards', label: 'Cards', icon: CreditCard },
-      { id: 'inputs', label: 'Inputs', icon: TextCursorInput },
-      { id: 'controls', label: 'Controls', icon: ToggleLeft },
-      { id: 'dropdown', label: 'Dropdown', icon: ChevronDownSquare },
-      { id: 'accordion', label: 'Accordion', icon: ChevronsDownUp },
-    ],
-  },
-  {
-    id: 'navigation-group',
-    label: 'Navigation',
-    items: [
-      { id: 'navigation', label: 'Navigation', icon: PanelLeft },
-      { id: 'tabs', label: 'Tabs', icon: PanelTop },
-      { id: 'breadcrumbs', label: 'Breadcrumbs', icon: ChevronRight },
-    ],
-  },
-]
-
-const items = groups.flatMap((g) => g.items)
-
-const pages = {
-  typography: TypographySection,
-  buttons: ButtonsSection,
-  badges: BadgesSection,
-  icons: IconsSection,
-  cards: CardsSection,
-  inputs: InputsSection,
-  navigation: NavigationSection,
-  tabs: TabsSection,
-  breadcrumbs: BreadcrumbsSection,
-  controls: ControlsSection,
-  dropdown: DropdownSection,
-  accordion: AccordionSection,
-  grids: GridsSection,
-}
+import DesignSystemDoc from './design-system/docs/DesignSystemDoc.jsx'
+import {
+  getNavGroups,
+  getRoutableEntryBySlug,
+  getRoutableEntries,
+  validateRegistry,
+} from './design-system/registry/selectors.js'
 
 function DesignSystemLayout({ dark, onToggleTheme }) {
   const navigate = useNavigate()
   const { section } = useParams()
 
-  const active = pages[section] ? section : 'typography'
-  const ActivePage = pages[active]
+  const groups = getNavGroups()
+  const routable = getRoutableEntries()
+  const fallback = routable[0]?.slug || 'typography'
+  const entry = getRoutableEntryBySlug(section)
+  const active = entry?.slug || fallback
+  const ActivePage = entry?.page
 
   return (
     <div className={dark ? 'dark' : ''}>
@@ -92,14 +37,19 @@ function DesignSystemLayout({ dark, onToggleTheme }) {
               onSelect={(id) => navigate(`/design-system/${id}`)}
               title="AnonUI"
               subtitle="Design system"
-              defaultOpenIds={{ foundations: true, components: true, 'navigation-group': true }}
               className="scrollbar-hide flex h-full w-[280px] flex-col overflow-y-auto rounded-2xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]"
             />
           </div>
 
           <main className="scrollbar-hide min-w-0 flex-1 overflow-y-auto">
             <div className="p-8">
-              {ActivePage ? <ActivePage /> : <Navigate to="/design-system/typography" replace />}
+              {entry && ActivePage ? (
+                <DesignSystemDoc entry={entry}>
+                  <ActivePage />
+                </DesignSystemDoc>
+              ) : (
+                <Navigate to={`/design-system/${fallback}`} replace />
+              )}
             </div>
           </main>
         </div>
@@ -110,6 +60,14 @@ function DesignSystemLayout({ dark, onToggleTheme }) {
 
 export default function App() {
   const [dark, setDark] = useState(() => localStorage.getItem('anonui-theme') === 'dark')
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const issues = validateRegistry()
+    if (issues.length > 0) {
+      console.warn('[AnonUI registry] validation issues:\n' + issues.map((i) => `- ${i}`).join('\n'))
+    }
+  }, [])
 
   function toggleTheme() {
     setDark((v) => {

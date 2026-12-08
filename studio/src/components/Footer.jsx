@@ -1,47 +1,18 @@
 ﻿import { Link } from 'react-router-dom'
 import { Github } from 'lucide-react'
 import anonuiMask from '../assets/anonui-mask.svg'
+import { getFooterGroups } from '../design-system/registry/selectors.js'
+import { siteLinks } from '../design-system/registry/siteLinks.js'
 
-const groups = [
-  {
-    title: 'Foundations',
-    links: [
-      { label: 'Typography', to: '/design-system/typography' },
-      { label: 'Icons', to: '/design-system/icons' },
-      { label: 'Grids', to: '/design-system/grids' },
-    ],
-  },
-  {
-    title: 'Components',
-    links: [
-      { label: 'Buttons', to: '/design-system/buttons' },
-      { label: 'Badges', to: '/design-system/badges' },
-      { label: 'Cards', to: '/design-system/cards' },
-      { label: 'Inputs', to: '/design-system/inputs' },
-      { label: 'Controls', to: '/design-system/controls' },
-      { label: 'Dropdown', to: '/design-system/dropdown' },
-      { label: 'Accordion', to: '/design-system/accordion' },
-    ],
-  },
-  {
-    title: 'Navigation',
-    links: [
-      { label: 'Navigation', to: '/design-system/navigation' },
-      { label: 'Tabs', to: '/design-system/tabs' },
-      { label: 'Breadcrumbs', to: '/design-system/breadcrumbs' },
-    ],
-  },
-  {
-    title: 'Project',
-    links: [
-      { label: 'All components', to: '/design-system' },
-      { label: 'Docs', href: '#' },
-      { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true, icon: Github },
-    ],
-  },
-]
+const iconMap = { github: Github }
 
 export default function Footer() {
+  const groups = getFooterGroups({ publicOnly: !import.meta.env.DEV })
+  const projectGroup = {
+    title: 'Project',
+    links: siteLinks.footerProjectLinks,
+  }
+
   return (
     <footer className="-mx-2 mt-2 overflow-hidden rounded-b-[36px] border-t border-[#d9dcda] bg-[#f7f7f5] px-4 pt-12 sm:-mx-4 sm:px-6 dark:border-[#2a2f33] dark:bg-[#0f1113]">
       <div className="mx-auto max-w-[1400px]">
@@ -52,12 +23,12 @@ export default function Footer() {
               <span className="underline decoration-[#c7cfcd] underline-offset-4 dark:decoration-[#4a5258]">AnonUI</span>
             </div>
             <p className="mt-4 max-w-[300px] text-[14px] leading-7 text-[#5f676d] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#a7afb5] dark:decoration-[#3a4045]">
-              A calm React component library, built one piece at a time.
+              {siteLinks.brand.description}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {groups.map((group) => (
+            {[...groups, projectGroup].map((group) => (
               <div key={group.title}>
                 <p className="inline-block border-b border-[#bfc8c5] pb-2 text-[13px] font-medium text-[#16181a] dark:border-[#4a5258] dark:text-[#f3f4f2]">
                   {group.title}
@@ -65,14 +36,15 @@ export default function Footer() {
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => {
                     const className = 'inline-flex items-center gap-2 text-[14px] text-[#5f676d] underline decoration-[#cfd6d4] underline-offset-4 transition-colors hover:text-[#16181a] hover:decoration-[#16181a] dark:text-[#a7afb5] dark:decoration-[#4a5258] dark:hover:text-[#f3f4f2] dark:hover:decoration-[#f3f4f2]'
+                    const Icon = link.icon ? iconMap[link.icon] : null
                     const content = (
                       <>
-                        {link.icon ? <link.icon size={14} /> : null}
+                        {Icon ? <Icon size={14} /> : null}
                         <span>{link.label}</span>
                       </>
                     )
                     return (
-                      <li key={link.label}>
+                      <li key={`${group.title}-${link.label}`}>
                         {link.to ? (
                           <Link to={link.to} className={className}>
                             {content}

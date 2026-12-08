@@ -82,3 +82,37 @@ Direction 1 — Precision Grotesk selected as exploration direction (not final t
 - Decide: keep Direction 1 as-is for next refinement, or request adjustments (H3 weight, label rules, metric role, button/label casing, etc.).
 - If approved to continue: refine Direction 1 into a token proposal (still not final) and validate with a React + Tailwind (+ Motion where appropriate) component specimen.
 - Do not finalize typography tokens/icons/badges or start another design-system phase without approval.
+
+### 2026-12-08 (Registry-driven architecture)
+
+- Implemented centralized design-system registry as single source of truth:
+  - `studio/src/design-system/registry/componentRegistry.js` (component entries)
+  - `studio/src/design-system/registry/categoryRegistry.js` (categories)
+  - `studio/src/design-system/registry/siteLinks.js` (static/global links)
+  - `studio/src/design-system/registry/selectors.js` (derived views + validation helpers)
+- Refactored consumers to use registry/selectors (no hardcoded component lists):
+  - `studio/src/App.jsx` (registry-backed routing/nav resolution, validation warning in dev)
+  - `studio/src/components/SideNav.jsx` (generic renderer; shows category counts/status label for non-approved items)
+  - `studio/src/components/Footer.jsx` (registry-backed category links + static project links)
+  - `studio/src/components/WhatsInside.jsx` (registry-backed discovery; preserves layout and auto-appends new entries)
+  - `studio/src/components/ComponentsPreview.jsx` (featured cards from registry; handcrafted previews preserved by slug/previewKey)
+  - `studio/src/components/TopNav.jsx` (registry-backed search + internal links)
+- Added reusable docs shell: `studio/src/design-system/docs/DesignSystemDoc.jsx` (status/category/count, install metadata block, related components).
+- Added experimental test entry to demonstrate auto-wiring: `studio/src/pages/ComponentTestLab.jsx` + `test-lab` registry entry (`status: experimental`, `visibility: public`).
+- Visibility rules implemented: approved+public shown in public listings; experimental/draft/deprecated discoverable in dev, excluded from public listings by default; hidden excluded.
+- Installation metadata separated from install availability (`install.installable` gate; no command shown when not installable).
+
+**Validation (this pass):**
+- `npm run build` (studio) passed.
+- Static registry check passed: 14 entries, unique slugs, no missing page files, docs paths match slugs.
+- Production preview smoke test (`vite preview`): `/design-system/buttons` renders with registry metadata (APPROVED, category count, install block, related components) and page content; sidebar shows registry-driven groups/counts.
+- Experimental `test-lab` not shown in prod nav/listings and `/design-system/test-lab` redirects to fallback in prod build (dev-discoverable by design).
+- Unknown route (`/design-system/does-not-exist`) redirects to fallback.
+- Landing footer/sections render registry-backed links; no `Test Lab` in public landing.
+
+**Remaining limitations / next follow-up:**
+- `ComponentsPreview` still keeps handcrafted preview JSX slots by key (intentional to preserve approved visuals); adding a featured preview card still needs a slot if a visual preview is desired.
+- `WhatsInside` keeps a layout-position map for existing curated ordering, but auto-appends new registry entries.
+- TopNav "Docs/Examples" links are still simple static placeholders (not component-registry concerns).
+- No CLI installer implemented; install metadata is schema-only.
+- Consider adding a dedicated registry-driven "All components" index page for `/design-system` (currently redirects to typography).

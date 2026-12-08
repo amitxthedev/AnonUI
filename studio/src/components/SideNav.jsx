@@ -1,46 +1,10 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Box, ChevronDown, FileText, Folder, FolderOpen, LayoutGrid, Settings } from 'lucide-react'
+import { ChevronDown, FileText, Folder, FolderOpen } from 'lucide-react'
 import anonuiMask from '../assets/anonui-mask.svg'
 
-const defaultGroups = [
-  {
-    id: 'getting-started',
-    label: 'Getting started',
-    icon: Folder,
-    iconOpen: FolderOpen,
-    items: [
-      { id: 'Introduction', label: 'Introduction', icon: FileText },
-      { id: 'Installation', label: 'Installation', icon: FileText },
-      { id: 'Setup', label: 'Setup', icon: Settings },
-    ],
-  },
-  {
-    id: 'components',
-    label: 'Components',
-    icon: Folder,
-    iconOpen: FolderOpen,
-    items: [
-      { id: 'Buttons', label: 'Buttons', icon: Box },
-      { id: 'Cards', label: 'Cards', icon: LayoutGrid },
-      { id: 'Inputs', label: 'Inputs', icon: FileText },
-      { id: 'Badges', label: 'Badges', icon: FileText },
-    ],
-  },
-  {
-    id: 'resources',
-    label: 'Resources',
-    icon: Folder,
-    iconOpen: FolderOpen,
-    items: [
-      { id: 'Icons', label: 'Icons', icon: FileText },
-      { id: 'Themes', label: 'Themes', icon: FileText },
-    ],
-  },
-]
-
 export default function SideNav({
-  groups = defaultGroups,
+  groups = [],
   active: activeProp,
   onSelect,
   title = 'AnonUI',
@@ -48,7 +12,7 @@ export default function SideNav({
   className = 'w-full max-w-[320px] rounded-xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]',
   defaultOpenIds,
 }) {
-  const initialOpen = defaultOpenIds || groups.reduce((acc, g, i) => ({ ...acc, [g.id]: i < 2 }), {})
+  const initialOpen = defaultOpenIds || groups.reduce((acc, g, i) => ({ ...acc, [g.id]: g.defaultOpen ?? i < 2 }), {})
   const [openGroups, setOpenGroups] = useState(initialOpen)
   const [internalActive, setInternalActive] = useState(groups[0]?.items?.[0]?.id || groups[0]?.items?.[0]?.label)
   const active = activeProp ?? internalActive
@@ -87,6 +51,7 @@ export default function SideNav({
               >
                 <GroupIcon size={16} strokeWidth={1.7} className="shrink-0 text-[#5f676d] dark:text-[#9aa3aa]" />
                 <span className="flex-1">{group.label}</span>
+                <span className="mr-1 font-mono text-[10px] text-[#8a9197] dark:text-[#8f989f]">{group.items?.length || 0}</span>
                 <motion.span
                   animate={{ rotate: isOpen ? 0 : -90 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
@@ -106,7 +71,7 @@ export default function SideNav({
                     className="overflow-hidden"
                   >
                     <div className="ml-4 mt-1 space-y-0.5 border-l border-[#e3e5e3] pl-3 dark:border-[#31373c]">
-                      {group.items.map((item) => {
+                      {(group.items || []).map((item) => {
                         const Icon = item.icon || FileText
                         const value = item.id || item.label
                         const isActive = active === value
@@ -122,7 +87,10 @@ export default function SideNav({
                             }`}
                           >
                             <Icon size={14} strokeWidth={1.7} className="shrink-0" />
-                            <span>{item.label}</span>
+                            <span className="flex-1">{item.label}</span>
+                            {item.status && item.status !== 'approved' ? (
+                              <span className="font-mono text-[9px] uppercase tracking-[0.04em] text-[#8a9197] dark:text-[#8f989f]">{item.status}</span>
+                            ) : null}
                           </button>
                         )
                       })}
