@@ -6,6 +6,7 @@ import BadgesSection from './pages/Badges.jsx'
 import IconsSection from './pages/Icons.jsx'
 import CardsSection from './pages/Cards.jsx'
 import InputsSection from './pages/Inputs.jsx'
+import NavigationSection from './pages/Navigation.jsx'
 
 const items = [
   { id: 'typography', label: 'Typography', icon: Type },
@@ -90,6 +91,8 @@ export default function App() {
                 <CardsSection />
               ) : active === 'inputs' ? (
                 <InputsSection />
+              ) : active === 'navigation' ? (
+                <NavigationSection />
               ) : (
                 <div className="rounded-2xl border border-[#d9dcda] bg-white p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
                   <p className="font-mono text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">{active}</p>
