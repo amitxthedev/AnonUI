@@ -1,3 +1,5 @@
+import FrameCard from './FrameCard.jsx'
+
 const points = [
   {
     title: 'Easy to read',
@@ -29,22 +31,15 @@ export default function WhyAnonUI() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {points.map((point, index) => (
-            <div
+        <div className="mt-12 grid gap-5 xl:grid-cols-3">
+          {points.map((point) => (
+            <FrameCard
               key={point.title}
-              className="rounded-2xl border border-[#d9dcda] bg-[#fcfcfb] px-6 py-8 text-center dark:border-[#2a2f33] dark:bg-[#14171a]"
-            >
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-[#d9dcda] bg-[#f7f7f5] font-mono text-[12px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#a7afb5]">
-                0{index + 1}
-              </div>
-              <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
-                {point.title}
-              </h3>
-              <p className="mx-auto mt-3 max-w-[300px] text-[15px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-                {point.text}
-              </p>
-            </div>
+              heading={point.title}
+              description={point.text}
+              minHeightClass="min-h-[340px] sm:min-h-[380px]"
+              offsetClass="pl-10 pt-14 sm:pl-14 sm:pt-16"
+            />
           ))}
         </div>
       </div>
