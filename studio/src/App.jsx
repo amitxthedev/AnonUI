@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-do
 import SideNav from './components/SideNav.jsx'
 import TopNav from './components/TopNav.jsx'
 import Landing from './pages/Landing.jsx'
-import ComponentsIndex from './pages/components/ComponentsIndex.jsx'
 import ComponentDocPage from './pages/components/ComponentDocPage.jsx'
 import DesignSystemDoc from './design-system/docs/DesignSystemDoc.jsx'
 import {
