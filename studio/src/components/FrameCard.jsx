@@ -8,7 +8,7 @@ export default function FrameCard({
 }) {
   return (
     <article
-      className={`group relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
+      className={`relative overflow-hidden rounded-[30px] border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#14171a] ${className}`}
     >
       <div
         aria-hidden="true"
@@ -22,7 +22,7 @@ export default function FrameCard({
         aria-hidden="true"
         className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#9edee5]/14 blur-3xl dark:bg-[#6fa7d8]/10"
       />
-      <div className="relative pl-16 pt-20 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pl-10 group-hover:pt-12 sm:pl-28 sm:pt-28 sm:group-hover:pl-20 sm:group-hover:pt-20 lg:pl-48 lg:pt-48 lg:group-hover:pl-36 lg:group-hover:pt-36">
+      <div className="group/inner relative pl-16 pt-20 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-10 hover:pt-12 sm:pl-28 sm:pt-28 sm:hover:pl-20 sm:hover:pt-20 lg:pl-48 lg:pt-48 lg:hover:pl-36 lg:hover:pt-36">
         <div className="border-l border-t border-[#141618] bg-white px-6 py-7 sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
           {eyebrow ? (
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
