@@ -8,24 +8,18 @@ export default function FrameCard({
 }) {
   return (
     <article
-      className={`group relative overflow-hidden rounded-[30px] bg-white dark:bg-[#14171a] ${className}`}
+      className={`group relative overflow-hidden rounded-[30px] bg-white shadow-[0_18px_50px_rgba(16,24,40,0.12)] dark:bg-[#14171a] dark:shadow-[0_18px_50px_rgba(0,0,0,0.32)] ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#37c6ff]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-8 top-8 h-52 w-52 rounded-full bg-white/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-10 h-44 w-44 rounded-full bg-[#0eaeea]/30 blur-3xl"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 scale-110 blur-2xl">
+        <div className="h-1/4 bg-[#0b1f33]" />
+        <div className="h-1/4 bg-[#123f66]" />
+        <div className="h-1/4 bg-[#37c6ff]" />
+        <div className="h-1/4 bg-[#eefaff]" />
+      </div>
 
       <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px]">
         <div className="absolute inset-0 pl-16 pt-20 sm:pl-28 sm:pt-28 lg:pl-48 lg:pt-48">
-          <div className="h-full w-full origin-bottom-right border-l border-t border-[#141618] bg-white px-6 py-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu hover:scale-[1.04] sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a]">
+          <div className="h-full w-full origin-bottom-right border-l border-t border-[#141618] bg-white px-6 py-7 shadow-[0_10px_30px_rgba(16,24,40,0.10)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu hover:scale-[1.04] sm:px-10 sm:py-10 dark:border-[#d9dcda] dark:bg-[#14171a] dark:shadow-[0_10px_30px_rgba(0,0,0,0.28)]">
             {eyebrow ? (
               <p className="font-mono text-[11px] tracking-[0.08em] text-[#5f676d] dark:text-[#a7afb5]">
                 {eyebrow}
