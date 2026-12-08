@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+﻿import { Component, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight, Package, Wrench, BadgeCheck } from 'lucide-react'
 import { Highlight, themes } from 'prism-react-renderer'
@@ -8,6 +8,13 @@ import ArchitecturalGrid from '../../library/layouts/ArchitecturalGrid.jsx'
 import { Button, IconButton } from '../../library/buttons/Button.jsx'
 import Badge from '../../library/badges/Badge.jsx'
 import { Field, Input, Textarea, Select } from '../../library/inputs/Input.jsx'
+import Accordion from '../../library/accordion/Accordion.jsx'
+import { Checkbox, Radio, Switch } from '../../library/controls/Controls.jsx'
+import { DropdownMenu, DropdownItem, DropdownSeparator } from '../../library/dropdown/Dropdown.jsx'
+import { Tabs } from '../../library/tabs/Tabs.jsx'
+import { Breadcrumbs } from '../../library/navigation/Breadcrumbs.jsx'
+import Card from '../../library/cards/Card.jsx'
+import { User, CreditCard, Settings, Copy as CopyIcon, Trash2, Home } from 'lucide-react'
 
 function useCopy() {
   const [copied, setCopied] = useState(false)
@@ -58,6 +65,23 @@ function CodeBlock({ file }) {
       </Highlight>
     </div>
   )
+}
+
+class PreviewErrorBoundary extends Component {
+  constructor(props) { super(props); this.state = { error: null } }
+  static getDerivedStateFromError(error) { return { error } }
+  componentDidUpdate(prevProps) { if (prevProps.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null }) }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="rounded-xl border border-[#e1cfcf] bg-[#fbf2f2] p-5 text-[14px] text-[#7a4646] dark:border-[#5a3a3a] dark:bg-[#211717] dark:text-[#e7caca]">
+          <p className="font-medium">Preview failed to render.</p>
+          <p className="mt-2 text-[13px] leading-6 opacity-90">Component: {this.props.name}</p>
+        </div>
+      )
+    }
+    return this.props.children
+  }
 }
 
 function PreviewFrame({ children, width, setWidth }) {
@@ -225,12 +249,88 @@ function InputsPreview() {
   )
 }
 
+function AccordionPreview() {
+  const items = [
+    { id: 'what', question: 'What is AnonUI?', answer: 'AnonUI is a small set of components built one piece at a time. The goal is to keep things clear, consistent, and easy to reuse.' },
+    { id: 'theme', question: 'Does it support dark mode?', answer: 'Yes. Components are built to work in both light and dark mode.' },
+    { id: 'usage', question: 'How should I use these components?', answer: 'Start with the basic version, check it in context, then only add variants when there is a real need.' },
+  ]
+  return <Accordion items={items} defaultOpenId="what" />
+}
+
+function ControlsPreview() {
+  const [checks, setChecks] = useState({ updates: true, tips: false })
+  const [plan, setPlan] = useState('starter')
+  const [enabled, setEnabled] = useState(true)
+  return (
+    <div className="space-y-5 rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+      <Checkbox label="Product updates" description="Get an email when we ship something new." checked={checks.updates} onChange={(e)=>setChecks(p=>({...p,updates:e.target.checked}))} />
+      <Checkbox label="Tips and guides" description="Occasional notes on how to use the library." checked={checks.tips} onChange={(e)=>setChecks(p=>({...p,tips:e.target.checked}))} />
+      <div className="h-px bg-[#e6e7e5] dark:bg-[#2a2f33]" />
+      <Radio name="plan-preview" value="starter" label="Starter" description="For personal projects." checked={plan==='starter'} onChange={(e)=>setPlan(e.target.value)} />
+      <Radio name="plan-preview" value="team" label="Team" description="For shared work." checked={plan==='team'} onChange={(e)=>setPlan(e.target.value)} />
+      <div className="h-px bg-[#e6e7e5] dark:bg-[#2a2f33]" />
+      <Switch label="Email notifications" description="Send updates to your inbox." checked={enabled} onChange={(e)=>setEnabled(e.target.checked)} />
+    </div>
+  )
+}
+
+function DropdownPreview() {
+  return (
+    <div className="min-h-[220px] rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+      <DropdownMenu trigger="Options">
+        {({ close }) => (
+          <>
+            <DropdownItem icon={User} label="Profile" onClick={close} />
+            <DropdownItem icon={CreditCard} label="Billing" onClick={close} />
+            <DropdownItem icon={Settings} label="Settings" onClick={close} />
+            <DropdownSeparator />
+            <DropdownItem icon={Trash2} label="Delete" danger onClick={close} />
+          </>
+        )}
+      </DropdownMenu>
+    </div>
+  )
+}
+
+function TabsPreview() {
+  const tabs = [
+    { id: 'profile', label: 'Profile', content: <div><p className="text-[16px] font-semibold text-[#16181a] dark:text-[#f3f4f2]">Profile details</p><p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Your name, photo, and basic information.</p></div> },
+    { id: 'notifications', label: 'Notifications', content: <div><p className="text-[16px] font-semibold text-[#16181a] dark:text-[#f3f4f2]">Notification settings</p><p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Choose what you want to hear about.</p></div> },
+    { id: 'billing', label: 'Billing', content: <div><p className="text-[16px] font-semibold text-[#16181a] dark:text-[#f3f4f2]">Billing</p><p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Manage your plan and payment method.</p></div> },
+  ]
+  return <Tabs tabs={tabs} defaultTab="profile" />
+}
+
+function BreadcrumbsPreview() {
+  return (
+    <div className="rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+      <Breadcrumbs items={[{ label: 'Home', href: '#', icon: Home }, { label: 'Components', href: '#' }, { label: 'Breadcrumbs' }]} />
+    </div>
+  )
+}
+
+function CardPreview() {
+  return (
+    <Card className="max-w-[420px] p-6">
+      <p className="text-[18px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">Project notes</p>
+      <p className="mt-2 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">Keep component decisions small and documented. When a pattern works, record the rule before moving to the next piece.</p>
+    </Card>
+  )
+}
+
 const previewMap = {
   'frame-card': FrameCardPreview,
   'architectural-grid': ArchitecturalGridPreview,
   'buttons': ButtonsPreview,
   'badges': BadgesPreview,
   'inputs': InputsPreview,
+  'accordion': AccordionPreview,
+  'controls': ControlsPreview,
+  'dropdown': DropdownPreview,
+  'tabs': TabsPreview,
+  'breadcrumbs': BreadcrumbsPreview,
+  'cards': CardPreview,
 }
 
 export default function ComponentDocPage({ entry }) {
@@ -259,7 +359,11 @@ export default function ComponentDocPage({ entry }) {
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
             <div className="min-w-0 space-y-6">
               <PreviewFrame width={width} setWidth={setWidth}>
-                {Preview ? <Preview /> : (
+                {Preview ? (
+                  <PreviewErrorBoundary resetKey={entry.slug} name={entry.name}>
+                    <Preview />
+                  </PreviewErrorBoundary>
+                ) : (
                   <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
                     Live preview for this component is not published yet. The source/docs metadata is registered.
                   </div>

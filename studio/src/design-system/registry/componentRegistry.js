@@ -35,6 +35,12 @@ import frameCardSource from '../../library/cards/FrameCard.jsx?raw'
 import architecturalGridSource from '../../library/layouts/ArchitecturalGrid.jsx?raw'
 import badgeSource from '../../library/badges/Badge.jsx?raw'
 import inputSource from '../../library/inputs/Input.jsx?raw'
+import accordionSource from '../../library/accordion/Accordion.jsx?raw'
+import controlsSource from '../../library/controls/Controls.jsx?raw'
+import dropdownSource from '../../library/dropdown/Dropdown.jsx?raw'
+import tabsSource from '../../library/tabs/Tabs.jsx?raw'
+import breadcrumbsSource from '../../library/navigation/Breadcrumbs.jsx?raw'
+import cardSource from '../../library/cards/Card.jsx?raw'
 
 /**
  * Single source of truth for AnonUI component/design-system entries.
@@ -151,7 +157,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'card', dependencies: [] },
     dependencies: [],
     preview: { featured: true, featuredOrder: 1, previewKey: 'cards' },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Card.jsx', path: 'studio/src/library/cards/Card.jsx', content: cardSource },
+    ],
   },
   {
     name: 'Inputs',
@@ -189,7 +197,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'control', dependencies: [] },
     dependencies: [],
     preview: { featured: true, featuredOrder: 6, previewKey: 'controls' },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Controls.jsx', path: 'studio/src/library/controls/Controls.jsx', content: controlsSource },
+    ],
   },
   {
     name: 'Dropdown',
@@ -204,10 +214,12 @@ export const componentRegistry = [
     keywords: ['dropdown', 'menu', 'select', 'popover'],
     docs: { path: '/design-system/dropdown' },
     docsPath: '/components/dropdown',
-    install: { installable: false, package: null, registryId: 'dropdown', dependencies: [] },
-    dependencies: [],
+    install: { installable: false, package: null, registryId: 'dropdown', dependencies: ['motion'] },
+    dependencies: ['motion'],
     preview: { featured: false },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Dropdown.jsx', path: 'studio/src/library/dropdown/Dropdown.jsx', content: dropdownSource },
+    ],
   },
   {
     name: 'Accordion',
@@ -225,7 +237,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'accordion', dependencies: [] },
     dependencies: [],
     preview: { featured: false },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Dropdown.jsx', path: 'studio/src/library/dropdown/Dropdown.jsx', content: dropdownSource },
+    ],
   },
 
   {
@@ -259,10 +273,12 @@ export const componentRegistry = [
     keywords: ['tabs', 'switch', 'views'],
     docs: { path: '/design-system/tabs' },
     docsPath: '/components/tabs',
-    install: { installable: false, package: null, registryId: 'tabs', dependencies: [] },
-    dependencies: [],
+    install: { installable: false, package: null, registryId: 'tabs', dependencies: ['motion'] },
+    dependencies: ['motion'],
     preview: { featured: true, featuredOrder: 5, previewKey: 'tabs' },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Tabs.jsx', path: 'studio/src/library/tabs/Tabs.jsx', content: tabsSource },
+    ],
   },
   {
     name: 'Breadcrumbs',
@@ -280,7 +296,9 @@ export const componentRegistry = [
     install: { installable: false, package: null, registryId: 'breadcrumbs', dependencies: [] },
     dependencies: [],
     preview: { featured: false },
-    sourceFiles: [],
+    sourceFiles: [
+      { name: 'Breadcrumbs.jsx', path: 'studio/src/library/navigation/Breadcrumbs.jsx', content: breadcrumbsSource },
+    ],
   },
 
   {
