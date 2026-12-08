@@ -9,11 +9,11 @@ const links = [
   { label: 'Examples', href: '#', icon: Layers },
 ]
 
-export default function TopNav({ dark = false, onToggleTheme }) {
+export default function TopNav({ dark = false, onToggleTheme, className = 'rounded-xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]' }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="rounded-xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+    <nav className={className}>
       <div className="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <a href="#" className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">

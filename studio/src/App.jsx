@@ -82,22 +82,27 @@ export default function App() {
 
   return (
     <div className={dark ? 'dark' : ''}>
-      <div className="h-screen overflow-hidden bg-[#f4f4f2] text-[#16181a] dark:bg-[#0f1113] dark:text-[#f3f4f2]">
-        <div className="flex h-screen">
-          <SideNav
-            groups={groups}
-            active={active}
-            onSelect={setActive}
-            title="AnonUI"
-            subtitle="Design system"
-            defaultOpenIds={{ foundations: true, components: true, 'navigation-group': true }}
-            className="flex h-screen w-[280px] shrink-0 flex-col overflow-y-auto border-r border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]"
-          />
+      <div className="flex h-screen flex-col overflow-hidden bg-[#f4f4f2] text-[#16181a] dark:bg-[#0f1113] dark:text-[#f3f4f2]">
+        <TopNav
+          dark={dark}
+          onToggleTheme={toggleTheme}
+          className="shrink-0 border-b border-[#d9dcda] bg-white/95 backdrop-blur dark:border-[#2a2f33] dark:bg-[#14171a]/95"
+        />
+
+        <div className="flex min-h-0 flex-1">
+          <div className="shrink-0 py-4 pl-4">
+            <SideNav
+              groups={groups}
+              active={active}
+              onSelect={setActive}
+              title="AnonUI"
+              subtitle="Design system"
+              defaultOpenIds={{ foundations: true, components: true, 'navigation-group': true }}
+              className="flex h-full w-[280px] flex-col overflow-y-auto rounded-2xl border border-[#d9dcda] bg-white p-3 dark:border-[#2a2f33] dark:bg-[#14171a]"
+            />
+          </div>
 
           <main className="min-w-0 flex-1 overflow-y-auto">
-            <div className="border-b border-[#d9dcda] bg-white/90 px-8 py-4 backdrop-blur dark:border-[#2a2f33] dark:bg-[#14171a]/95">
-              <TopNav dark={dark} onToggleTheme={toggleTheme} />
-            </div>
             <div className="p-8">
               {ActivePage ? (
                 <ActivePage />
