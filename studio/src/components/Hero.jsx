@@ -5,7 +5,8 @@ import HeroBackground from './HeroBackground.jsx'
 
 export default function Hero() {
   return (
-    <section className="relative mx-auto max-w-[1400px] overflow-hidden rounded-b-[36px] border-x border-b border-[#d9dcda] px-4 py-0 text-center sm:py-1 dark:border-[#2a2f33]">
+    <section className="-mx-2 px-2 sm:-mx-4 sm:px-4">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-b-[36px] border-x border-b border-[#d9dcda] px-4 py-0 text-center sm:py-1 dark:border-[#2a2f33]">
       <HeroBackground />
       <div className="relative mx-auto max-w-[1100px]">
       <div className="mb-6 flex items-center justify-center gap-3">
@@ -44,6 +45,7 @@ export default function Hero() {
       <p className="mt-5 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">
         13 components so far · light and dark mode
       </p>
+      </div>
       </div>
     </section>
   )
