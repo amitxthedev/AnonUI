@@ -29,7 +29,7 @@ export default function GridsSection() {
           <span className="rounded-md border border-[#ddd5bf] bg-[#f8f4e8] px-2 py-1 font-mono text-[10px] text-[#6a5a2f] dark:border-[#4f452b] dark:bg-[#211d14] dark:text-[#e6d8a8]">Specimen</span>
         </div>
 
-        <div className="relative overflow-hidden border border-[#141618] bg-[#fcfcfb] dark:border-[#d9dcda] dark:bg-[#111315]">
+        <div className="relative overflow-hidden border border-[#141618] bg-white dark:border-[#d9dcda] dark:bg-[#10243a]">
           {/* continuous structural lines */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
             <div className="absolute bottom-0 left-[31%] top-0 w-px bg-[#141618] dark:bg-[#d9dcda]" />
