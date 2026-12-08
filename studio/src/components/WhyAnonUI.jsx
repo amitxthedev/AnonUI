@@ -17,7 +17,9 @@ const points = [
 
 export default function WhyAnonUI() {
   return (
-    <section className="-mx-2 rounded-b-[36px] bg-white px-4 py-16 sm:-mx-4 sm:px-6 sm:py-20 dark:bg-[#14171a]">
+    <section className="relative -mx-2 overflow-hidden rounded-b-[36px] bg-white px-4 py-16 sm:-mx-4 sm:px-6 sm:py-20 dark:bg-[#14171a]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white dark:to-[#14171a]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
       <div className="mx-auto max-w-[1400px]">
         <div className="mx-auto max-w-[620px] text-center">
           <p className="inline-flex items-center rounded-full border border-[#d9dcda] bg-[#fcfcfb] px-4 py-1.5 font-mono text-[12px] font-medium tracking-[0.06em] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#c7ced2]">

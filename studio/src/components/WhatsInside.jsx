@@ -36,7 +36,9 @@ const columns = [
 
 export default function WhatsInside() {
   return (
-    <section className="-mx-2 rounded-b-[36px] bg-[#eefaff] px-4 py-16 sm:-mx-4 sm:px-6 sm:py-20 dark:bg-[#10243a]">
+    <section className="relative -mx-2 overflow-hidden rounded-b-[36px] bg-[#eefaff] px-4 py-16 sm:-mx-4 sm:px-6 sm:py-20 dark:bg-[#10243a]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#eefaff] dark:to-[#10243a]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
       <div className="mx-auto max-w-[1400px]">
         <div className="mx-auto max-w-[560px] text-center">
           <p className="font-mono text-[11px] tracking-[0.04em] text-[#6b7278] dark:text-[#9aa3aa]">WHAT’S INSIDE</p>
