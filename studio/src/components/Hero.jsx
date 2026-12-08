@@ -1,9 +1,14 @@
 import { ArrowRight, Github } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import anonuiMask from '../assets/anonui-mask.svg'
 
 export default function Hero() {
   return (
     <section className="mx-auto max-w-[920px] py-10 text-center sm:py-14">
+      <div className="mb-6 flex items-center justify-center gap-3">
+        <img src={anonuiMask} alt="AnonUI logo" className="h-10 w-10 rounded-xl" />
+        <p className="text-[18px] font-semibold tracking-[-0.02em] text-[#16181a] dark:text-[#f3f4f2]">AnonUI</p>
+      </div>
       <h1 className="mx-auto max-w-[760px] text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#141618] sm:text-[56px] dark:text-[#f3f4f2]">
         A simple UI library
         <span className="block text-[#5f676d] dark:text-[#a7afb5]">made to feel human.</span>
