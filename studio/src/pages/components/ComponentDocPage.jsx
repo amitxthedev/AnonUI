@@ -1,0 +1,280 @@
+﻿import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Tablet, Plus, ArrowUpRight } from 'lucide-react'
+import { getRelatedEntries } from '../../design-system/registry/selectors.js'
+import FrameCard from '../../library/cards/FrameCard.jsx'
+import ArchitecturalGrid from '../../library/layouts/ArchitecturalGrid.jsx'
+import { Button, IconButton } from '../../library/buttons/Button.jsx'
+
+function useCopy() {
+  const [copied, setCopied] = useState(false)
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1200)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return { copied, copy }
+}
+
+function CodeBlock({ file }) {
+  const { copied, copy } = useCopy()
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e6e7e5] px-4 py-3 dark:border-[#2a2f33]">
+        <div>
+          <p className="text-[13px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{file.name}</p>
+          <p className="mt-0.5 font-mono text-[11px] text-[#7a8288] dark:text-[#8f989f]">{file.path}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => copy(file.content)}
+          className="inline-flex items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 py-2 text-[12px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
+        >
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+          {copied ? 'Copied' : 'Copy code'}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 text-[12px] leading-6 text-[#2d3236] dark:text-[#d7dcdf]"><code>{file.content}</code></pre>
+    </div>
+  )
+}
+
+function PreviewFrame({ children, width, setWidth }) {
+  const widths = [
+    { id: 'full', label: 'Desktop', icon: Monitor, className: 'w-full' },
+    { id: 'tablet', label: 'Tablet', icon: Tablet, className: 'max-w-[768px] w-full' },
+    { id: 'mobile', label: 'Mobile', icon: Smartphone, className: 'max-w-[390px] w-full' },
+  ]
+  const current = widths.find((w) => w.id === width) || widths[0]
+
+  return (
+    <div className="rounded-2xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e6e7e5] px-4 py-3 dark:border-[#2a2f33]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Live preview</p>
+        <div className="flex items-center gap-1">
+          {widths.map((w) => {
+            const Icon = w.icon
+            const active = width === w.id
+            return (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => setWidth(w.id)}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] transition-colors ${active ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] hover:bg-[#f7f7f5] dark:text-[#9aa3aa] dark:hover:bg-[#1c2023]'}`}
+                aria-label={w.label}
+                title={w.label}
+              >
+                <Icon size={14} />
+                <span className="hidden sm:inline">{w.label}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <div className="overflow-x-auto bg-[#fbfbfa] p-4 sm:p-6 dark:bg-[#101214]">
+        <div className={`mx-auto transition-all duration-200 ${current.className}`}>
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FrameCardPreview() {
+  const [heading, setHeading] = useState('A quieter card')
+  const [description, setDescription] = useState('A simple frame for text and small details. It leaves room to breathe and keeps the structure visible.')
+  const [actionLabel, setActionLabel] = useState('Read more')
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Heading</span>
+          <input value={heading} onChange={(e) => setHeading(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none focus:border-[#7f8a90] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]" />
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Action label</span>
+          <input value={actionLabel} onChange={(e) => setActionLabel(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none focus:border-[#7f8a90] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]" />
+        </label>
+        <label className="block sm:col-span-1">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Description</span>
+          <input value={description} onChange={(e) => setDescription(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none focus:border-[#7f8a90] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]" />
+        </label>
+      </div>
+      <FrameCard heading={heading} description={description} actionLabel={actionLabel} />
+    </div>
+  )
+}
+
+const demoGridColumns = [
+  { id: 'left', paddingClass: 'p-5 sm:p-6 gap-8', items: [
+    { id: 'l1', height: 220, frameWidth: '56%', frameHeight: '42%', content: true, label: '01 / NOTE', title: 'Quiet structure', text: 'A simple block with enough room for copy.' },
+    { id: 'l2', height: 300, frameWidth: '68%', frameHeight: '58%' },
+  ]},
+  { id: 'mid', paddingClass: 'p-5 sm:p-6 gap-8 xl:pt-16', items: [
+    { id: 'm1', height: 320, frameWidth: '78%', frameHeight: '64%', content: true, label: '02 / LAYOUT', title: 'Connected lines', text: 'The grid lines pass through the whole composition.' },
+    { id: 'm2', height: 220, frameWidth: '56%', frameHeight: '42%' },
+  ]},
+  { id: 'right', paddingClass: 'p-5 sm:p-6 gap-8 xl:pt-10', items: [
+    { id: 'r1', height: 220, frameWidth: '56%', frameHeight: '42%', content: true, label: '03 / SPACE', title: 'Nested frames', text: 'Inner frames sit inside the larger layout.' },
+    { id: 'r2', height: 300, frameWidth: '68%', frameHeight: '58%' },
+  ]},
+]
+
+function ArchitecturalGridPreview() {
+  const [showOuterFrame, setShowOuterFrame] = useState(true)
+  return (
+    <div className="space-y-4">
+      <label className="inline-flex items-center gap-2 text-[13px] text-[#5f676d] dark:text-[#a7afb5]">
+        <input type="checkbox" checked={showOuterFrame} onChange={(e) => setShowOuterFrame(e.target.checked)} className="h-4 w-4 rounded border-[#c7cdcb]" />
+        Show outer frame
+      </label>
+      <ArchitecturalGrid columns={demoGridColumns} showOuterFrame={showOuterFrame} />
+      <p className="text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Uses `NestedFrame` internally for the inner frame cards.</p>
+    </div>
+  )
+}
+
+function ButtonsPreview() {
+  const [variant, setVariant] = useState('primary')
+  const [size, setSize] = useState('md')
+  const [disabled, setDisabled] = useState(false)
+  const [label, setLabel] = useState('Save changes')
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-3 sm:grid-cols-4">
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Variant</span>
+          <select value={variant} onChange={(e) => setVariant(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]">
+            {['primary','secondary','soft','ghost','dark'].map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Size</span>
+          <select value={size} onChange={(e) => setSize(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]">
+            {['sm','md','lg'].map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-medium text-[#5f676d] dark:text-[#9aa3aa]">Label</span>
+          <input value={label} onChange={(e) => setLabel(e.target.value)} className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-white px-3 text-[13px] text-[#16181a] outline-none dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2]" />
+        </label>
+        <label className="flex items-end gap-2 pb-2 text-[13px] text-[#5f676d] dark:text-[#a7afb5]">
+          <input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.target.checked)} className="h-4 w-4 rounded border-[#c7cdcb]" />
+          Disabled
+        </label>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#e3e5e3] bg-[#fcfcfb] p-5 dark:border-[#31373c] dark:bg-[#101214]">
+        <Button variant={variant} size={size} disabled={disabled}>{label}</Button>
+        <Button variant="secondary" className="group">View docs <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Button>
+        <IconButton variant="secondary" aria-label="Add"><Plus size={18} /></IconButton>
+      </div>
+    </div>
+  )
+}
+
+const previewMap = {
+  'frame-card': FrameCardPreview,
+  'architectural-grid': ArchitecturalGridPreview,
+  'buttons': ButtonsPreview,
+}
+
+export default function ComponentDocPage({ entry }) {
+  const [width, setWidth] = useState('full')
+  const [activeFile, setActiveFile] = useState(0)
+  const related = useMemo(() => getRelatedEntries(entry.slug, { canonical: true }), [entry.slug])
+
+  const Preview = previewMap[entry.slug]
+  const files = entry.sourceFiles || []
+  const active = files[activeFile] || files[0]
+
+  return (
+    <div className="min-w-0 space-y-6">
+          <div>
+            <Link to="/components" className="inline-flex items-center gap-2 text-[13px] text-[#5f676d] transition-colors hover:text-[#16181a] dark:text-[#a7afb5] dark:hover:text-[#f3f4f2]">
+              <ArrowLeft size={14} /> Back to components
+            </Link>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="rounded-md border border-[#d9dcda] bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#9aa3aa]">{entry.category}</span>
+              <span className="rounded-md border border-[#cfdad3] bg-[#eef5f1] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#355a45] dark:border-[#355044] dark:bg-[#16211b] dark:text-[#b9d8c7]">{entry.status}</span>
+            </div>
+            <h1 className="mt-4 text-[38px] font-semibold tracking-[-0.02em] text-[#141618] sm:text-[46px] dark:text-[#f3f4f2]">{entry.name}</h1>
+            <p className="mt-3 max-w-[760px] text-[16px] leading-8 text-[#5f676d] dark:text-[#a7afb5]">{entry.description}</p>
+          </div>
+
+          <PreviewFrame width={width} setWidth={setWidth}>
+            {Preview ? <Preview /> : (
+              <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
+                Live preview for this component is not published yet. The source/docs metadata is registered.
+              </div>
+            )}
+          </PreviewFrame>
+
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
+                {files.length > 1 ? (
+                  <div className="flex gap-1">
+                    {files.map((file, i) => (
+                      <button key={file.name} type="button" onClick={() => setActiveFile(i)} className={`rounded-md px-2 py-1 text-[12px] ${i === activeFile ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] dark:text-[#9aa3aa]'}`}>{file.name}</button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+              {active ? <CodeBlock file={active} /> : (
+                <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
+                  Source file not published for this component yet.
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Dependencies</p>
+                {entry.dependencies?.length ? (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {entry.dependencies.map((dep) => (
+                      <span key={dep} className="rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1 font-mono text-[11px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#a7afb5]">{dep}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No extra runtime dependencies.</p>
+                )}
+              </div>
+
+              <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Installation</p>
+                {entry.install?.installable ? (
+                  <pre className="mt-3 overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{entry.install.command}</code></pre>
+                ) : (
+                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+                    Manual install: copy the source file into your React + Tailwind project and install the dependencies listed above.
+                  </p>
+                )}
+              </div>
+
+              <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Related components</p>
+                {related.length ? (
+                  <div className="mt-3 space-y-2">
+                    {related.map((item) => (
+                      <Link key={item.slug} to={item.to} className="flex items-center justify-between gap-3 rounded-lg border border-[#e3e5e3] px-3 py-2.5 text-[14px] text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#31373c] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]">
+                        <span>{item.name}</span>
+                        <ArrowRight size={14} className="text-[#7a8288] dark:text-[#8f989f]" />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">No related components yet.</p>
+                )}
+              </div>
+            </div>
+          </div>
+    </div>
+  )
+}
+

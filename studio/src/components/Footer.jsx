@@ -7,7 +7,7 @@ import { siteLinks } from '../design-system/registry/siteLinks.js'
 const iconMap = { github: Github }
 
 export default function Footer() {
-  const groups = getFooterGroups({ publicOnly: !import.meta.env.DEV })
+  const groups = getFooterGroups({ publicOnly: !import.meta.env.DEV, canonical: true })
   const projectGroup = {
     title: 'Project',
     links: siteLinks.footerProjectLinks,
@@ -86,4 +86,5 @@ export default function Footer() {
     </footer>
   )
 }
+
 

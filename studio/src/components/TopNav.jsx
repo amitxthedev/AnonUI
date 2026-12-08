@@ -7,7 +7,7 @@ import { searchEntries } from '../design-system/registry/selectors.js'
 import { siteLinks } from '../design-system/registry/siteLinks.js'
 
 const links = [
-  { label: 'Components', to: '/design-system', icon: Box, active: true },
+  { label: 'Components', to: '/components', icon: Box, active: true },
   { label: 'Docs', to: '/design-system', icon: BookOpen },
   { label: 'Examples', href: '#', icon: Layers },
 ]
@@ -140,7 +140,7 @@ export default function TopNav({ dark = false, onToggleTheme, className = 'round
             </button>
           ) : null}
 
-          <Link to="/design-system" className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+          <Link to="/components" className="hidden h-9 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
             Get started
           </Link>
         </div>
@@ -247,7 +247,7 @@ export default function TopNav({ dark = false, onToggleTheme, className = 'round
                       {dark ? 'Light mode' : 'Dark mode'}
                     </button>
                   ) : null}
-                  <Link to="/design-system" onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-lg bg-[#16181a] px-4 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+                  <Link to="/components" onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-lg bg-[#16181a] px-4 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                     Get started
                   </Link>
                 </div>
@@ -259,3 +259,5 @@ export default function TopNav({ dark = false, onToggleTheme, className = 'round
     </nav>
   )
 }
+
+

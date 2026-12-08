@@ -61,7 +61,7 @@ export function getEntriesByCategory(categoryId, { publicOnly = true } = {}) {
   return source.filter((entry) => entry.category === categoryId)
 }
 
-export function getNavGroups({ publicOnly = !import.meta.env.DEV } = {}) {
+export function getNavGroups({ publicOnly = !import.meta.env.DEV, canonical = false } = {}) {
   const source = publicOnly ? getPublicEntries() : getDiscoverableEntries()
   return [...categoryRegistry]
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
@@ -78,13 +78,13 @@ export function getNavGroups({ publicOnly = !import.meta.env.DEV } = {}) {
           label: entry.name,
           icon: entry.icon,
           status: entry.status,
-          to: entry.docs?.path || `/design-system/${entry.slug}`,
+          to: canonical ? getCanonicalDocPath(entry) : getDesignSystemPath(entry),
         })),
     }))
     .filter((group) => group.items.length > 0)
 }
 
-export function getFooterGroups({ publicOnly = true } = {}) {
+export function getFooterGroups({ publicOnly = true, canonical = false } = {}) {
   const source = publicOnly ? getPublicEntries() : getDiscoverableEntries()
   return [...categoryRegistry]
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
@@ -95,7 +95,7 @@ export function getFooterGroups({ publicOnly = true } = {}) {
         .sort(byOrder)
         .map((entry) => ({
           label: entry.name,
-          to: entry.docs?.path || `/design-system/${entry.slug}`,
+          to: canonical ? getCanonicalDocPath(entry) : getDesignSystemPath(entry),
           status: entry.status,
         })),
     }))
@@ -128,7 +128,20 @@ export function getSearchIndex({ publicOnly = !import.meta.env.DEV } = {}) {
   }))
 }
 
-export function searchEntries(query, { publicOnly = !import.meta.env.DEV, limit = 8 } = {}) {
+export function getCanonicalDocPath(entry) {
+  return entry?.docsPath || `/components/${entry?.slug || ''}`
+}
+
+export function getDesignSystemPath(entry) {
+  return entry?.docs?.path || `/design-system/${entry?.slug || ''}`
+}
+
+export function getComponentDocsEntries({ publicOnly = !import.meta.env.DEV } = {}) {
+  const source = publicOnly ? getPublicEntries() : getDiscoverableEntries()
+  return source.filter((entry) => !!entry.slug)
+}
+
+export function searchEntries(query, { publicOnly = !import.meta.env.DEV, limit = 8, canonical = true } = {}) {
   const q = (query || '').trim().toLowerCase()
   if (!q) return []
   const index = getSearchIndex({ publicOnly })
@@ -139,10 +152,14 @@ export function searchEntries(query, { publicOnly = !import.meta.env.DEV, limit 
         .toLowerCase()
       return hay.includes(q)
     })
+    .map((item) => {
+      const entry = getEntryBySlug(item.slug)
+      return { ...item, to: canonical ? getCanonicalDocPath(entry) : getDesignSystemPath(entry) }
+    })
     .slice(0, limit)
 }
 
-export function getRelatedEntries(slug, { publicOnly = !import.meta.env.DEV, limit = 4 } = {}) {
+export function getRelatedEntries(slug, { publicOnly = !import.meta.env.DEV, limit = 4, canonical = false } = {}) {
   const entry = getEntryBySlug(slug)
   if (!entry) return []
   const source = publicOnly ? getPublicEntries() : getDiscoverableEntries()
@@ -150,6 +167,7 @@ export function getRelatedEntries(slug, { publicOnly = !import.meta.env.DEV, lim
     .filter((item) => item.slug !== slug && item.category === entry.category)
     .sort(byOrder)
     .slice(0, limit)
+    .map((item) => ({ ...item, to: canonical ? getCanonicalDocPath(item) : getDesignSystemPath(item) }))
 }
 
 export function getFeaturedEntries(key = 'componentsPreview', { publicOnly = true } = {}) {

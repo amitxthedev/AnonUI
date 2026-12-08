@@ -30,8 +30,12 @@ import AccordionPage from '../../pages/Accordion.jsx'
 import GridsPage from '../../pages/Grids.jsx'
 import ComponentTestLabPage from '../../pages/ComponentTestLab.jsx'
 
+import buttonSource from '../../library/buttons/Button.jsx?raw'
+import frameCardSource from '../../library/cards/FrameCard.jsx?raw'
+import architecturalGridSource from '../../library/layouts/ArchitecturalGrid.jsx?raw'
+
 /**
- * Single source of truth for AnonUI design-system entries.
+ * Single source of truth for AnonUI component/design-system entries.
  *
  * Status: draft | experimental | approved | deprecated
  * Visibility: public | hidden
@@ -49,8 +53,10 @@ export const componentRegistry = [
     order: 1,
     keywords: ['type', 'font', 'heading', 'text', 'scale'],
     docs: { path: '/design-system/typography' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/typography',
+    install: { installable: false, package: null, registryId: null, dependencies: [] },
     preview: { featured: false },
+    sourceFiles: [],
   },
   {
     name: 'Icons',
@@ -64,8 +70,10 @@ export const componentRegistry = [
     order: 2,
     keywords: ['svg', 'icon', 'symbols'],
     docs: { path: '/design-system/icons' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/icons',
+    install: { installable: false, package: null, registryId: null, dependencies: [] },
     preview: { featured: false },
+    sourceFiles: [],
   },
   {
     name: 'Grids',
@@ -79,8 +87,10 @@ export const componentRegistry = [
     order: 3,
     keywords: ['layout', 'grid', 'columns', 'structure'],
     docs: { path: '/design-system/grids' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/grids',
+    install: { installable: false, package: null, registryId: null, dependencies: [] },
     preview: { featured: false },
+    sourceFiles: [],
   },
 
   {
@@ -95,8 +105,13 @@ export const componentRegistry = [
     order: 1,
     keywords: ['button', 'action', 'cta', 'click'],
     docs: { path: '/design-system/buttons' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/buttons',
+    install: { installable: false, package: null, registryId: 'button', dependencies: ['motion'] },
+    dependencies: ['motion'],
     preview: { featured: true, featuredOrder: 3, previewKey: 'buttons' },
+    sourceFiles: [
+      { name: 'Button.jsx', path: 'studio/src/library/buttons/Button.jsx', content: buttonSource },
+    ],
   },
   {
     name: 'Badges',
@@ -110,8 +125,11 @@ export const componentRegistry = [
     order: 2,
     keywords: ['badge', 'label', 'status', 'tag'],
     docs: { path: '/design-system/badges' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/badges',
+    install: { installable: false, package: null, registryId: 'badge', dependencies: [] },
+    dependencies: [],
     preview: { featured: true, featuredOrder: 4, previewKey: 'badges' },
+    sourceFiles: [],
   },
   {
     name: 'Cards',
@@ -125,8 +143,11 @@ export const componentRegistry = [
     order: 3,
     keywords: ['card', 'container', 'surface'],
     docs: { path: '/design-system/cards' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/cards',
+    install: { installable: false, package: null, registryId: 'card', dependencies: [] },
+    dependencies: [],
     preview: { featured: true, featuredOrder: 1, previewKey: 'cards' },
+    sourceFiles: [],
   },
   {
     name: 'Inputs',
@@ -140,8 +161,11 @@ export const componentRegistry = [
     order: 4,
     keywords: ['input', 'field', 'form', 'text'],
     docs: { path: '/design-system/inputs' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/inputs',
+    install: { installable: false, package: null, registryId: 'input', dependencies: [] },
+    dependencies: [],
     preview: { featured: true, featuredOrder: 2, previewKey: 'inputs' },
+    sourceFiles: [],
   },
   {
     name: 'Controls',
@@ -155,8 +179,11 @@ export const componentRegistry = [
     order: 5,
     keywords: ['toggle', 'switch', 'checkbox', 'control'],
     docs: { path: '/design-system/controls' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/controls',
+    install: { installable: false, package: null, registryId: 'control', dependencies: [] },
+    dependencies: [],
     preview: { featured: true, featuredOrder: 6, previewKey: 'controls' },
+    sourceFiles: [],
   },
   {
     name: 'Dropdown',
@@ -170,8 +197,11 @@ export const componentRegistry = [
     order: 6,
     keywords: ['dropdown', 'menu', 'select', 'popover'],
     docs: { path: '/design-system/dropdown' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/dropdown',
+    install: { installable: false, package: null, registryId: 'dropdown', dependencies: [] },
+    dependencies: [],
     preview: { featured: false },
+    sourceFiles: [],
   },
   {
     name: 'Accordion',
@@ -185,8 +215,11 @@ export const componentRegistry = [
     order: 7,
     keywords: ['accordion', 'collapse', 'expand', 'disclosure'],
     docs: { path: '/design-system/accordion' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/accordion',
+    install: { installable: false, package: null, registryId: 'accordion', dependencies: [] },
+    dependencies: [],
     preview: { featured: false },
+    sourceFiles: [],
   },
 
   {
@@ -201,8 +234,11 @@ export const componentRegistry = [
     order: 1,
     keywords: ['navigation', 'menu', 'sidebar', 'nav'],
     docs: { path: '/design-system/navigation' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/navigation',
+    install: { installable: false, package: null, registryId: 'navigation', dependencies: [] },
+    dependencies: [],
     preview: { featured: false },
+    sourceFiles: [],
   },
   {
     name: 'Tabs',
@@ -216,8 +252,11 @@ export const componentRegistry = [
     order: 2,
     keywords: ['tabs', 'switch', 'views'],
     docs: { path: '/design-system/tabs' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/tabs',
+    install: { installable: false, package: null, registryId: 'tabs', dependencies: [] },
+    dependencies: [],
     preview: { featured: true, featuredOrder: 5, previewKey: 'tabs' },
+    sourceFiles: [],
   },
   {
     name: 'Breadcrumbs',
@@ -231,8 +270,52 @@ export const componentRegistry = [
     order: 3,
     keywords: ['breadcrumb', 'path', 'trail'],
     docs: { path: '/design-system/breadcrumbs' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/breadcrumbs',
+    install: { installable: false, package: null, registryId: 'breadcrumbs', dependencies: [] },
+    dependencies: [],
     preview: { featured: false },
+    sourceFiles: [],
+  },
+
+  {
+    name: 'Frame Card',
+    slug: 'frame-card',
+    category: 'components',
+    description: 'A nested frame card with a calm editorial layout.',
+    icon: CreditCard,
+    page: CardsPage,
+    status: 'approved',
+    visibility: 'public',
+    order: 8,
+    keywords: ['card', 'frame', 'nested', 'editorial'],
+    docs: { path: '/design-system/frame-card' },
+    docsPath: '/components/frame-card',
+    install: { installable: false, package: null, registryId: 'frame-card', dependencies: [] },
+    dependencies: [],
+    preview: { featured: false },
+    sourceFiles: [
+      { name: 'FrameCard.jsx', path: 'studio/src/library/cards/FrameCard.jsx', content: frameCardSource },
+    ],
+  },
+  {
+    name: 'Architectural Grid',
+    slug: 'architectural-grid',
+    category: 'layouts',
+    description: 'A structural grid with dashed lines and nested frames.',
+    icon: LayoutGrid,
+    page: GridsPage,
+    status: 'approved',
+    visibility: 'public',
+    order: 1,
+    keywords: ['grid', 'layout', 'architecture', 'frames'],
+    docs: { path: '/design-system/architectural-grid' },
+    docsPath: '/components/architectural-grid',
+    install: { installable: false, package: null, registryId: 'architectural-grid', dependencies: ['motion'] },
+    dependencies: ['motion'],
+    preview: { featured: false },
+    sourceFiles: [
+      { name: 'ArchitecturalGrid.jsx', path: 'studio/src/library/layouts/ArchitecturalGrid.jsx', content: architecturalGridSource },
+    ],
   },
 
   {
@@ -247,7 +330,11 @@ export const componentRegistry = [
     order: 99,
     keywords: ['test', 'lab', 'experimental', 'registry'],
     docs: { path: '/design-system/test-lab' },
-    install: { installable: false, package: null, registryId: null },
+    docsPath: '/components/test-lab',
+    install: { installable: false, package: null, registryId: null, dependencies: [] },
+    dependencies: [],
     preview: { featured: false },
+    sourceFiles: [],
   },
 ]
+

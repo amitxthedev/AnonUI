@@ -15,11 +15,11 @@
   },
   components: {
     label: 'Components',
-    href: '/design-system',
+    href: '/components',
   },
   footerProjectLinks: [
-    { label: 'All components', to: '/design-system' },
-    { label: 'Docs', href: '#' },
+    { label: 'All components', to: '/components' },
+    { label: 'Docs', href: '/design-system' },
     { label: 'GitHub', href: 'https://github.com/amitxthedev/AnonUI', external: true, icon: 'github' },
   ],
 }

@@ -14,10 +14,17 @@
     defaultOpen: true,
   },
   {
+    id: 'layouts',
+    label: 'Layouts',
+    description: 'Structural layout patterns and grids.',
+    order: 3,
+    defaultOpen: true,
+  },
+  {
     id: 'navigation',
     label: 'Navigation',
     description: 'Patterns for moving through the interface.',
-    order: 3,
+    order: 4,
     defaultOpen: true,
   },
 ]

@@ -116,3 +116,46 @@ Direction 1 — Precision Grotesk selected as exploration direction (not final t
 - TopNav "Docs/Examples" links are still simple static placeholders (not component-registry concerns).
 - No CLI installer implemented; install metadata is schema-only.
 - Consider adding a dedicated registry-driven "All components" index page for `/design-system` (currently redirects to typography).
+
+### 2026-12-08 (Component library architecture + first docs)
+
+- Clarified product direction: AnonUI as a React component library site (discover, preview, inspect source, copy code).
+- Added canonical library routes while preserving existing routes:
+  - `/components` (canonical; redirects to first component in same docs shell)
+  - `/components/:slug` (canonical component doc route)
+  - `/design-system/*` preserved for backward compatibility
+- Extended registry for library docs (`docsPath`, `sourceFiles`, `dependencies`, install metadata) in `componentRegistry.js`; kept selectors as shared source for nav/search/footer/related/routing.
+- Created reusable library source directory: `studio/src/library/` (category-organized).
+- Extracted first batch of actual reusable components:
+  - `studio/src/library/cards/FrameCard.jsx`
+  - `studio/src/library/layouts/ArchitecturalGrid.jsx`
+  - `studio/src/library/buttons/Button.jsx` (Button + IconButton)
+- Preserved existing pages by making old component files re-export from library and updating `pages/Buttons.jsx` to import from library.
+- Built reusable component doc template (`studio/src/pages/components/ComponentDocPage.jsx`) with:
+  - live preview
+  - interactive controls/variants (for extracted components)
+  - actual React+Tailwind source viewer (Vite `?raw` imports)
+  - copy-code button
+  - dependency info
+  - manual install instructions (no fake CLI command when not installable)
+  - responsive preview widths
+  - related components
+- Updated shell/layout to be consistent with design-system (sidebar + topbar) and responsive (mobile browse toggle).
+- Added registry entries for `Frame Card` and `Architectural Grid` with real source files.
+
+**Validation (this pass):**
+- `npm run build` (studio) passed.
+- Prod preview smoke test passed:
+  - `/components` -> redirects to `/components/typography` (sidebar+topbar shell)
+  - `/components/buttons` renders preview/controls/source/copy/dependency/manual install
+  - `/components/frame-card` renders preview/controls/source/copy
+  - `/components/architectural-grid` renders preview/source/copy/dependency
+  - `/design-system/buttons` still works
+
+**Remaining tasks / next**
+- Extract remaining approved components into `studio/src/library/*` (currently only FrameCard/ArchitecturalGrid/Buttons have real source files).
+- Add preview/variant configs for more components as they are extracted.
+- Improve component docs content (prop tables, usage notes, code examples) without fake/manual drift from source.
+- Consider making `/components` default to first component with published source (currently defaults to first routable entry).
+- Add dedicated component index/listing UX only if approved (user requested direct sidebar+topbar flow).
+- Add tests/automation for registry validation in CI later.
