@@ -1,8 +1,9 @@
-import TopNav from '../components/TopNav.jsx'
+﻿import TopNav from '../components/TopNav.jsx'
 import Hero from '../components/Hero.jsx'
 import ComponentsPreview from '../components/ComponentsPreview.jsx'
 import WhyAnonUI from '../components/WhyAnonUI.jsx'
 import WhatsInside from '../components/WhatsInside.jsx'
+import Footer from '../components/Footer.jsx'
 
 export default function Landing({ dark, onToggleTheme }) {
   return (
@@ -14,11 +15,12 @@ export default function Landing({ dark, onToggleTheme }) {
           </div>
         </header>
 
-        <main className="px-2 pb-10 pt-4 sm:px-4 sm:pt-6">
+        <main className="px-2 pb-6 pt-4 sm:px-4 sm:pt-6">
           <Hero />
           <ComponentsPreview />
           <WhyAnonUI />
           <WhatsInside />
+          <Footer />
         </main>
       </div>
     </div>
