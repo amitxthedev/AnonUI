@@ -63,25 +63,20 @@ export default function WhatsInside() {
                     <div key={item.name}>
                       <Link
                         to={item.to}
-                        className="group relative block h-[210px] overflow-hidden rounded-xl bg-[#fcfcfb] dark:bg-[#14171a]"
+                        className="group relative block h-[220px] overflow-hidden rounded-xl bg-[#fcfcfb] dark:bg-[#14171a]"
                       >
-                        <div className="p-5">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f3f4f2] text-[#4f575d] dark:bg-[#1d2328] dark:text-[#d7dcdf]">
+                        <div
+                          className="absolute bottom-0 left-1/2 flex h-[72%] w-[72%] -translate-x-1/2 flex-col rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] px-5 py-5 transition-[height] duration-300 ease-out group-hover:h-[82%] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)]"
+                        >
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/70 text-[#123f66] dark:bg-white/10 dark:text-[#d7ecfb]">
                             <Icon size={18} strokeWidth={1.8} />
                           </div>
-                          <p className="mt-4 text-[16px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{item.name}</p>
-                          <p className="mt-1 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">{item.note}</p>
-                        </div>
-
-                        <div
-                          className="absolute bottom-0 left-1/2 h-[42%] w-[68%] -translate-x-1/2 rounded-t-xl bg-[linear-gradient(180deg,#eaf8ff_0%,#bfe8fb_100%)] transition-[height] duration-300 ease-out group-hover:h-[54%] dark:bg-[linear-gradient(180deg,#183b57_0%,#10243a_100%)]"
-                        >
-                          <div className="flex h-full items-end justify-center pb-4">
-                            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#123f66] dark:text-[#eef7ff]">
-                              Open
-                              <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" />
-                            </span>
-                          </div>
+                          <p className="mt-4 text-[16px] font-medium text-[#123f66] dark:text-[#f3f4f2]">{item.name}</p>
+                          <p className="mt-1 text-[13px] leading-6 text-[#355a74] dark:text-[#c7dceb]">{item.note}</p>
+                          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[12px] font-medium text-[#123f66] dark:text-[#eef7ff]">
+                            Open
+                            <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+                          </span>
                         </div>
                       </Link>
 
