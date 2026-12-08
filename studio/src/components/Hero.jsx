@@ -5,7 +5,7 @@ import HeroBackground from './HeroBackground.jsx'
 
 export default function Hero() {
   return (
-    <section className="relative mx-auto max-w-[1400px] overflow-hidden px-4 py-16 text-center sm:py-20">
+    <section className="relative mx-auto max-w-[1400px] overflow-hidden rounded-b-[36px] border-x border-b border-[#d9dcda] px-4 py-16 text-center sm:py-20 dark:border-[#2a2f33]">
       <HeroBackground />
       <div className="relative mx-auto max-w-[1100px]">
       <div className="mb-6 flex items-center justify-center gap-3">
