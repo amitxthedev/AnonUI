@@ -727,18 +727,22 @@ export default function ComponentDocPage({ entry }) {
               </div>
 
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Install / use (copy-source)</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Install / use</p>
                 {manifestEntry ? (
                   <div className="mt-4 space-y-4 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
-                    <p className="text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Currently supported: copy the real source files into your React + Tailwind v4 project (no npm package/CLI yet).</p>
                     <div>
-                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">1. Copy source files</p>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">npm package</p>
+                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>npm install @anonui-library/ui</code></pre>
+                      <p className="mt-2 text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Then import from the component subpath (see Usage). For Tailwind v4, scan <span className="font-mono">../node_modules/@anonui-library/ui/dist</span>.</p>
+                    </div>
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Or copy source files</p>
                       <ul className="list-disc space-y-1 pl-5">
                         {manifestEntry.files.map((f) => <li key={f.path}><span className="font-mono text-[12px]">{f.name}</span> <span className="text-[#7a8288]">({f.path})</span></li>)}
                       </ul>
                     </div>
                     <div>
-                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">2. Install dependencies</p>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Dependencies</p>
                       {manifestEntry.dependencies?.length ? (
                         <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`npm install ${manifestEntry.dependencies.join(' ')}`}</code></pre>
                       ) : (
@@ -746,11 +750,11 @@ export default function ComponentDocPage({ entry }) {
                       )}
                     </div>
                     <div>
-                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">3. Tailwind v4 setup</p>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Tailwind v4 setup (copy-source)</p>
                       <p>{manifestEntry.tailwind?.contentHint || 'Include copied component files in Tailwind content scanning.'}</p>
                     </div>
                     <div>
-                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">4. Baseline CSS (recommended)</p>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Baseline CSS (recommended)</p>
                       <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[11px] leading-5 text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`:where(a,button,input,textarea,select,[role="button"],[role="tab"],[role="menuitem"]):focus-visible { outline: 2px solid #6f97aa; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }`}</code></pre>
                     </div>

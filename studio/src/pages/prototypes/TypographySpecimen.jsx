@@ -46,7 +46,7 @@ export default function TypographySpecimen() {
   const [dark, setDark] = useState(false)
   const [copied, setCopied] = useState(false)
   const copy = async () => {
-    try { await navigator.clipboard.writeText('npm install @anonui/react') } catch { /* specimen */ }
+    try { await navigator.clipboard.writeText('npm install @anonui-library/ui') } catch { /* specimen */ }
     setCopied(true); setTimeout(() => setCopied(false), 1200)
   }
 
@@ -142,7 +142,7 @@ export default function TypographySpecimen() {
                   </div>
                   <div className="rounded-xl border border-[#e3e5e3] bg-[#fafaf8] p-5 dark:border-[#2a2f33] dark:bg-[#111416]">
                     <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#7a8288] dark:text-[#8f989f]">Code</p>
-                    <p className="text-[14px] leading-[1.7] text-[#3f464b] dark:text-[#cfd5d9]">Install with <code className="rounded-md bg-[#efefed] px-1.5 py-0.5 font-mono text-[12px] text-[#2a2f33] dark:bg-[#1d2124] dark:text-[#dbe0e3]">npm install @anonui/react</code> and keep tokens central.</p>
+                    <p className="text-[14px] leading-[1.7] text-[#3f464b] dark:text-[#cfd5d9]">Install with <code className="rounded-md bg-[#efefed] px-1.5 py-0.5 font-mono text-[12px] text-[#2a2f33] dark:bg-[#1d2124] dark:text-[#dbe0e3]">npm install @anonui-library/ui</code> and keep tokens central.</p>
                     <pre className="mt-3 overflow-x-auto rounded-lg border border-[#e3e5e3] bg-white p-3 font-mono text-[12px] leading-[1.7] text-[#3f464b] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#cfd5d9]"><code>{`<Button variant="secondary">
   Save changes
 </Button>`}</code></pre>

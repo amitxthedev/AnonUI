@@ -1,9 +1,22 @@
-import { ArrowRight, Github } from 'lucide-react'
+import { ArrowRight, Check, Copy, Github } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import anonuiMask from '../assets/anonui-mask.svg'
 import HeroBackground from './HeroBackground.jsx'
 
 export default function Hero() {
+  const [copied, setCopied] = useState(false)
+  const installCommand = 'npm install @anonui-library/ui'
+
+  async function copyInstall() {
+    try {
+      await navigator.clipboard.writeText(installCommand)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1500)
+    } catch {
+      setCopied(false)
+    }
+  }
   return (
     <section className="-mx-2 px-2 sm:-mx-4 sm:px-4">
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-b-[36px] border-x border-b border-[#d9dcda] px-4 py-0 text-center sm:py-1 dark:border-[#2a2f33]">
@@ -25,7 +38,7 @@ export default function Hero() {
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link
-          to="/design-system"
+          to="/components"
           className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#16181a] px-7 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]"
         >
           See the components
@@ -42,8 +55,28 @@ export default function Hero() {
         </a>
       </div>
 
-      <p className="mt-5 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">
-        13 components so far · light and dark mode
+      <div className="mt-5 flex justify-center">
+        <div className="inline-flex items-center gap-3 rounded-lg border border-[#d9dcda] bg-white/90 px-4 py-2.5 font-mono text-[13px] dark:border-[#2a2f33] dark:bg-[#14171a]/90">
+          <span className="select-none text-[#8a9197] dark:text-[#727b82]">$</span>
+          <span>
+            <span className="text-[#7a5c2e] dark:text-[#e7c88a]">npm</span>{' '}
+            <span className="text-[#4f7f67] dark:text-[#9bc7ad]">install</span>{' '}
+            <span className="text-[#355a7a] dark:text-[#9cc2e8]">@anonui-library/ui</span>
+          </span>
+          <button
+            type="button"
+            onClick={copyInstall}
+            className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-[#6b7278] transition-colors hover:bg-[#f0f1ef] hover:text-[#16181a] dark:text-[#9aa3aa] dark:hover:bg-[#1f2327] dark:hover:text-[#f3f4f2]"
+            aria-label={copied ? 'Copied install command' : 'Copy install command'}
+            title={copied ? 'Copied' : 'Copy'}
+          >
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+          </button>
+        </div>
+      </div>
+
+      <p className="mt-4 text-[13px] text-[#6b7278] dark:text-[#9aa3aa]">
+        18 components · light and dark mode
       </p>
       </div>
       </div>

@@ -47,9 +47,12 @@ export default function DesignSystemDoc({ entry, children }) {
               {install.package ? <p className="mt-2 font-mono text-[12px] text-[#5f676d] dark:text-[#a7afb5]">{install.package}</p> : null}
             </div>
           ) : (
-            <p className="mt-3 text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
-              Installation command not available yet. This component is documented in the design system, but the CLI installer is not enabled for it.
-            </p>
+            <div className="mt-3 space-y-2">
+              <p className="text-[14px] leading-7 text-[#5f676d] dark:text-[#a7afb5]">
+                Install the package, or copy the source from the component page.
+              </p>
+              <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>npm install @anonui-library/ui</code></pre>
+            </div>
           )}
           <p className="mt-4 text-[12px] text-[#7a8288] dark:text-[#8f989f]">
             Status: {entry.status} · Visibility: {entry.visibility}

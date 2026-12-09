@@ -145,7 +145,7 @@ export default function ComponentsPreview() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[45%] items-end justify-center rounded-b-2xl bg-[linear-gradient(to_bottom,rgba(247,247,245,0)_0%,rgba(247,247,245,0.72)_34%,rgba(247,247,245,0.96)_100%)] backdrop-blur-[1.5px] dark:bg-[linear-gradient(to_bottom,rgba(15,17,19,0)_0%,rgba(15,17,19,0.72)_34%,rgba(15,17,19,0.96)_100%)]">
           <div className="pointer-events-auto pb-5">
             <Link
-              to="/design-system"
+              to="/components"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white shadow-sm transition-colors hover:bg-[#2a2d30] dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#e6e7e5]"
             >
               View all components
