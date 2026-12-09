@@ -19,7 +19,7 @@
       "name": "FrameCard.jsx",
       "path": "src/library/cards/FrameCard.jsx",
       "target": "src/components/anonui/FrameCard.jsx",
-      "size": 2538
+      "size": 2537
     }
   ],
   "tailwind": {

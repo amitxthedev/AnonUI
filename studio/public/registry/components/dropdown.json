@@ -22,7 +22,7 @@
       "name": "Dropdown.jsx",
       "path": "src/library/dropdown/Dropdown.jsx",
       "target": "src/components/anonui/Dropdown.jsx",
-      "size": 3511
+      "size": 3430
     }
   ],
   "tailwind": {

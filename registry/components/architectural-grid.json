@@ -21,7 +21,7 @@
       "name": "ArchitecturalGrid.jsx",
       "path": "src/library/layouts/ArchitecturalGrid.jsx",
       "target": "src/components/anonui/ArchitecturalGrid.jsx",
-      "size": 4091
+      "size": 4090
     }
   ],
   "tailwind": {

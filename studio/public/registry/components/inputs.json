@@ -19,7 +19,7 @@
       "name": "Input.jsx",
       "path": "src/library/inputs/Input.jsx",
       "target": "src/components/anonui/Input.jsx",
-      "size": 3387
+      "size": 3311
     }
   ],
   "tailwind": {

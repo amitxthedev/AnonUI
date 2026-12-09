@@ -21,7 +21,7 @@
       "name": "Button.jsx",
       "path": "src/library/buttons/Button.jsx",
       "target": "src/components/anonui/Button.jsx",
-      "size": 2467
+      "size": 2466
     }
   ],
   "tailwind": {

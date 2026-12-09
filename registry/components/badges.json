@@ -19,7 +19,7 @@
       "name": "Badge.jsx",
       "path": "src/library/badges/Badge.jsx",
       "target": "src/components/anonui/Badge.jsx",
-      "size": 1567
+      "size": 1566
     }
   ],
   "tailwind": {

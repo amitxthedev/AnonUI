@@ -22,7 +22,7 @@
       "name": "Accordion.jsx",
       "path": "src/library/accordion/Accordion.jsx",
       "target": "src/components/anonui/Accordion.jsx",
-      "size": 2577
+      "size": 2576
     }
   ],
   "tailwind": {

@@ -21,7 +21,7 @@
       "name": "Tabs.jsx",
       "path": "src/library/tabs/Tabs.jsx",
       "target": "src/components/anonui/Tabs.jsx",
-      "size": 3605
+      "size": 3529
     }
   ],
   "tailwind": {

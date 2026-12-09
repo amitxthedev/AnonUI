@@ -2,7 +2,7 @@
   "$schema": "https://anonui.local/schema/registry.json",
   "name": "anonui",
   "version": "0.0.0",
-  "generatedAt": "2026-12-09T04:11:36.714Z",
+  "generatedAt": "2026-12-09T05:11:59.219Z",
   "distribution": {
     "primary": "copy-source",
     "registry": "static-json",
@@ -35,7 +35,7 @@
           "name": "Button.jsx",
           "path": "src/library/buttons/Button.jsx",
           "target": "src/components/anonui/Button.jsx",
-          "size": 2467
+          "size": 2466
         }
       ],
       "tailwind": {
@@ -86,7 +86,7 @@
           "name": "Badge.jsx",
           "path": "src/library/badges/Badge.jsx",
           "target": "src/components/anonui/Badge.jsx",
-          "size": 1567
+          "size": 1566
         }
       ],
       "tailwind": {
@@ -140,37 +140,37 @@
           "name": "Card.jsx",
           "path": "src/library/cards/Card.jsx",
           "target": "src/components/anonui/Card.jsx",
-          "size": 245
+          "size": 244
         },
         {
           "name": "NoteCard.jsx",
           "path": "src/library/cards/NoteCard.jsx",
           "target": "src/components/anonui/NoteCard.jsx",
-          "size": 2352
+          "size": 2351
         },
         {
           "name": "FeatureCard.jsx",
           "path": "src/library/cards/FeatureCard.jsx",
           "target": "src/components/anonui/FeatureCard.jsx",
-          "size": 1190
+          "size": 1189
         },
         {
           "name": "ActionCard.jsx",
           "path": "src/library/cards/ActionCard.jsx",
           "target": "src/components/anonui/ActionCard.jsx",
-          "size": 2698
+          "size": 2697
         },
         {
           "name": "StatCard.jsx",
           "path": "src/library/cards/StatCard.jsx",
           "target": "src/components/anonui/StatCard.jsx",
-          "size": 1283
+          "size": 1282
         },
         {
           "name": "MediaCard.jsx",
           "path": "src/library/cards/MediaCard.jsx",
           "target": "src/components/anonui/MediaCard.jsx",
-          "size": 3491
+          "size": 3490
         }
       ],
       "tailwind": {
@@ -221,7 +221,7 @@
           "name": "Input.jsx",
           "path": "src/library/inputs/Input.jsx",
           "target": "src/components/anonui/Input.jsx",
-          "size": 3387
+          "size": 3311
         }
       ],
       "tailwind": {
@@ -272,7 +272,7 @@
           "name": "Controls.jsx",
           "path": "src/library/controls/Controls.jsx",
           "target": "src/components/anonui/Controls.jsx",
-          "size": 4618
+          "size": 4617
         }
       ],
       "tailwind": {
@@ -326,7 +326,7 @@
           "name": "Dropdown.jsx",
           "path": "src/library/dropdown/Dropdown.jsx",
           "target": "src/components/anonui/Dropdown.jsx",
-          "size": 3511
+          "size": 3430
         }
       ],
       "tailwind": {
@@ -380,7 +380,7 @@
           "name": "Accordion.jsx",
           "path": "src/library/accordion/Accordion.jsx",
           "target": "src/components/anonui/Accordion.jsx",
-          "size": 2577
+          "size": 2576
         }
       ],
       "tailwind": {
@@ -434,13 +434,13 @@
           "name": "TopNav.jsx",
           "path": "src/library/navigation/TopNav.jsx",
           "target": "src/components/anonui/TopNav.jsx",
-          "size": 16593
+          "size": 16319
         },
         {
           "name": "SideNav.jsx",
           "path": "src/library/navigation/SideNav.jsx",
           "target": "src/components/anonui/SideNav.jsx",
-          "size": 5218
+          "size": 5117
         }
       ],
       "tailwind": {
@@ -493,7 +493,7 @@
           "name": "Tabs.jsx",
           "path": "src/library/tabs/Tabs.jsx",
           "target": "src/components/anonui/Tabs.jsx",
-          "size": 3605
+          "size": 3529
         }
       ],
       "tailwind": {
@@ -546,7 +546,7 @@
           "name": "Breadcrumbs.jsx",
           "path": "src/library/navigation/Breadcrumbs.jsx",
           "target": "src/components/anonui/Breadcrumbs.jsx",
-          "size": 1418
+          "size": 1417
         }
       ],
       "tailwind": {
@@ -597,7 +597,7 @@
           "name": "FrameCard.jsx",
           "path": "src/library/cards/FrameCard.jsx",
           "target": "src/components/anonui/FrameCard.jsx",
-          "size": 2538
+          "size": 2537
         }
       ],
       "tailwind": {
@@ -650,7 +650,7 @@
           "name": "ArchitecturalGrid.jsx",
           "path": "src/library/layouts/ArchitecturalGrid.jsx",
           "target": "src/components/anonui/ArchitecturalGrid.jsx",
-          "size": 4091
+          "size": 4090
         }
       ],
       "tailwind": {

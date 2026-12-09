@@ -22,37 +22,37 @@
       "name": "Card.jsx",
       "path": "src/library/cards/Card.jsx",
       "target": "src/components/anonui/Card.jsx",
-      "size": 245
+      "size": 244
     },
     {
       "name": "NoteCard.jsx",
       "path": "src/library/cards/NoteCard.jsx",
       "target": "src/components/anonui/NoteCard.jsx",
-      "size": 2352
+      "size": 2351
     },
     {
       "name": "FeatureCard.jsx",
       "path": "src/library/cards/FeatureCard.jsx",
       "target": "src/components/anonui/FeatureCard.jsx",
-      "size": 1190
+      "size": 1189
     },
     {
       "name": "ActionCard.jsx",
       "path": "src/library/cards/ActionCard.jsx",
       "target": "src/components/anonui/ActionCard.jsx",
-      "size": 2698
+      "size": 2697
     },
     {
       "name": "StatCard.jsx",
       "path": "src/library/cards/StatCard.jsx",
       "target": "src/components/anonui/StatCard.jsx",
-      "size": 1283
+      "size": 1282
     },
     {
       "name": "MediaCard.jsx",
       "path": "src/library/cards/MediaCard.jsx",
       "target": "src/components/anonui/MediaCard.jsx",
-      "size": 3491
+      "size": 3490
     }
   ],
   "tailwind": {

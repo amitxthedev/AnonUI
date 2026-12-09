@@ -22,13 +22,13 @@
       "name": "TopNav.jsx",
       "path": "src/library/navigation/TopNav.jsx",
       "target": "src/components/anonui/TopNav.jsx",
-      "size": 16593
+      "size": 16319
     },
     {
       "name": "SideNav.jsx",
       "path": "src/library/navigation/SideNav.jsx",
       "target": "src/components/anonui/SideNav.jsx",
-      "size": 5218
+      "size": 5117
     }
   ],
   "tailwind": {

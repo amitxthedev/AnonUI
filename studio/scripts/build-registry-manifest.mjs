@@ -40,7 +40,8 @@ const manifest = {
   components: publishable.map(e => {
     const files = e.sourceFiles.map(f => {
       const abs = path.join(repoRoot, f.path)
-      const content = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8') : null
+      const raw = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8') : null
+      const content = raw ? raw.replace(/\r\n/g, '\n') : null
       return { name: f.name, path: f.path.replace(/^studio\//, ''), target: `src/components/anonui/${f.name}`, size: content ? Buffer.byteLength(content, 'utf8') : null, content }
     })
     const all = files.map(f => f.content || '').join('\n')
