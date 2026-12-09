@@ -69,12 +69,14 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[#e1e3e1] pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2f33]">
-          <p className="font-mono text-[11px] tracking-[0.02em] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
-            © 2026 AnonUI. All rights reserved.
+          <p className="font-mono text-[11px] tracking-[0.02em] text-[#7a8288] dark:text-[#8f989f]">
+            © 2026 AnonUI · MIT License
           </p>
-          <p className="text-[12px] text-[#7a8288] underline decoration-[#d8dddb] underline-offset-4 dark:text-[#8f989f] dark:decoration-[#3a4045]">
-            Built with React, Tailwind, and Motion.
-          </p>
+          <div className="flex items-center gap-4 text-[12px] text-[#7a8288] dark:text-[#8f989f]">
+            <a href="https://www.npmjs.com/package/@anonui-library/ui" target="_blank" rel="noreferrer" className="underline decoration-[#d8dddb] underline-offset-4 transition-colors hover:text-[#16181a] dark:decoration-[#3a4045] dark:hover:text-[#f3f4f2]">npm: @anonui-library/ui</a>
+            <span className="text-[#c2c8c6] dark:text-[#3a4045]">·</span>
+            <span>v0.1.0</span>
+          </div>
         </div>
 
         <div aria-hidden="true" className="mt-10 flex justify-center overflow-hidden pt-2">

@@ -108,6 +108,28 @@ class PreviewErrorBoundary extends Component {
   }
 }
 
+function CommandBlock({ command }) {
+  const { copied, copy } = useCopy()
+  const parts = command.split(' ')
+  return (
+    <div className="overflow-hidden rounded-lg border border-[#2a2f33] bg-[#14171a]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#2a2f33] px-3 py-2">
+        <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#8a939a]">command</span>
+        <button type="button" onClick={() => copy(command)} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-[#aab2b8] transition-colors hover:bg-[#1f2327] hover:text-[#f3f4f2]">
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+          {copied ? 'Copied' : 'Copy'}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-3 font-mono text-[12px] leading-5 text-[#e6e8ea]"><code>
+        {parts.map((part, i) => {
+          const cls = i === 0 ? 'text-[#e7c88a]' : part.startsWith('@') || part.includes('/') || part.includes('.') ? 'text-[#9cc2e8]' : part === 'install' || part === 'add' ? 'text-[#9bc7ad]' : 'text-[#d7dcdf]'
+          return <span key={i}>{i > 0 ? ' ' : ''}<span className={cls}>{part}</span></span>
+        })}
+      </code></pre>
+    </div>
+  )
+}
+
 function CopyAllButton({ files = [] }) {
   const { copied, copy } = useCopy()
   const all = files.map((f) => `// ${f.name} (${f.path})\n${(f.content || '').replace(/\n$/, '')}`).join('\n\n')
@@ -605,7 +627,7 @@ export default function ComponentDocPage({ entry }) {
                   </div>
                 ) : (
                   <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-8 text-[14px] text-[#5f676d] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#a7afb5]">
-                    Live preview for this component is not published yet. The source/docs metadata is registered.
+                    A live preview isn’t available for this entry yet. Source and usage notes are available below.
                   </div>
                 )}
               </PreviewFrame>
@@ -727,12 +749,15 @@ export default function ComponentDocPage({ entry }) {
               </div>
 
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Install / use</p>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Install / use</p>
+                  <a href="https://www.npmjs.com/package/@anonui-library/ui" target="_blank" rel="noreferrer" className="text-[12px] text-[#5f676d] underline decoration-[#d8dddb] underline-offset-4 transition-colors hover:text-[#16181a] dark:text-[#9aa3aa] dark:decoration-[#3a4045] dark:hover:text-[#f3f4f2]">npm</a>
+                </div>
                 {manifestEntry ? (
                   <div className="mt-4 space-y-4 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
                     <div>
                       <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">npm package</p>
-                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>npm install @anonui-library/ui</code></pre>
+                      <CommandBlock command="npm install @anonui-library/ui" />
                       <p className="mt-2 text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Then import from the component subpath (see Usage). For Tailwind v4, scan <span className="font-mono">../node_modules/@anonui-library/ui/dist</span>.</p>
                     </div>
                     <div>
@@ -744,7 +769,7 @@ export default function ComponentDocPage({ entry }) {
                     <div>
                       <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Dependencies</p>
                       {manifestEntry.dependencies?.length ? (
-                        <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`npm install ${manifestEntry.dependencies.join(' ')}`}</code></pre>
+                        <CommandBlock command={`npm install ${manifestEntry.dependencies.join(' ')}`} />
                       ) : (
                         <p>No extra package dependencies. Uses React + Tailwind utilities.</p>
                       )}
@@ -755,7 +780,7 @@ export default function ComponentDocPage({ entry }) {
                     </div>
                     <div>
                       <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Baseline CSS (recommended)</p>
-                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[11px] leading-5 text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`:where(a,button,input,textarea,select,[role="button"],[role="tab"],[role="menuitem"]):focus-visible { outline: 2px solid #6f97aa; outline-offset: 2px; }
+                      <pre className="overflow-x-auto rounded-lg bg-[#14171a] p-3 font-mono text-[11px] leading-5 text-[#d7dcdf]"><code>{`:where(a,button,input,textarea,select,[role="button"],[role="tab"],[role="menuitem"]):focus-visible { outline: 2px solid #6f97aa; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }`}</code></pre>
                     </div>
                     {manifestEntry.internalDependencies?.length ? (
@@ -766,14 +791,14 @@ export default function ComponentDocPage({ entry }) {
                     ) : null}
                     <div>
                       <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Export helper (local)</p>
-                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[11px] leading-5 text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`node studio/scripts/export-components.mjs --target ./src/components/anonui --components ${entry.slug}`}</code></pre>
+                      <CommandBlock command={`node studio/scripts/export-components.mjs --target ./src/components/anonui --components ${entry.slug}`} />
                     </div>
                   </div>
                 ) : (
                   <div className="mt-4 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
                       <Wrench size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
-                      Not a publishable copy-source component
+                      This entry is a foundation/reference page (not a copy-source component package).
                     </span>
                   </div>
                 )}

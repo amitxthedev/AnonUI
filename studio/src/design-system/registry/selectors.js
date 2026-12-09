@@ -63,7 +63,7 @@ export function getEntriesByCategory(categoryId, { publicOnly = true } = {}) {
 
 export function getNavGroups({ publicOnly = !import.meta.env.DEV, canonical = false } = {}) {
   const source = publicOnly ? getPublicEntries() : getDiscoverableEntries()
-  return [...categoryRegistry]
+  const groups = [...categoryRegistry]
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
     .map((category) => ({
       id: category.id,
@@ -82,6 +82,24 @@ export function getNavGroups({ publicOnly = !import.meta.env.DEV, canonical = fa
         })),
     }))
     .filter((group) => group.items.length > 0)
+
+  return [
+    {
+      id: 'installation',
+      label: 'Installation',
+      description: 'Install and use AnonUI.',
+      defaultOpen: true,
+      items: [
+        {
+          id: 'getting-started',
+          label: 'Getting started',
+          status: 'approved',
+          to: '/getting-started',
+        },
+      ],
+    },
+    ...groups,
+  ]
 }
 
 export function getFooterGroups({ publicOnly = true, canonical = false } = {}) {

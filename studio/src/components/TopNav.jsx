@@ -1,4 +1,5 @@
-﻿import { BookOpen, Box, Github, Layers, Moon, Star, Sun } from 'lucide-react'
+﻿import { BookOpen, Box, Github, Layers, Moon, Package, Star, Sun } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import anonuiMask from '../assets/anonui-mask.svg'
 import { searchEntries } from '../design-system/registry/selectors.js'
@@ -9,14 +10,35 @@ function RouterLink({ to, href, children, ...props }) {
   return <Link to={to || href || '#'} {...props}>{children}</Link>
 }
 
+function formatStars(count) {
+  if (typeof count !== 'number') return null
+  if (count >= 1000) return `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}k`
+  return String(count)
+}
+
 export default function TopNav({ dark = false, onToggleTheme, className }) {
   const navigate = useNavigate()
+  const [stars, setStars] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    fetch('https://api.github.com/repos/amitxthedev/AnonUI')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.stargazers_count === 'number') setStars(data.stargazers_count)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
+  const starLabel = formatStars(stars)
+
   return (
     <TopNavBase
       className={className}
       brand={{ name: 'AnonUI', to: '/', icon: anonuiMask }}
       links={[
-        { label: 'Components', to: '/components', icon: Box, active: true },
+        { label: 'Components', to: '/design-system', icon: Box, active: true },
         { label: 'Getting started', to: '/getting-started', icon: BookOpen },
         { label: 'Docs', to: '/design-system', icon: Layers },
       ]}
@@ -29,7 +51,8 @@ export default function TopNav({ dark = false, onToggleTheme, className }) {
         emptyText: 'No components found.',
       }}
       actions={[
-        { label: 'Star', href: siteLinks.github.href, external: true, icon: Github, hideLabelOnCompact: true, badge: <><Star size={11} className="fill-current" />2.4k</> },
+        { label: 'npm', href: siteLinks.npm.href, external: true, icon: Package, hideLabelOnCompact: true },
+        { label: 'Star', href: siteLinks.github.href, external: true, icon: Github, hideLabelOnCompact: true, badge: <><Star size={11} className="fill-current" />{starLabel ?? 'GitHub'}</> },
         ...(onToggleTheme ? [{ label: dark ? 'Light mode' : 'Dark mode', ariaLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', ariaPressed: dark, title: dark ? 'Switch to light mode' : 'Switch to dark mode', onClick: onToggleTheme, icon: dark ? Sun : Moon }] : []),
       ]}
       primaryAction={{ label: 'Get started', to: '/getting-started' }}

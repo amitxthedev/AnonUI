@@ -5,7 +5,6 @@ import TopNav from './components/TopNav.jsx'
 import Landing from './pages/Landing.jsx'
 import ComponentDocPage from './pages/components/ComponentDocPage.jsx'
 import DesignSystemDoc from './design-system/docs/DesignSystemDoc.jsx'
-import ComponentsIndexPage from './pages/components/ComponentsIndexPage.jsx'
 import GettingStarted from './pages/GettingStarted.jsx'
 import TypographySpecimen from './pages/prototypes/TypographySpecimen.jsx'
 import ColorSpecimen from './pages/prototypes/ColorSpecimen.jsx'
@@ -20,21 +19,28 @@ import {
   validateRegistry,
 } from './design-system/registry/selectors.js'
 
-function DocsLayout({ dark, onToggleTheme, basePath = '/design-system', canonical = false, children }) {
+function DocsLayout({ dark, onToggleTheme, basePath = '/design-system', canonical = false, activeId, children }) {
   const navigate = useNavigate()
   const { slug } = useParams()
   const groups = getNavGroups({ canonical })
   const routable = getRoutableEntries()
   const fallback = routable[0]?.slug || 'typography'
   const entry = slug ? getRoutableEntryBySlug(slug) : null
-  const active = entry?.slug || (slug || '')
+  const active = activeId || entry?.slug || (slug || '')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
+  function handleNavSelect(id) {
+    const item = groups.flatMap((g) => g.items || []).find((it) => (it.id || it.label) === id)
+    if (item?.to) navigate(item.to)
+    else navigate(`${basePath}/${id}`)
+    setMobileNavOpen(false)
+  }
 
   const nav = (
     <SideNav
       groups={groups}
       active={active}
-      onSelect={(id) => { navigate(`${basePath}/${id}`); setMobileNavOpen(false) }}
+      onSelect={handleNavSelect}
       title="AnonUI"
       subtitle={basePath === '/components' ? 'Components' : 'Design system'}
       className="scrollbar-hide flex h-full w-full flex-col overflow-y-auto rounded-2xl border border-[#d9dcda] bg-white p-3 md:w-[280px] dark:border-[#2a2f33] dark:bg-[#14171a]"
@@ -92,17 +98,9 @@ function DesignSystemRoute({ dark, onToggleTheme }) {
   )
 }
 
-function ComponentsIndexRoute({ dark, onToggleTheme }) {
-  return (
-    <DocsLayout dark={dark} onToggleTheme={onToggleTheme} basePath="/components" canonical={true}>
-      {() => <ComponentsIndexPage />}
-    </DocsLayout>
-  )
-}
-
 function GettingStartedRoute({ dark, onToggleTheme }) {
   return (
-    <DocsLayout dark={dark} onToggleTheme={onToggleTheme} basePath="/components" canonical={true}>
+    <DocsLayout dark={dark} onToggleTheme={onToggleTheme} basePath="/components" canonical={true} activeId="getting-started">
       {() => <GettingStarted />}
     </DocsLayout>
   )
@@ -139,7 +137,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Landing dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="/getting-started" element={<GettingStartedRoute dark={dark} onToggleTheme={toggleTheme} />} />
-      <Route path="/components" element={<ComponentsIndexRoute dark={dark} onToggleTheme={toggleTheme} />} />
+      <Route path="/get-started" element={<Navigate to="/getting-started" replace />} />
+      <Route path="/components" element={<Navigate to="/components/buttons" replace />} />
       <Route path="/components/:slug" element={<ComponentDocRoute dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="/prototypes/typography" element={<TypographySpecimen />} />
       <Route path="/prototypes/colors" element={<ColorSpecimen />} />
