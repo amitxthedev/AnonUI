@@ -1,8 +1,9 @@
 ﻿import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
 export function Tabs({ tabs = [], defaultTab, variant = 'underline', className = '' }) {
   const [active, setActive] = useState(defaultTab || tabs[0]?.id)
+  const reduceMotion = useReducedMotion()
   const current = tabs.find((t) => t.id === active) || tabs[0]
   if (!current) return null
 
@@ -57,7 +58,7 @@ export function Tabs({ tabs = [], defaultTab, variant = 'underline', className =
                 className={`relative shrink-0 px-3 py-3 text-[14px] font-medium transition-colors ${isActive ? 'text-[#16181a] dark:text-[#f3f4f2]' : 'text-[#6b7278] hover:text-[#16181a] dark:text-[#9aa3aa] dark:hover:text-[#f3f4f2]'}`}
               >
                 {tab.label}
-                {isActive && <motion.span layoutId={`underline-tab-${variant}`} className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#16181a] dark:bg-[#f3f4f2]" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
+                {isActive && <motion.span layoutId={`underline-tab-${variant}`} className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#16181a] dark:bg-[#f3f4f2]" transition={reduceMotion?{duration:0}:{ type: 'spring', stiffness: 420, damping: 32 }} />}
               </button>
             )
           })}

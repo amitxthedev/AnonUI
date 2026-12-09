@@ -1,0 +1,684 @@
+{
+  "$schema": "https://anonui.local/schema/registry.json",
+  "name": "anonui",
+  "version": "0.0.0",
+  "generatedAt": "2026-12-09T04:11:36.714Z",
+  "distribution": {
+    "primary": "copy-source",
+    "registry": "static-json",
+    "npm": {
+      "published": false,
+      "packageName": null
+    }
+  },
+  "components": [
+    {
+      "name": "Buttons",
+      "slug": "buttons",
+      "registryId": "button",
+      "category": "components",
+      "description": "Actions and links.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/buttons",
+      "dependencies": [
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Button.jsx",
+          "path": "src/library/buttons/Button.jsx",
+          "target": "src/components/anonui/Button.jsx",
+          "size": 2467
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/buttons.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Badges",
+      "slug": "badges",
+      "registryId": "badge",
+      "category": "components",
+      "description": "Small labels.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/badges",
+      "dependencies": [],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Badge.jsx",
+          "path": "src/library/badges/Badge.jsx",
+          "target": "src/components/anonui/Badge.jsx",
+          "size": 1567
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/badges.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Cards",
+      "slug": "cards",
+      "registryId": "card",
+      "category": "components",
+      "description": "Content blocks.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/cards",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Card.jsx",
+          "path": "src/library/cards/Card.jsx",
+          "target": "src/components/anonui/Card.jsx",
+          "size": 245
+        },
+        {
+          "name": "NoteCard.jsx",
+          "path": "src/library/cards/NoteCard.jsx",
+          "target": "src/components/anonui/NoteCard.jsx",
+          "size": 2352
+        },
+        {
+          "name": "FeatureCard.jsx",
+          "path": "src/library/cards/FeatureCard.jsx",
+          "target": "src/components/anonui/FeatureCard.jsx",
+          "size": 1190
+        },
+        {
+          "name": "ActionCard.jsx",
+          "path": "src/library/cards/ActionCard.jsx",
+          "target": "src/components/anonui/ActionCard.jsx",
+          "size": 2698
+        },
+        {
+          "name": "StatCard.jsx",
+          "path": "src/library/cards/StatCard.jsx",
+          "target": "src/components/anonui/StatCard.jsx",
+          "size": 1283
+        },
+        {
+          "name": "MediaCard.jsx",
+          "path": "src/library/cards/MediaCard.jsx",
+          "target": "src/components/anonui/MediaCard.jsx",
+          "size": 3491
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/cards.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Inputs",
+      "slug": "inputs",
+      "registryId": "input",
+      "category": "components",
+      "description": "Fields and forms.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/inputs",
+      "dependencies": [],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Input.jsx",
+          "path": "src/library/inputs/Input.jsx",
+          "target": "src/components/anonui/Input.jsx",
+          "size": 3387
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/inputs.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Controls",
+      "slug": "controls",
+      "registryId": "control",
+      "category": "components",
+      "description": "Toggles and checks.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/controls",
+      "dependencies": [],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Controls.jsx",
+          "path": "src/library/controls/Controls.jsx",
+          "target": "src/components/anonui/Controls.jsx",
+          "size": 4618
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/controls.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Dropdown",
+      "slug": "dropdown",
+      "registryId": "dropdown",
+      "category": "components",
+      "description": "Simple menus.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/dropdown",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Dropdown.jsx",
+          "path": "src/library/dropdown/Dropdown.jsx",
+          "target": "src/components/anonui/Dropdown.jsx",
+          "size": 3511
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/dropdown.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "registryId": "accordion",
+      "category": "components",
+      "description": "Show and hide.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/accordion",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Accordion.jsx",
+          "path": "src/library/accordion/Accordion.jsx",
+          "target": "src/components/anonui/Accordion.jsx",
+          "size": 2577
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/accordion.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Navigation",
+      "slug": "navigation",
+      "registryId": "navigation",
+      "category": "navigation",
+      "description": "Menus and sidebars.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/navigation",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "TopNav.jsx",
+          "path": "src/library/navigation/TopNav.jsx",
+          "target": "src/components/anonui/TopNav.jsx",
+          "size": 16593
+        },
+        {
+          "name": "SideNav.jsx",
+          "path": "src/library/navigation/SideNav.jsx",
+          "target": "src/components/anonui/SideNav.jsx",
+          "size": 5218
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/navigation.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "registryId": "tabs",
+      "category": "navigation",
+      "description": "Switch views.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/tabs",
+      "dependencies": [
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Tabs.jsx",
+          "path": "src/library/tabs/Tabs.jsx",
+          "target": "src/components/anonui/Tabs.jsx",
+          "size": 3605
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/tabs.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Breadcrumbs",
+      "slug": "breadcrumbs",
+      "registryId": "breadcrumbs",
+      "category": "navigation",
+      "description": "Page paths.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/breadcrumbs",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "Breadcrumbs.jsx",
+          "path": "src/library/navigation/Breadcrumbs.jsx",
+          "target": "src/components/anonui/Breadcrumbs.jsx",
+          "size": 1418
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/breadcrumbs.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Frame Card",
+      "slug": "frame-card",
+      "registryId": "frame-card",
+      "category": "components",
+      "description": "A nested frame card with a calm editorial layout.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/frame-card",
+      "dependencies": [],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "FrameCard.jsx",
+          "path": "src/library/cards/FrameCard.jsx",
+          "target": "src/components/anonui/FrameCard.jsx",
+          "size": 2538
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/frame-card.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    },
+    {
+      "name": "Architectural Grid",
+      "slug": "architectural-grid",
+      "registryId": "architectural-grid",
+      "category": "layouts",
+      "description": "A structural grid with dashed lines and nested frames.",
+      "status": "approved",
+      "visibility": "public",
+      "version": "0.0.0",
+      "docsPath": "/components/architectural-grid",
+      "dependencies": [
+        "motion"
+      ],
+      "peerDependencies": [
+        "react",
+        "react-dom"
+      ],
+      "internalDependencies": [],
+      "files": [
+        {
+          "name": "ArchitecturalGrid.jsx",
+          "path": "src/library/layouts/ArchitecturalGrid.jsx",
+          "target": "src/components/anonui/ArchitecturalGrid.jsx",
+          "size": 4091
+        }
+      ],
+      "tailwind": {
+        "required": true,
+        "version": ">=4.0.0",
+        "contentHint": "Include copied component files in Tailwind @source/content scanning."
+      },
+      "css": {
+        "required": [],
+        "recommended": [
+          "focus-visible outline",
+          "prefers-reduced-motion baseline"
+        ]
+      },
+      "install": {
+        "copySource": {
+          "supported": true,
+          "notes": "Copy listed files into your project and adjust import paths as needed."
+        },
+        "registry": {
+          "supported": true,
+          "manifest": "/registry/components/architectural-grid.json"
+        },
+        "npm": {
+          "supported": false,
+          "package": null
+        }
+      }
+    }
+  ]
+}

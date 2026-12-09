@@ -17,8 +17,8 @@ export default function TopNav({ dark = false, onToggleTheme, className }) {
       brand={{ name: 'AnonUI', to: '/', icon: anonuiMask }}
       links={[
         { label: 'Components', to: '/components', icon: Box, active: true },
-        { label: 'Docs', to: '/design-system', icon: BookOpen },
-        { label: 'Examples', href: '#', icon: Layers },
+        { label: 'Getting started', to: '/getting-started', icon: BookOpen },
+        { label: 'Docs', to: '/design-system', icon: Layers },
       ]}
       search={{
         placeholder: 'Search...',
@@ -30,9 +30,9 @@ export default function TopNav({ dark = false, onToggleTheme, className }) {
       }}
       actions={[
         { label: 'Star', href: siteLinks.github.href, external: true, icon: Github, hideLabelOnCompact: true, badge: <><Star size={11} className="fill-current" />2.4k</> },
-        ...(onToggleTheme ? [{ label: dark ? 'Light mode' : 'Dark mode', onClick: onToggleTheme, icon: dark ? Sun : Moon }] : []),
+        ...(onToggleTheme ? [{ label: dark ? 'Light mode' : 'Dark mode', ariaLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', ariaPressed: dark, title: dark ? 'Switch to light mode' : 'Switch to dark mode', onClick: onToggleTheme, icon: dark ? Sun : Moon }] : []),
       ]}
-      primaryAction={{ label: 'Get started', to: '/components' }}
+      primaryAction={{ label: 'Get started', to: '/getting-started' }}
       renderLink={RouterLink}
     />
   )

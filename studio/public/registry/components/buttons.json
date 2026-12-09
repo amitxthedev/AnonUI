@@ -1,0 +1,53 @@
+{
+  "name": "Buttons",
+  "slug": "buttons",
+  "registryId": "button",
+  "category": "components",
+  "description": "Actions and links.",
+  "status": "approved",
+  "visibility": "public",
+  "version": "0.0.0",
+  "docsPath": "/components/buttons",
+  "dependencies": [
+    "motion"
+  ],
+  "peerDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "internalDependencies": [],
+  "files": [
+    {
+      "name": "Button.jsx",
+      "path": "src/library/buttons/Button.jsx",
+      "target": "src/components/anonui/Button.jsx",
+      "size": 2467
+    }
+  ],
+  "tailwind": {
+    "required": true,
+    "version": ">=4.0.0",
+    "contentHint": "Include copied component files in Tailwind @source/content scanning."
+  },
+  "css": {
+    "required": [],
+    "recommended": [
+      "focus-visible outline",
+      "prefers-reduced-motion baseline"
+    ]
+  },
+  "install": {
+    "copySource": {
+      "supported": true,
+      "notes": "Copy listed files into your project and adjust import paths as needed."
+    },
+    "registry": {
+      "supported": true,
+      "manifest": "/registry/components/buttons.json"
+    },
+    "npm": {
+      "supported": false,
+      "package": null
+    }
+  }
+}

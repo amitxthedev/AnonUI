@@ -1,0 +1,84 @@
+{
+  "name": "Cards",
+  "slug": "cards",
+  "registryId": "card",
+  "category": "components",
+  "description": "Content blocks.",
+  "status": "approved",
+  "visibility": "public",
+  "version": "0.0.0",
+  "docsPath": "/components/cards",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "peerDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "internalDependencies": [],
+  "files": [
+    {
+      "name": "Card.jsx",
+      "path": "src/library/cards/Card.jsx",
+      "target": "src/components/anonui/Card.jsx",
+      "size": 245
+    },
+    {
+      "name": "NoteCard.jsx",
+      "path": "src/library/cards/NoteCard.jsx",
+      "target": "src/components/anonui/NoteCard.jsx",
+      "size": 2352
+    },
+    {
+      "name": "FeatureCard.jsx",
+      "path": "src/library/cards/FeatureCard.jsx",
+      "target": "src/components/anonui/FeatureCard.jsx",
+      "size": 1190
+    },
+    {
+      "name": "ActionCard.jsx",
+      "path": "src/library/cards/ActionCard.jsx",
+      "target": "src/components/anonui/ActionCard.jsx",
+      "size": 2698
+    },
+    {
+      "name": "StatCard.jsx",
+      "path": "src/library/cards/StatCard.jsx",
+      "target": "src/components/anonui/StatCard.jsx",
+      "size": 1283
+    },
+    {
+      "name": "MediaCard.jsx",
+      "path": "src/library/cards/MediaCard.jsx",
+      "target": "src/components/anonui/MediaCard.jsx",
+      "size": 3491
+    }
+  ],
+  "tailwind": {
+    "required": true,
+    "version": ">=4.0.0",
+    "contentHint": "Include copied component files in Tailwind @source/content scanning."
+  },
+  "css": {
+    "required": [],
+    "recommended": [
+      "focus-visible outline",
+      "prefers-reduced-motion baseline"
+    ]
+  },
+  "install": {
+    "copySource": {
+      "supported": true,
+      "notes": "Copy listed files into your project and adjust import paths as needed."
+    },
+    "registry": {
+      "supported": true,
+      "manifest": "/registry/components/cards.json"
+    },
+    "npm": {
+      "supported": false,
+      "package": null
+    }
+  }
+}

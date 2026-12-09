@@ -5,6 +5,14 @@ import TopNav from './components/TopNav.jsx'
 import Landing from './pages/Landing.jsx'
 import ComponentDocPage from './pages/components/ComponentDocPage.jsx'
 import DesignSystemDoc from './design-system/docs/DesignSystemDoc.jsx'
+import ComponentsIndexPage from './pages/components/ComponentsIndexPage.jsx'
+import GettingStarted from './pages/GettingStarted.jsx'
+import TypographySpecimen from './pages/prototypes/TypographySpecimen.jsx'
+import ColorSpecimen from './pages/prototypes/ColorSpecimen.jsx'
+import SpacingSpecimen from './pages/prototypes/SpacingSpecimen.jsx'
+import SurfacesSpecimen from './pages/prototypes/SurfacesSpecimen.jsx'
+import MotionSpecimen from './pages/prototypes/MotionSpecimen.jsx'
+import IconographySpecimen from './pages/prototypes/IconographySpecimen.jsx'
 import {
   getNavGroups,
   getRoutableEntryBySlug,
@@ -84,9 +92,20 @@ function DesignSystemRoute({ dark, onToggleTheme }) {
   )
 }
 
-function ComponentsIndexRoute() {
-  const first = getRoutableEntries()[0]
-  return <Navigate to={first ? (first.docsPath || `/components/${first.slug}`) : '/components/buttons'} replace />
+function ComponentsIndexRoute({ dark, onToggleTheme }) {
+  return (
+    <DocsLayout dark={dark} onToggleTheme={onToggleTheme} basePath="/components" canonical={true}>
+      {() => <ComponentsIndexPage />}
+    </DocsLayout>
+  )
+}
+
+function GettingStartedRoute({ dark, onToggleTheme }) {
+  return (
+    <DocsLayout dark={dark} onToggleTheme={onToggleTheme} basePath="/components" canonical={true}>
+      {() => <GettingStarted />}
+    </DocsLayout>
+  )
 }
 
 function ComponentDocRoute({ dark, onToggleTheme }) {
@@ -119,8 +138,15 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing dark={dark} onToggleTheme={toggleTheme} />} />
+      <Route path="/getting-started" element={<GettingStartedRoute dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="/components" element={<ComponentsIndexRoute dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="/components/:slug" element={<ComponentDocRoute dark={dark} onToggleTheme={toggleTheme} />} />
+      <Route path="/prototypes/typography" element={<TypographySpecimen />} />
+      <Route path="/prototypes/colors" element={<ColorSpecimen />} />
+      <Route path="/prototypes/spacing" element={<SpacingSpecimen />} />
+      <Route path="/prototypes/surfaces" element={<SurfacesSpecimen />} />
+      <Route path="/prototypes/motion" element={<MotionSpecimen />} />
+      <Route path="/prototypes/iconography" element={<IconographySpecimen />} />
       <Route path="/design-system" element={<Navigate to="/design-system/typography" replace />} />
       <Route path="/design-system/:slug" element={<DesignSystemRoute dark={dark} onToggleTheme={toggleTheme} />} />
       <Route path="*" element={<Navigate to="/" replace />} />

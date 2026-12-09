@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone, Plus, ArrowUpRight, Package, Wrench, BadgeCheck } from 'lucide-react'
 import { Highlight, themes } from 'prism-react-renderer'
 import { getRelatedEntries } from '../../design-system/registry/selectors.js'
+import manifestData from '../../design-system/registry/manifest.generated.json'
 import FrameCard from '../../library/cards/FrameCard.jsx'
 import ArchitecturalGrid from '../../library/layouts/ArchitecturalGrid.jsx'
 import { Button, IconButton } from '../../library/buttons/Button.jsx'
@@ -53,7 +54,7 @@ function useCopy() {
   return { copied, copy }
 }
 
-function CodeBlock({ file }) {
+function CodeBlock({ file, copyLabel = 'Copy code' }) {
   const { copied, copy } = useCopy()
   const code = (file.content || '').replace(/\n$/, '')
   return (
@@ -69,7 +70,7 @@ function CodeBlock({ file }) {
           className="inline-flex items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 py-2 text-[12px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}
-          {copied ? 'Copied' : 'Copy code'}
+          {copied ? 'Copied' : copyLabel}
         </button>
       </div>
       <Highlight theme={themes.vsDark} code={code} language="jsx">
@@ -107,18 +108,33 @@ class PreviewErrorBoundary extends Component {
   }
 }
 
+function CopyAllButton({ files = [] }) {
+  const { copied, copy } = useCopy()
+  const all = files.map((f) => `// ${f.name} (${f.path})\n${(f.content || '').replace(/\n$/, '')}`).join('\n\n')
+  return (
+    <button type="button" onClick={() => copy(all)} className="inline-flex items-center gap-2 rounded-lg border border-[#d5d9d7] bg-white px-3 py-2 text-[12px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]">
+      {copied ? <Check size={14} /> : <Copy size={14} />}
+      {copied ? 'Copied all' : 'Copy all files'}
+    </button>
+  )
+}
+
 function PreviewFrame({ children, width, setWidth }) {
   const widths = [
-    { id: 'full', label: 'Desktop', icon: Monitor, className: 'w-full' },
-    { id: 'mobile', label: 'Mobile', icon: Smartphone, className: 'max-w-[390px] w-full' },
+    { id: 'desktop', label: 'Desktop', hint: 'full', icon: Monitor, className: 'w-full' },
+    { id: 'tablet', label: 'Tablet', hint: '768px', icon: Monitor, className: 'max-w-[768px] w-full' },
+    { id: 'mobile', label: 'Mobile', hint: '390px', icon: Smartphone, className: 'max-w-[390px] w-full' },
   ]
   const current = widths.find((w) => w.id === width) || widths[0]
 
   return (
     <div className="rounded-2xl border border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
-      <div className="flex items-center justify-between gap-3 border-b border-[#e6e7e5] px-4 py-3 dark:border-[#2a2f33]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Live preview</p>
-        <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e7e5] px-4 py-3 dark:border-[#2a2f33]">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Live preview</p>
+          <p className="mt-1 text-[12px] text-[#7a8288] dark:text-[#8f989f]">Width preset: {current.label} ({current.hint})</p>
+        </div>
+        <div className="flex items-center gap-1" role="group" aria-label="Preview width">
           {widths.map((w) => {
             const Icon = w.icon
             const active = width === w.id
@@ -128,8 +144,9 @@ function PreviewFrame({ children, width, setWidth }) {
                 type="button"
                 onClick={() => setWidth(w.id)}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] transition-colors ${active ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] hover:bg-[#f7f7f5] dark:text-[#9aa3aa] dark:hover:bg-[#1c2023]'}`}
-                aria-label={w.label}
-                title={w.label}
+                aria-label={`Preview ${w.label} width`}
+                aria-pressed={active}
+                title={`${w.label} (${w.hint})`}
               >
                 <Icon size={14} />
                 <span className="hidden sm:inline">{w.label}</span>
@@ -540,9 +557,10 @@ const previewMap = {
 }
 
 export default function ComponentDocPage({ entry }) {
-  const [width, setWidth] = useState('full')
+  const [width, setWidth] = useState('desktop')
   const [activeFile, setActiveFile] = useState(0)
   const related = useMemo(() => getRelatedEntries(entry.slug, { canonical: true }), [entry.slug])
+  const manifestEntry = useMemo(() => (manifestData.components || []).find((c) => c.slug === entry.slug) || null, [entry.slug])
 
   const Preview = previewMap[entry.slug]
   const files = entry.sourceFiles || []
@@ -593,17 +611,21 @@ export default function ComponentDocPage({ entry }) {
               </PreviewFrame>
 
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
-                  {files.length > 1 ? (
-                    <div className="flex gap-1">
-                      {files.map((file, i) => (
-                        <button key={file.name} type="button" onClick={() => setActiveFile(i)} className={`rounded-md px-2 py-1 text-[12px] ${i === activeFile ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] dark:text-[#9aa3aa]'}`}>{file.name}</button>
-                      ))}
-                    </div>
-                  ) : null}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">React + Tailwind source</p>
+                    <p className="mt-1 text-[12px] text-[#7a8288] dark:text-[#8f989f]">Real implementation source (not a fake snippet). Usage example is shown below.</p>
+                  </div>
+                  {files.length > 1 ? <CopyAllButton files={files} /> : null}
                 </div>
-                {active ? <CodeBlock file={active} /> : (
+                {files.length > 1 ? (
+                  <div className="flex flex-wrap gap-1">
+                    {files.map((file, i) => (
+                      <button key={file.name} type="button" onClick={() => setActiveFile(i)} className={`rounded-md px-2.5 py-1.5 text-[12px] ${i === activeFile ? 'bg-[#f2f3f1] text-[#16181a] dark:bg-[#1d2124] dark:text-[#f3f4f2]' : 'text-[#6b7278] hover:bg-[#f7f7f5] dark:text-[#9aa3aa] dark:hover:bg-[#1c2023]'}`} aria-pressed={i===activeFile}>{file.name}</button>
+                    ))}
+                  </div>
+                ) : null}
+                {active ? <CodeBlock file={active} copyLabel={files.length > 1 ? 'Copy file' : 'Copy code'} /> : (
                   <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 text-[14px] leading-7 text-[#5f676d] dark:border-[#2a2f33] dark:bg-[#14171a] dark:text-[#a7afb5]">
                     {foundationNotes[entry.slug] ? (
                       <div>
@@ -693,22 +715,61 @@ export default function ComponentDocPage({ entry }) {
               </div>
 
               <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">How to use</p>
-                {entry.install?.installable ? (
-                  <pre className="mt-3 overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{entry.install.command}</code></pre>
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Accessibility</p>
+                <ul className="mt-3 space-y-2 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
+                  {(entry.docs?.accessibility || [
+                    'Uses native interactive elements where possible.',
+                    'Keep visible focus states (focus-visible ring).',
+                    'Provide labels/aria-labels for icon-only controls.',
+                    'Respects prefers-reduced-motion when motion is used.',
+                  ]).map((item) => <li key={item} className="flex gap-2"><span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#8a9298] dark:bg-[#7f888f]" />{item}</li>)}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-[#d9dcda] bg-white p-6 dark:border-[#2a2f33] dark:bg-[#14171a]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Install / use (copy-source)</p>
+                {manifestEntry ? (
+                  <div className="mt-4 space-y-4 text-[13px] leading-6 text-[#5f676d] dark:text-[#a7afb5]">
+                    <p className="text-[12px] text-[#6b7278] dark:text-[#9aa3aa]">Currently supported: copy the real source files into your React + Tailwind v4 project (no npm package/CLI yet).</p>
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">1. Copy source files</p>
+                      <ul className="list-disc space-y-1 pl-5">
+                        {manifestEntry.files.map((f) => <li key={f.path}><span className="font-mono text-[12px]">{f.name}</span> <span className="text-[#7a8288]">({f.path})</span></li>)}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">2. Install dependencies</p>
+                      {manifestEntry.dependencies?.length ? (
+                        <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[12px] text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`npm install ${manifestEntry.dependencies.join(' ')}`}</code></pre>
+                      ) : (
+                        <p>No extra package dependencies. Uses React + Tailwind utilities.</p>
+                      )}
+                    </div>
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">3. Tailwind v4 setup</p>
+                      <p>{manifestEntry.tailwind?.contentHint || 'Include copied component files in Tailwind content scanning.'}</p>
+                    </div>
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">4. Baseline CSS (recommended)</p>
+                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[11px] leading-5 text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`:where(a,button,input,textarea,select,[role="button"],[role="tab"],[role="menuitem"]):focus-visible { outline: 2px solid #6f97aa; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }`}</code></pre>
+                    </div>
+                    {manifestEntry.internalDependencies?.length ? (
+                      <div>
+                        <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Internal dependencies</p>
+                        <p>{manifestEntry.internalDependencies.join(', ')}</p>
+                      </div>
+                    ) : null}
+                    <div>
+                      <p className="mb-1.5 font-medium text-[#3f464b] dark:text-[#d7dcdf]">Export helper (local)</p>
+                      <pre className="overflow-x-auto rounded-lg bg-[#f6f6f4] p-3 font-mono text-[11px] leading-5 text-[#3f464b] dark:bg-[#101214] dark:text-[#d7dcdf]"><code>{`node studio/scripts/export-components.mjs --target ./src/components/anonui --components ${entry.slug}`}</code></pre>
+                    </div>
+                  </div>
                 ) : (
                   <div className="mt-4 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
-                      <Copy size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
-                      Copy the source
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
                       <Wrench size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
-                      Paste into your project
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#d7dad8] bg-[#f6f6f4] px-2.5 py-1.5 text-[12px] text-[#4f575d] dark:border-[#3a4045] dark:bg-[#1a1e21] dark:text-[#c7ced3]">
-                      <BadgeCheck size={13} className="text-[#6b7278] dark:text-[#9aa3aa]" />
-                      Import and use
+                      Not a publishable copy-source component
                     </span>
                   </div>
                 )}

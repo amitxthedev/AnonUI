@@ -1,0 +1,53 @@
+{
+  "name": "Architectural Grid",
+  "slug": "architectural-grid",
+  "registryId": "architectural-grid",
+  "category": "layouts",
+  "description": "A structural grid with dashed lines and nested frames.",
+  "status": "approved",
+  "visibility": "public",
+  "version": "0.0.0",
+  "docsPath": "/components/architectural-grid",
+  "dependencies": [
+    "motion"
+  ],
+  "peerDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "internalDependencies": [],
+  "files": [
+    {
+      "name": "ArchitecturalGrid.jsx",
+      "path": "src/library/layouts/ArchitecturalGrid.jsx",
+      "target": "src/components/anonui/ArchitecturalGrid.jsx",
+      "size": 4091
+    }
+  ],
+  "tailwind": {
+    "required": true,
+    "version": ">=4.0.0",
+    "contentHint": "Include copied component files in Tailwind @source/content scanning."
+  },
+  "css": {
+    "required": [],
+    "recommended": [
+      "focus-visible outline",
+      "prefers-reduced-motion baseline"
+    ]
+  },
+  "install": {
+    "copySource": {
+      "supported": true,
+      "notes": "Copy listed files into your project and adjust import paths as needed."
+    },
+    "registry": {
+      "supported": true,
+      "manifest": "/registry/components/architectural-grid.json"
+    },
+    "npm": {
+      "supported": false,
+      "package": null
+    }
+  }
+}

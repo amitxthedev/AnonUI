@@ -1,0 +1,53 @@
+{
+  "name": "Breadcrumbs",
+  "slug": "breadcrumbs",
+  "registryId": "breadcrumbs",
+  "category": "navigation",
+  "description": "Page paths.",
+  "status": "approved",
+  "visibility": "public",
+  "version": "0.0.0",
+  "docsPath": "/components/breadcrumbs",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "peerDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "internalDependencies": [],
+  "files": [
+    {
+      "name": "Breadcrumbs.jsx",
+      "path": "src/library/navigation/Breadcrumbs.jsx",
+      "target": "src/components/anonui/Breadcrumbs.jsx",
+      "size": 1418
+    }
+  ],
+  "tailwind": {
+    "required": true,
+    "version": ">=4.0.0",
+    "contentHint": "Include copied component files in Tailwind @source/content scanning."
+  },
+  "css": {
+    "required": [],
+    "recommended": [
+      "focus-visible outline",
+      "prefers-reduced-motion baseline"
+    ]
+  },
+  "install": {
+    "copySource": {
+      "supported": true,
+      "notes": "Copy listed files into your project and adjust import paths as needed."
+    },
+    "registry": {
+      "supported": true,
+      "manifest": "/registry/components/breadcrumbs.json"
+    },
+    "npm": {
+      "supported": false,
+      "package": null
+    }
+  }
+}

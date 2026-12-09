@@ -8,9 +8,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "validate:registry": "node scripts/validate-registry.mjs",
-    "check": "node scripts/validate-registry.mjs && vite build && node scripts/smoke-routes.mjs",
+    "check": "node scripts/validate-registry.mjs && node scripts/build-registry-manifest.mjs --check && vite build && node scripts/smoke-routes.mjs",
     "smoke:routes": "node scripts/smoke-routes.mjs",
-    "smoke:browser": "python scripts/browser-smoke.py http://localhost:4178"
+    "smoke:browser": "python scripts/browser-smoke.py http://localhost:4178",
+    "build:registry": "node scripts/build-registry-manifest.mjs",
+    "check:registry": "node scripts/validate-registry.mjs && node scripts/build-registry-manifest.mjs --check",
+    "test:distribution": "node scripts/test-distribution.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

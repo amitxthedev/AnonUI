@@ -1,0 +1,51 @@
+{
+  "name": "Frame Card",
+  "slug": "frame-card",
+  "registryId": "frame-card",
+  "category": "components",
+  "description": "A nested frame card with a calm editorial layout.",
+  "status": "approved",
+  "visibility": "public",
+  "version": "0.0.0",
+  "docsPath": "/components/frame-card",
+  "dependencies": [],
+  "peerDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "internalDependencies": [],
+  "files": [
+    {
+      "name": "FrameCard.jsx",
+      "path": "src/library/cards/FrameCard.jsx",
+      "target": "src/components/anonui/FrameCard.jsx",
+      "size": 2538
+    }
+  ],
+  "tailwind": {
+    "required": true,
+    "version": ">=4.0.0",
+    "contentHint": "Include copied component files in Tailwind @source/content scanning."
+  },
+  "css": {
+    "required": [],
+    "recommended": [
+      "focus-visible outline",
+      "prefers-reduced-motion baseline"
+    ]
+  },
+  "install": {
+    "copySource": {
+      "supported": true,
+      "notes": "Copy listed files into your project and adjust import paths as needed."
+    },
+    "registry": {
+      "supported": true,
+      "manifest": "/registry/components/frame-card.json"
+    },
+    "npm": {
+      "supported": false,
+      "package": null
+    }
+  }
+}

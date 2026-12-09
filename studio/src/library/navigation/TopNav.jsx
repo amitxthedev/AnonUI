@@ -24,15 +24,8 @@ export default function TopNav({
   const [mobileQuery, setMobileQuery] = useState('')
   const [focused, setFocused] = useState(false)
   const [mobileFocused, setMobileFocused] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
   const LinkComponent = renderLink || DefaultLink
-
-  function handleEscape(e) {
-    if (e.key === 'Escape') {
-      setOpen(false)
-      setFocused(false)
-      setMobileFocused(false)
-    }
-  }
 
   const results = useMemo(() => {
     if (!search?.getResults) return []
@@ -49,22 +42,46 @@ export default function TopNav({
     setOpen(false)
     setFocused(false)
     setMobileFocused(false)
+    setActiveIndex(0)
     if (search?.onSelect) search.onSelect(item)
+  }
+
+  function handleSearchKeyDown(e) {
+    if (e.key === 'Escape') {
+      setOpen(false); setFocused(false); setMobileFocused(false); setActiveIndex(0); return
+    }
+    if (!showResults) return
+    if (e.key === 'ArrowDown') {
+      e.preventDefault(); setActiveIndex((i) => Math.min(i + 1, Math.max(results.length - 1, 0))); return
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault(); setActiveIndex((i) => Math.max(i - 1, 0)); return
+    }
+    if (e.key === 'Enter' && results[activeIndex]) {
+      e.preventDefault(); selectResult(results[activeIndex])
+    }
   }
 
   function renderSearchResults() {
     if (!showResults) return null
     return (
-      <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-xl border border-[#d9dcda] bg-white shadow-[0_12px_28px_rgba(0,0,0,0.08)] dark:border-[#2a2f33] dark:bg-[#14171a]">
+      <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-xl border border-[#d9dcda] bg-white shadow-[0_12px_28px_rgba(0,0,0,0.08)] dark:border-[#2a2f33] dark:bg-[#14171a]" role="listbox" aria-label="Search results">
+        <div className="flex items-center justify-between border-b border-[#eceeed] px-3 py-2 dark:border-[#23282c]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#7a8288] dark:text-[#8f989f]">Results</p>
+          <p className="font-mono text-[10px] text-[#7a8288] dark:text-[#8f989f]">{results.length}</p>
+        </div>
         {results.length > 0 ? (
           <div className="p-1.5">
-            {results.map((item) => (
+            {results.map((item, index) => (
               <button
                 key={item.id || item.slug || item.label}
                 type="button"
+                role="option"
+                aria-selected={index === activeIndex}
                 onMouseDown={(e) => e.preventDefault()}
+                onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => selectResult(item)}
-                className="flex w-full items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#f7f7f5] dark:hover:bg-[#1c2023]"
+                className={`flex w-full items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${index === activeIndex ? 'bg-[#f3f3f1] dark:bg-[#1d2124]' : 'hover:bg-[#f7f7f5] dark:hover:bg-[#1c2023]'}`}
               >
                 <div>
                   <p className="text-[13px] font-medium text-[#16181a] dark:text-[#f3f4f2]">{item.label || item.name}</p>
@@ -85,7 +102,7 @@ export default function TopNav({
   const BrandIcon = typeof brandIcon === 'function' ? brandIcon : null
 
   return (
-    <nav className={`@container ${className}`} onKeyDown={handleEscape}>
+    <nav className={`@container ${className}`} onKeyDown={(e)=>{ if(e.key==='Escape'){ setOpen(false); setFocused(false); setMobileFocused(false); setActiveIndex(0); } }}>
       <div className="flex min-h-14 items-center justify-between gap-3 px-3 @sm:min-h-16 @sm:px-5">
         <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <LinkComponent href={brand.href || '#'} to={brand.to} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
@@ -126,16 +143,10 @@ export default function TopNav({
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => { setQuery(e.target.value); setActiveIndex(0) }}
+                onKeyDown={handleSearchKeyDown}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setQuery('')
-                  if (e.key === 'Enter' && search.getResults) {
-                    const first = search.getResults(query)[0]
-                    if (first) selectResult(first)
-                  }
-                }}
                 placeholder={search.placeholder || 'Search...'}
                 className="h-9 w-full min-w-0 max-w-[220px] @md:w-[140px] @lg:w-[180px] @xl:w-[220px] rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[13px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 hover:border-[#9ea5a8] focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] xl:w-[220px] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:hover:border-[#5a6268] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
               />
@@ -148,7 +159,7 @@ export default function TopNav({
             const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex @md:hidden' : '@md:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
             if (action.onClick) {
               return (
-                <button key={action.label} type="button" onClick={action.onClick} className={cls}>
+                <button key={action.label} type="button" onClick={action.onClick} className={cls} aria-label={action.ariaLabel || action.label} aria-pressed={typeof action.ariaPressed === 'boolean' ? action.ariaPressed : undefined} title={action.title || action.label}>
                   {Icon ? <Icon size={15} /> : null}
                   <span>{action.label}</span>
                   {action.badge ? <span className="inline-flex items-center gap-1 rounded-md bg-[#f3f3f1] px-1.5 py-0.5 font-mono text-[11px] text-[#5f676d] dark:bg-[#1c2023] dark:text-[#a7afb5]">{action.badge}</span> : null}
@@ -156,7 +167,7 @@ export default function TopNav({
               )
             }
             return (
-              <LinkComponent key={action.label} href={action.href || '#'} to={action.to} target={action.external ? '_blank' : undefined} rel={action.external ? 'noreferrer' : undefined} className={cls}>
+              <LinkComponent key={action.label} href={action.href || '#'} to={action.to} target={action.external ? '_blank' : undefined} rel={action.external ? 'noreferrer' : undefined} className={cls} aria-label={action.ariaLabel || action.label} title={action.title || action.label}>
                 {Icon ? <Icon size={15} /> : null}
                 <span className={action.hideLabelOnCompact ? 'hidden xl:inline' : ''}>{action.label}</span>
                 {action.badge ? <span className="inline-flex items-center gap-1 rounded-md bg-[#f3f3f1] px-1.5 py-0.5 font-mono text-[11px] text-[#5f676d] dark:bg-[#1c2023] dark:text-[#a7afb5]">{action.badge}</span> : null}
@@ -208,16 +219,10 @@ export default function TopNav({
                   <input
                     type="text"
                     value={mobileQuery}
-                    onChange={(e) => setMobileQuery(e.target.value)}
+                    onChange={(e) => { setMobileQuery(e.target.value); setActiveIndex(0) }}
+              onKeyDown={handleSearchKeyDown}
                     onFocus={() => setMobileFocused(true)}
                     onBlur={() => setMobileFocused(false)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') setMobileQuery('')
-                      if (e.key === 'Enter' && search.getResults) {
-                        const first = search.getResults(mobileQuery)[0]
-                        if (first) selectResult(first)
-                      }
-                    }}
                     placeholder={search.placeholder || 'Search...'}
                     className="h-10 w-full rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[14px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
                   />

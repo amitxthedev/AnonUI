@@ -1,10 +1,11 @@
 ﻿import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 
 export function DropdownMenu({ trigger, align = 'left', width = 'w-[220px]', children }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     function onPointerDown(e) {
@@ -32,7 +33,7 @@ export function DropdownMenu({ trigger, align = 'left', width = 'w-[220px]', chi
           className="inline-flex items-center gap-2 rounded-lg border border-[#cfd4d2] bg-white px-4 py-2.5 text-[14px] font-medium text-[#1a1d1f] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#f3f4f2] dark:hover:bg-[#1c2023]"
         >
           {trigger}
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.18 }}>
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.18 }}>
             <ChevronDown size={16} className="text-[#6b7278] dark:text-[#9aa3aa]" />
           </motion.span>
         </button>
