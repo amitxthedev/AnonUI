@@ -486,14 +486,14 @@ function NavigationPreview() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#d9dcda] bg-[#f7f7f5] dark:border-[#2a2f33] dark:bg-[#101214]">
+      <div className="@container overflow-hidden rounded-xl border border-[#d9dcda] bg-[#f7f7f5] dark:border-[#2a2f33] dark:bg-[#101214]">
         {demo === 'topnav' ? (
           <div className="min-h-[280px] bg-[#f4f4f2] dark:bg-[#0f1113]">
             <div className="border-b border-[#d9dcda] bg-white dark:border-[#2a2f33] dark:bg-[#14171a]">
               {nav}
             </div>
-            <div className="p-6">
-              <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-6 text-[13px] text-[#6b7278] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#9aa3aa]">
+            <div className="p-4 @md:p-6">
+              <div className="rounded-xl border border-dashed border-[#d5d9d7] bg-white p-5 text-[13px] leading-6 text-[#6b7278] dark:border-[#3a4045] dark:bg-[#14171a] dark:text-[#9aa3aa]">
                 Page content goes here. On smaller screens, the menu tucks away so the bar stays easy to use.
               </div>
             </div>

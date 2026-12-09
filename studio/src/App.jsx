@@ -115,7 +115,10 @@ function ComponentDocRoute({ dark, onToggleTheme }) {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(() => localStorage.getItem('anonui-theme') === 'dark')
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('anonui-theme')
+    return saved ? saved === 'dark' : true
+  })
 
   useEffect(() => {
     if (!import.meta.env.DEV) return

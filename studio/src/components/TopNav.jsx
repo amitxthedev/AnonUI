@@ -52,8 +52,8 @@ export default function TopNav({ dark = false, onToggleTheme, className }) {
       }}
       actions={[
         { label: 'npm', href: siteLinks.npm.href, external: true, icon: Package, hideLabelOnCompact: true },
-        { label: 'Star', href: siteLinks.github.href, external: true, icon: Github, hideLabelOnCompact: true, badge: <><Star size={11} className="fill-current" />{starLabel ?? 'GitHub'}</> },
-        ...(onToggleTheme ? [{ label: dark ? 'Light mode' : 'Dark mode', ariaLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', ariaPressed: dark, title: dark ? 'Switch to light mode' : 'Switch to dark mode', onClick: onToggleTheme, icon: dark ? Sun : Moon }] : []),
+        { label: 'GitHub', href: siteLinks.github.href, external: true, icon: Github, hideLabelOnCompact: true, mobileVisible: true, badge: starLabel ? <><Star size={11} className="fill-current" />{starLabel}</> : null },
+        ...(onToggleTheme ? [{ label: dark ? 'Light mode' : 'Dark mode', ariaLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', ariaPressed: dark, title: dark ? 'Switch to light mode' : 'Switch to dark mode', onClick: onToggleTheme, icon: dark ? Sun : Moon, mobileVisible: true, showLabelOnMobile: true }] : []),
       ]}
       primaryAction={{ label: 'Get started', to: '/getting-started' }}
       renderLink={RouterLink}

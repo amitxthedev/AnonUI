@@ -55,18 +55,18 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="mt-5 flex justify-center">
-        <div className="inline-flex items-center gap-3 rounded-lg border border-[#d9dcda] bg-white/90 px-4 py-2.5 font-mono text-[13px] dark:border-[#2a2f33] dark:bg-[#14171a]/90">
+      <div className="mt-5 flex justify-center px-1">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-lg border border-[#d9dcda] bg-white/90 px-3 py-2.5 font-mono text-[12px] sm:gap-3 sm:px-4 sm:text-[13px] dark:border-[#2a2f33] dark:bg-[#14171a]/90">
           <span className="select-none text-[#8a9197] dark:text-[#727b82]">$</span>
-          <span>
+          <code className="min-w-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <span className="text-[#7a5c2e] dark:text-[#e7c88a]">npm</span>{' '}
             <span className="text-[#4f7f67] dark:text-[#9bc7ad]">install</span>{' '}
             <span className="text-[#355a7a] dark:text-[#9cc2e8]">@anonui-library/ui</span>
-          </span>
+          </code>
           <button
             type="button"
             onClick={copyInstall}
-            className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-[#6b7278] transition-colors hover:bg-[#f0f1ef] hover:text-[#16181a] dark:text-[#9aa3aa] dark:hover:bg-[#1f2327] dark:hover:text-[#f3f4f2]"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#6b7278] transition-colors hover:bg-[#f0f1ef] hover:text-[#16181a] dark:text-[#9aa3aa] dark:hover:bg-[#1f2327] dark:hover:text-[#f3f4f2]"
             aria-label={copied ? 'Copied install command' : 'Copy install command'}
             title={copied ? 'Copied' : 'Copy'}
           >

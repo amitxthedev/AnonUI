@@ -77,20 +77,22 @@ export default function IconsSection() {
         </p>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
-        <div className="rounded-2xl border border-[#d9dcda] bg-white p-5 sm:p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0 rounded-2xl border border-[#d9dcda] bg-white p-5 sm:p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Starter set ({icons.length})</p>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-3">
             {icons.map((icon) => (
-              <div key={icon.name} className="group flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#e4e6e4] bg-[#fbfbfa] px-2 py-4 text-[#1a1d1f] transition-colors hover:bg-[#f3f3f1] sm:px-3 sm:py-5 dark:border-[#2a2f33] dark:bg-[#101214] dark:text-[#f3f4f2] dark:hover:bg-[#181c1f]">
-                <Icon>{icon.svg}</Icon>
-                <span className="w-full break-words text-center font-mono text-[10px] leading-4 text-[#6b7278] [overflow-wrap:anywhere] dark:text-[#9aa3aa]">{icon.name}</span>
+              <div key={icon.name} className="flex min-w-0 flex-col items-center gap-3 rounded-xl border border-[#e4e6e4] bg-[#fbfbfa] px-3 py-4 text-[#1a1d1f] transition-colors hover:bg-[#f3f3f1] dark:border-[#2a2f33] dark:bg-[#101214] dark:text-[#f3f4f2] dark:hover:bg-[#181c1f]">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center">
+                  <Icon>{icon.svg}</Icon>
+                </div>
+                <span className="block w-full max-w-full text-center font-mono text-[10px] leading-4 text-[#6b7278] [overflow-wrap:normal] [word-break:normal] dark:text-[#9aa3aa]">{icon.name}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#d9dcda] bg-white p-5 sm:p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
+        <div className="min-w-0 rounded-2xl border border-[#d9dcda] bg-white p-5 sm:p-8 dark:border-[#2a2f33] dark:bg-[#14171a]">
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6b7278] dark:text-[#9aa3aa]">Rules (draft)</p>
           <div className="space-y-3 text-[14px] leading-7 text-[#3f464b] dark:text-[#d7dcdf]">
             <p><span className="font-medium text-[#16181a] dark:text-[#f3f4f2]">Grid:</span> 24 × 24</p>

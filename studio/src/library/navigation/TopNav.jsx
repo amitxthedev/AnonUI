@@ -104,7 +104,7 @@ export default function TopNav({
   return (
     <nav className={`@container ${className}`} onKeyDown={(e)=>{ if(e.key==='Escape'){ setOpen(false); setFocused(false); setMobileFocused(false); setActiveIndex(0); } }}>
       <div className="flex min-h-14 items-center justify-between gap-3 px-3 @sm:min-h-16 @sm:px-5">
-        <div className="flex min-w-0 items-center gap-4 lg:gap-6">
+        <div className="flex min-w-0 items-center gap-4 @xl:gap-6">
           <LinkComponent href={brand.href || '#'} to={brand.to} className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#16181a] dark:text-[#f3f4f2]">
             {typeof brandIcon === 'string' ? (
               <img src={brandIcon} alt={`${brand.name || 'Brand'} logo`} className="h-8 w-8 rounded-lg" />
@@ -118,7 +118,7 @@ export default function TopNav({
             <span className="truncate">{brand.name || 'AnonUI'}</span>
           </LinkComponent>
 
-          <div className="hidden items-center gap-1 @lg:flex">
+          <div className="hidden items-center gap-1 @xl:flex">
             {links.map((link) => {
               const Icon = link.icon
               const cls = `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[14px] transition-colors ${
@@ -136,9 +136,9 @@ export default function TopNav({
           </div>
         </div>
 
-        <div className="hidden min-w-0 items-center gap-2 @md:flex @lg:gap-3">
+        <div className="hidden min-w-0 shrink-0 items-center gap-2 @xl:flex @xl:gap-3">
           {search ? (
-            <div className="relative hidden min-w-0 @md:block">
+            <div className="relative hidden min-w-0 @xl:block">
               <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8288] dark:text-[#8f989f]" />
               <input
                 type="text"
@@ -148,7 +148,7 @@ export default function TopNav({
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
                 placeholder={search.placeholder || 'Search...'}
-                className="h-9 w-full min-w-0 max-w-[220px] @md:w-[140px] @lg:w-[180px] @xl:w-[220px] rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[13px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 hover:border-[#9ea5a8] focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] xl:w-[220px] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:hover:border-[#5a6268] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
+                className="h-9 w-[180px] min-w-0 @2xl:w-[220px] rounded-lg border border-[#d5d9d7] bg-[#fbfbfa] py-2 pl-9 pr-3 text-[13px] text-[#16181a] placeholder:text-[#9aa2a8] outline-none transition-[border-color,box-shadow] duration-150 hover:border-[#9ea5a8] focus:border-[#7f8a90] focus:ring-[3px] focus:ring-[#e6ecee] dark:border-[#3a4045] dark:bg-[#101214] dark:text-[#f3f4f2] dark:placeholder:text-[#6f787e] dark:hover:border-[#5a6268] dark:focus:border-[#7a868d] dark:focus:ring-[#263136]"
               />
               {focused ? renderSearchResults() : null}
             </div>
@@ -156,7 +156,7 @@ export default function TopNav({
 
           {actions.map((action) => {
             const Icon = action.icon
-            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex @md:hidden' : '@md:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
+            const cls = `hidden h-9 items-center gap-2 rounded-lg border border-[#d5d9d7] px-3 text-[13px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] hover:text-[#16181a] ${action.mobileVisible ? 'inline-flex @xl:hidden' : '@xl:inline-flex'} dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023] dark:hover:text-[#f3f4f2']`
             if (action.onClick) {
               return (
                 <button key={action.label} type="button" onClick={action.onClick} className={cls} aria-label={action.ariaLabel || action.label} aria-pressed={typeof action.ariaPressed === 'boolean' ? action.ariaPressed : undefined} title={action.title || action.label}>
@@ -177,18 +177,27 @@ export default function TopNav({
 
           {primaryAction ? (
             primaryAction.onClick ? (
-              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <button type="button" onClick={primaryAction.onClick} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @xl:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </button>
             ) : (
-              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @lg:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
+              <LinkComponent href={primaryAction.href || '#'} to={primaryAction.to} className="hidden h-9 shrink-0 items-center rounded-lg bg-[#16181a] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2c3135] @xl:inline-flex dark:bg-[#f3f4f2] dark:text-[#111315] dark:hover:bg-[#dfe3e1]">
                 {primaryAction.label}
               </LinkComponent>
             )
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2 @md:hidden">
+        <div className="flex items-center gap-2 @xl:hidden">
+          {actions.filter((a) => a.mobileVisible).map((action) => {
+            const Icon = action.icon
+            const mobileCls = "inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#d5d9d7] px-2.5 text-[#3f464b] transition-colors hover:bg-[#f3f3f1] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
+            const content = <>{Icon ? <Icon size={16} /> : null}{action.showLabelOnMobile ? <span className="hidden min-[420px]:inline text-[13px] font-medium">{action.label}</span> : null}</>
+            if (action.onClick) {
+              return <button key={action.label} type="button" onClick={action.onClick} className={mobileCls} aria-label={action.ariaLabel || action.label} aria-pressed={typeof action.ariaPressed === 'boolean' ? action.ariaPressed : undefined} title={action.title || action.label}>{content}</button>
+            }
+            return <LinkComponent key={action.label} href={action.href || '#'} to={action.to} target={action.external ? '_blank' : undefined} rel={action.external ? 'noreferrer' : undefined} className={mobileCls} aria-label={action.ariaLabel || action.label} title={action.title || action.label}>{content}</LinkComponent>
+          })}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -210,11 +219,11 @@ export default function TopNav({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#e6e7e5] @md:hidden dark:border-[#2a2f33]"
+            className="overflow-hidden border-t border-[#e6e7e5] @xl:hidden dark:border-[#2a2f33]"
           >
             <div className="px-4 py-4 sm:px-5">
               {search ? (
-                <div className="relative @md:hidden">
+                <div className="relative @xl:hidden">
                   <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8288] dark:text-[#8f989f]" />
                   <input
                     type="text"
@@ -249,7 +258,7 @@ export default function TopNav({
 
               {(actions.length > 0 || primaryAction) ? (
                 <div className="mt-3 space-y-2 border-t border-[#e6e7e5] pt-3 dark:border-[#2a2f33]">
-                  {actions.map((action) => {
+                  {actions.filter((action) => !action.mobileVisible).map((action) => {
                     const Icon = action.icon
                     const cls = "inline-flex w-full items-center justify-between rounded-lg border border-[#d5d9d7] px-3 py-2.5 text-[14px] font-medium text-[#3f464b] transition-colors hover:bg-[#f7f7f5] dark:border-[#3a4045] dark:text-[#d7dcdf] dark:hover:bg-[#1c2023]"
                     const inner = <><span className="inline-flex items-center gap-2">{Icon ? <Icon size={16} /> : null}{action.label}</span>{action.badge ? <span className="inline-flex items-center gap-1 rounded-md bg-[#f3f3f1] px-2 py-1 font-mono text-[11px] text-[#5f676d] dark:bg-[#1c2023] dark:text-[#a7afb5]">{action.badge}</span> : null}</>
