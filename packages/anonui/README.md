@@ -1,32 +1,122 @@
-# @anonui/ui (local package proof)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/amitxthedev/AnonUI/main/studio/src/assets/anonui-mask.svg" width="72" height="72" alt="AnonUI logo" />
+</p>
 
-AnonUI React component source/build package proof. **Not published to npm.**
+<h1 align="center">@anonui-library/ui</h1>
 
-## Status
+<p align="center">
+  Reusable React UI components built with Tailwind CSS and Motion.
+</p>
 
-- Distribution status: local workspace / tarball proof only.
-- Primary supported distribution today: **copy-source** via AnonUI registry/export helper.
-- This package is prepared for validation (`npm pack` + clean consumer). It is not claimed as published or fully production-ready.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@anonui-library/ui">npm</a> ·
+  <a href="https://github.com/amitxthedev/AnonUI">GitHub</a>
+</p>
+
+---
+
+AnonUI is a small set of React components with a calm, technical visual style. The components are meant to be readable, easy to copy into a real product, and simple to adjust when your design needs change.
+
+This package contains the public component set for `@anonui-library/ui`.
+
+## Install
+
+```bash
+npm install @anonui-library/ui
+```
+
+You will also need the peer packages in your app:
+
+```bash
+npm install react react-dom tailwindcss motion lucide-react
+```
 
 ## Requirements
 
-- React 19 (tested). Peer-compatible with React >=18.
-- React DOM.
-- Tailwind CSS v4 in the consuming app.
-- Dependencies used by some components: `motion`, `lucide-react` (declared as package dependencies).
+- React 18+ (`react` and `react-dom`)
+- Tailwind CSS v4
+- `motion` (used by animated components)
+- `lucide-react` (used by icon-based components)
 
-## Tailwind v4 setup (required)
+## Tailwind CSS setup
 
-AnonUI ships utility-class React components (no bundled CSS). The consumer's Tailwind build must scan package files:
+AnonUI ships React components styled with Tailwind utility classes. It does **not** ship a prebuilt CSS file, so your app's Tailwind build needs to scan the package files.
+
+With Tailwind v4:
 
 ```css
 @import "tailwindcss";
-@source "../node_modules/@anonui/ui/dist";
+@source "../node_modules/@anonui-library/ui/dist";
 ```
 
-If you use source files instead of dist, scan `../node_modules/@anonui/ui/src`.
+If you prefer scanning source files instead of `dist`:
 
-## Baseline CSS (recommended)
+```css
+@source "../node_modules/@anonui-library/ui/src";
+```
+
+## Basic usage
+
+```jsx
+import { Button } from '@anonui-library/ui/button'
+import Badge from '@anonui-library/ui/badge'
+import Card from '@anonui-library/ui/card'
+
+export function Example() {
+  return (
+    <Card>
+      <Badge>New</Badge>
+      <h2>AnonUI</h2>
+      <p>A small component library for calm product interfaces.</p>
+      <Button>Get started</Button>
+    </Card>
+  )
+}
+```
+
+## Available components
+
+Import components from their subpath:
+
+| Import | Exports |
+|---|---|
+| `@anonui-library/ui/button` | `Button`, `IconButton` |
+| `@anonui-library/ui/badge` | `Badge` |
+| `@anonui-library/ui/card` | `Card` |
+| `@anonui-library/ui/note-card` | `NoteCard` |
+| `@anonui-library/ui/feature-card` | `FeatureCard` |
+| `@anonui-library/ui/action-card` | `ActionCard` |
+| `@anonui-library/ui/stat-card` | `StatCard` |
+| `@anonui-library/ui/media-card` | `MediaCard` |
+| `@anonui-library/ui/frame-card` | `FrameCard` |
+| `@anonui-library/ui/input` | `Field`, `Input`, `Textarea`, `Select` |
+| `@anonui-library/ui/controls` | `Checkbox`, `Radio`, `Switch` |
+| `@anonui-library/ui/dropdown` | `DropdownMenu`, `DropdownItem`, `DropdownSeparator` |
+| `@anonui-library/ui/accordion` | `Accordion` |
+| `@anonui-library/ui/navigation/top-nav` | `TopNav` |
+| `@anonui-library/ui/navigation/side-nav` | `SideNav` |
+| `@anonui-library/ui/tabs` | `Tabs` |
+| `@anonui-library/ui/breadcrumbs` | `Breadcrumbs` |
+| `@anonui-library/ui/architectural-grid` | `ArchitecturalGrid` |
+
+## Example: tabs
+
+```jsx
+import { Tabs } from '@anonui-library/ui/tabs'
+
+const tabs = [
+  { value: 'overview', label: 'Overview', content: <p>Overview content</p> },
+  { value: 'details', label: 'Details', content: <p>Details content</p> },
+]
+
+export function Example() {
+  return <Tabs tabs={tabs} defaultValue="overview" />
+}
+```
+
+## Accessibility and motion
+
+The components include visible focus styles, keyboard-friendly controls where applicable, and reduced-motion handling for motion-heavy interactions. You can also add a small baseline in your app CSS:
 
 ```css
 :where(a, button, input, textarea, select, [role="button"], [role="tab"], [role="menuitem"]):focus-visible {
@@ -44,15 +134,22 @@ If you use source files instead of dist, scan `../node_modules/@anonui/ui/src`.
 }
 ```
 
-## Usage
-
-```jsx
-import { Button } from '@anonui/ui/button'
-import { Tabs } from '@anonui/ui/tabs'
-```
-
 ## Notes
 
-- No CLI. No npm publish performed.
-- Copy-source remains the primary supported distribution path.
-- See repository reports for validation evidence and limitations.
+- This package is ESM (`"type": "module"`).
+- Styles are provided through Tailwind utility classes, not a bundled stylesheet.
+- The source is included in the package (`src/`) alongside built output (`dist/`).
+- APIs may still evolve while the library is early.
+
+## Development
+
+This package lives inside the [AnonUI](https://github.com/amitxthedev/AnonUI) repository.
+
+```bash
+npm run build
+npm pack --dry-run
+```
+
+## License
+
+MIT © Amit Rajwar

@@ -1,9 +1,9 @@
 {
-  "name": "@anonui/ui",
+  "name": "@anonui-library/ui",
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "AnonUI React components (local package proof; not published).",
+  "description": "Reusable React UI components built with Tailwind CSS and Motion.",
   "license": "MIT",
   "sideEffects": false,
   "files": [

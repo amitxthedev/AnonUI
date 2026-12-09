@@ -1,23 +1,23 @@
 import { useState } from 'react'
 import { Folder, Calendar, Clock, TrendingUp, MoreHorizontal, Box, BookOpen, Layers, FileText, Settings, CreditCard, User, LogOut } from 'lucide-react'
-import { Button, IconButton } from '@anonui/ui/button'
-import Badge from '@anonui/ui/badge'
-import Card from '@anonui/ui/card'
-import NoteCard from '@anonui/ui/note-card'
-import FeatureCard from '@anonui/ui/feature-card'
-import ActionCard from '@anonui/ui/action-card'
-import StatCard from '@anonui/ui/stat-card'
-import MediaCard from '@anonui/ui/media-card'
-import FrameCard from '@anonui/ui/frame-card'
-import { Field, Input, Textarea, Select } from '@anonui/ui/input'
-import { Checkbox, Radio, Switch } from '@anonui/ui/controls'
-import { DropdownMenu, DropdownItem, DropdownSeparator } from '@anonui/ui/dropdown'
-import Accordion from '@anonui/ui/accordion'
-import TopNav from '@anonui/ui/navigation/top-nav'
-import SideNav from '@anonui/ui/navigation/side-nav'
-import { Tabs } from '@anonui/ui/tabs'
-import { Breadcrumbs } from '@anonui/ui/breadcrumbs'
-import ArchitecturalGrid from '@anonui/ui/architectural-grid'
+import { Button, IconButton } from '@anonui-library/ui/button'
+import Badge from '@anonui-library/ui/badge'
+import Card from '@anonui-library/ui/card'
+import NoteCard from '@anonui-library/ui/note-card'
+import FeatureCard from '@anonui-library/ui/feature-card'
+import ActionCard from '@anonui-library/ui/action-card'
+import StatCard from '@anonui-library/ui/stat-card'
+import MediaCard from '@anonui-library/ui/media-card'
+import FrameCard from '@anonui-library/ui/frame-card'
+import { Field, Input, Textarea, Select } from '@anonui-library/ui/input'
+import { Checkbox, Radio, Switch } from '@anonui-library/ui/controls'
+import { DropdownMenu, DropdownItem, DropdownSeparator } from '@anonui-library/ui/dropdown'
+import Accordion from '@anonui-library/ui/accordion'
+import TopNav from '@anonui-library/ui/navigation/top-nav'
+import SideNav from '@anonui-library/ui/navigation/side-nav'
+import { Tabs } from '@anonui-library/ui/tabs'
+import { Breadcrumbs } from '@anonui-library/ui/breadcrumbs'
+import ArchitecturalGrid from '@anonui-library/ui/architectural-grid'
 
 export default function App() {
   const [name, setName] = useState('')
@@ -134,7 +134,7 @@ export default function App() {
               <p className="text-sm font-medium mb-3">Accordion</p>
               <Accordion
                 items={[
-                  { id: 'a', question: 'Does tarball install work?', answer: 'Yes. This app imports from @anonui/ui installed from a generated .tgz.' },
+                  { id: 'a', question: 'Does tarball install work?', answer: 'Yes. This app imports from @anonui-library/ui installed from a generated .tgz.' },
                   { id: 'b', question: 'Are dependencies real?', answer: 'React, motion, and lucide-react resolve from package dependencies/peers.' },
                 ]}
                 defaultOpenId="a"

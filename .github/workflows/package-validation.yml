@@ -49,7 +49,7 @@ jobs:
 
       - name: Install generated tarball into consumer
         working-directory: integration-test-tarball
-        run: npm install ../packages/anonui/anonui-ui-0.1.0.tgz --no-save
+        run: npm install ../packages/anonui/anonui-library-ui-0.1.0.tgz --no-save
 
       - name: Build tarball consumer
         working-directory: integration-test-tarball

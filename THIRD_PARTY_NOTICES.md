@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09
 **Status:** Evidence-based notice draft/finalization candidate for owner review. Not legal advice.
-**Scope:** Third-party dependencies/materials relevant to AnonUI repository and `@anonui/ui` package.
+**Scope:** Third-party dependencies/materials relevant to AnonUI repository and `@anonui-library/ui` package.
 
 This document records verified third-party license/provenance evidence. It does **not** relicense third-party materials under AnonUI's MIT license.
 
@@ -11,7 +11,7 @@ This document records verified third-party license/provenance evidence. It does 
 - Original AnonUI-owned content is licensed under MIT (Copyright (c) 2026 Amit Rajwar), per owner approval and repository/package LICENSE files.
 - Third-party dependencies, fonts, screenshots, and third-party assets remain under their own licenses/terms.
 
-## 2. `@anonui/ui` package dependencies (not bundled in package tarball)
+## 2. `@anonui-library/ui` package dependencies (not bundled in package tarball)
 
 Verified by `npm pack --dry-run --json` (Phase 8.6): package contains only `LICENSE`, `README.md`, `package.json`, `src/*`, `dist/*`. No third-party dependency source is bundled.
 
@@ -35,7 +35,7 @@ Verified by `npm pack --dry-run --json` (Phase 8.6): package contains only `LICE
 | `react` | >=18 (peer) | MIT |
 | `react-dom` | >=18 (peer) | MIT |
 
-**Distribution note (technical):** Because these are not bundled in the `@anonui/ui` tarball, consumers obtain them through package managers under upstream licenses. If future releases bundle third-party code, notice obligations must be re-reviewed.
+**Distribution note (technical):** Because these are not bundled in the `@anonui-library/ui` tarball, consumers obtain them through package managers under upstream licenses. If future releases bundle third-party code, notice obligations must be re-reviewed.
 
 ## 3. Fonts referenced by Studio (not bundled)
 
@@ -57,9 +57,9 @@ The following are third-party/reference materials and are **excluded from AnonUI
 - `research/screenshots/radix-ui/` â€” third-party reference directory (contents/rights not verified).
 - `research/screenshots/shadcn-ui/` â€” third-party reference directory (contents/rights not verified).
 
-## 5. Workspace/dev-only dependencies (not bundled in `@anonui/ui`)
+## 5. Workspace/dev-only dependencies (not bundled in `@anonui-library/ui`)
 
-Workspace lockfiles contain dev/tooling dependencies that may carry additional obligations **if redistributed** (not bundled in `@anonui/ui` package): MPL-2.0 (`lightningcss*`), Apache-2.0 (`baseline-browser-mapping`, `detect-libc`), BSD-3-Clause (`source-map-js`), CC-BY-4.0 (`caniuse-lite`), BlueOak-1.0.0 (`graceful-fs`). See `THIRD_PARTY_LICENSE_INVENTORY.md` and `research/dependency-license-inventory.json`.
+Workspace lockfiles contain dev/tooling dependencies that may carry additional obligations **if redistributed** (not bundled in `@anonui-library/ui` package): MPL-2.0 (`lightningcss*`), Apache-2.0 (`baseline-browser-mapping`, `detect-libc`), BSD-3-Clause (`source-map-js`), CC-BY-4.0 (`caniuse-lite`), BlueOak-1.0.0 (`graceful-fs`). See `THIRD_PARTY_LICENSE_INVENTORY.md` and `research/dependency-license-inventory.json`.
 
 ## 6. Unresolved items (do not guess)
 

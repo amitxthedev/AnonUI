@@ -48,7 +48,7 @@ Excluded from AnonUI's MIT grant and **not approved for public redistribution** 
 - `studio/src/assets/anonui-mask.svg` â€” provenance/ownership confirmation pending. **Do not treat as cleared for redistribution beyond owner review** until provenance is confirmed. It is not represented here as third-party-licensed, but it is also not claimed as fully cleared by this document.
 - Any other asset with unclear origin/provenance is **not approved for redistribution** until verified.
 
-## 3. Package boundary (`@anonui/ui`)
+## 3. Package boundary (`@anonui-library/ui`)
 
 - Package metadata declares MIT (`packages/anonui/package.json`).
 - Package LICENSE updated to `Copyright (c) 2026 Amit Rajwar`.
